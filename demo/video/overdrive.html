@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Overdrive — motion graphics · Motion film by Bazozo Studio</title>
-<meta name="description" content="Overdrive: A high-octane hypercar trailer: night-highway footage cut every 0.4 seconds, Dutch angles, a 9,000 RPM tachometer that hits the redline, a nitrous flame burst, a live dyno chart and a turbo-spool bass drop synthesised in your browser. Watch the live motion film. Concept build by Bazozo Studio.">
+<meta name="description" content="Overdrive: A high-octane hypercar trailer: night-highway footage cut on every bar of a 154 BPM track, Dutch angles, a 9,000 RPM tachometer that hits the redline, a nitrous flame burst, a live dyno chart and a 30-second edit timed to the beat. Watch the live motion film. Concept build by Bazozo Studio.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#08080A">
 <link rel="canonical" href="https://bazozo.in/demo/video/overdrive.html">
@@ -132,6 +132,25 @@ section.s{ padding:clamp(70px,10vw,130px) 0; }
 .mo-fc{ padding:6px 9px; border-radius:7px; background:rgba(255,255,255,.05); color:var(--accent); } .mo-fps{ color:var(--accent-2); min-width:56px; text-align:right; }
 .mo-sp{ flex:1; }
 /* live props */
+/* 9:16 reel layout (?ar=916): same edit, positions for a 900 x 1600 frame */
+.mo[data-ar="916"]{ max-width:min(100%, calc(82vh * 9 / 16)); margin:0 auto; }
+.mo[data-ar="916"] .mo-view{ aspect-ratio:9 / 16; }
+.mo[data-ar="916"] .od-speed{ width:900px; height:1600px; transform-origin:450px 800px; }
+.mo[data-ar="916"] .od-tach{ left:250px; top:560px; }
+.mo[data-ar="916"] .od-press{ top:1040px; font-size:15px; letter-spacing:.4em; }
+.mo[data-ar="916"] .od-arm{ top:1010px; font-size:19px; letter-spacing:.28em; }
+.mo[data-ar="916"] .od-lamp{ top:960px; width:380px; height:170px; }
+.mo[data-ar="916"] .od-lamp.l{ left:10px; } .mo[data-ar="916"] .od-lamp.r{ right:10px; }
+.mo[data-ar="916"] .od-word{ top:700px; font-size:118px; }
+.mo[data-ar="916"] .od-nos{ top:690px; font-size:134px; }
+.mo[data-ar="916"] .od-title{ top:640px; font-size:136px; }
+.mo[data-ar="916"] .od-sub{ top:820px; font-size:17px; letter-spacing:.3em; }
+.mo[data-ar="916"] .od-flames{ left:450px; top:820px; }
+.mo[data-ar="916"] .od-dyno{ left:36px; right:36px; width:auto; top:330px; }
+.mo-ar{ display:flex; gap:8px; justify-content:center; margin:0 0 14px; }
+.mo-ar a{ padding:9px 18px; border-radius:999px; border:1px solid var(--line); color:inherit; text-decoration:none; font-weight:600; font-size:14px; transition:background .3s, border-color .3s, box-shadow .3s, transform .25s; }
+.mo-ar a:hover{ border-color:var(--od-or, #FF3B00); box-shadow:0 0 0 4px rgba(255,59,0,.18); transform:translateY(-2px); }
+.mo-ar a[aria-current="page"]{ background:var(--od-or, #FF3B00); border-color:transparent; color:#fff; }
 .mo-props{ margin-top:16px; padding:16px; border-radius:16px; background:var(--panel); border:1px solid var(--line); }
 .mo-ph-h{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-bottom:14px; } .mo-ph-h b{ font:700 15px var(--body); } .mo-ph-h small{ font:500 11.5px var(--mono); color:var(--dim); }
 .mo-pdot{ width:10px; height:10px; border-radius:3px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow:0 0 12px var(--accent); }
@@ -201,6 +220,13 @@ section.s{ padding:clamp(70px,10vw,130px) 0; }
 .od-press{ position:absolute; left:0; right:0; top:575px; text-align:center; font:500 16px 'IBM Plex Mono', monospace; letter-spacing:.5em; color:var(--od-cy); }
 .od-cut{ inset:0; } .od-cut.night video{ filter:brightness(.6) saturate(1.35) contrast(1.15); }
 .od-pov{ inset:0; } .od-bay{ inset:0; } .od-bay img{ filter:brightness(.42) saturate(1.2); }
+.od-intro{ inset:-40px; }
+.od-intro video, .od-intro img{ filter:brightness(.78) saturate(1.3) contrast(1.08); }
+.od-vig{ position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,.6) 100%); }
+.od-lamp{ position:absolute; top:330px; width:520px; height:220px; border-radius:50%; pointer-events:none; mix-blend-mode:screen; background:radial-gradient(ellipse at center, rgba(220,245,255,.95) 0%, rgba(120,200,255,.45) 22%, rgba(0,160,255,0) 62%); }
+.od-lamp.l{ left:60px; } .od-lamp.r{ right:60px; }
+.od-arm{ position:absolute; left:0; right:0; top:560px; text-align:center; font:600 22px 'IBM Plex Mono', monospace; letter-spacing:.42em; color:#fff; text-shadow:0 0 18px rgba(0,240,255,.6); }
+.od-arm b{ color:var(--od-cy); font-weight:600; }
 .od-word, .od-nos, .od-title{ position:absolute; left:0; right:0; text-align:center; font-weight:700; line-height:1; color:#fff; }
 .od-word{ top:250px; font-size:170px; will-change:transform; } .od-nos, .od-title, .od-tach, .od-dyno{ will-change:transform; }
 .od-nos{ top:236px; font-size:200px; color:#E8FEFF; }
@@ -232,6 +258,7 @@ section.s{ padding:clamp(70px,10vw,130px) 0; }
   <section class="cine" id="demo-sec"><div class="wrap">
     <div class="cine-h"><span class="kick"><i></i>Now playing · DOM + SVG + GSAP master timeline</span><span class="cine-r">Hypercar trailer · 2.39:1 · 780 frames @ 60 fps</span></div>
     <h2 class="cine-t"><small>Automotive &amp; hypercar trailer · motion graphics</small>OVERDRIVE: REDLINE HEIST</h2>
+    <nav class="mo-ar" aria-label="Film format"><a href="overdrive.html#mo" id="arWide">Wide 2.39:1</a><a href="overdrive.html?ar=916#mo" id="arReel">9:16 Reel</a></nav>
     <div class="mo" id="mo" tabindex="0" role="region" aria-label="OVERDRIVE: REDLINE HEIST motion film player. Space plays or pauses, M toggles sound, F goes full screen, R restarts, arrow keys skip a second."></div>
     <div class="mo-props" id="moProps"></div>
   </div></section>
@@ -239,14 +266,14 @@ section.s{ padding:clamp(70px,10vw,130px) 0; }
     <div class="wrap">
       <span class="kick"><i></i>Automotive &amp; hypercar trailer · motion graphics</span>
       <h1 id="h1"><span class="w"><span>Nine</span></span> <span class="w"><span>thousand</span></span> <span class="w"><span>RPM.</span></span> <span class="w"><span>No</span></span> <span class="w"><span>brakes.</span></span></h1>
-      <p class="lead">A high-octane hypercar trailer: night-highway footage cut every 0.4 seconds, Dutch angles, a 9,000 RPM tachometer that hits the redline, a nitrous flame burst, a live dyno chart and a turbo-spool bass drop synthesised in your browser.</p>
+      <p class="lead">A high-octane hypercar trailer: night-highway footage cut on every bar of a 154 BPM track, Dutch angles, a 9,000 RPM tachometer that hits the redline, a nitrous flame burst, a live dyno chart and a 30-second edit timed to the beat.</p>
       <div class="acts"><a class="btn pri" href="#demo-sec">Watch it again ↑</a><a class="btn ghost" href="#cta">Book a trailer cut</a></div>
-      <div class="stats"><div><b>0.4 s</b><span>match cuts on the beat</span></div><div><b>9,000 RPM</b><span>live SVG tachometer</span></div><div><b>Web Audio</b><span>engine, turbo and bass drop</span></div></div>
+      <div class="stats"><div><b>154 BPM</b><span>every cut on the beat</span></div><div><b>9,000 RPM</b><span>live SVG tachometer</span></div><div><b>Web Audio</b><span>engine, turbo and bass drop</span></div></div>
     </div>
   </section>
   <section class="s" id="features" style="padding-top:0"><div class="wrap">
     <span class="lbl rv">Behind the frame</span><h2 class="sh rv">How the film was made</h2>
-    <div class="feats"><article class="feat rv"><span class="n">01</span><h3>Cut like a heist</h3><p>Match cuts every 0.4 seconds, Dutch angles, a radial tunnel zoom and impact shake on every drop.</p></article><article class="feat rv"><span class="n">02</span><h3>Gauges that mean it</h3><p>The tach needle, dyno curves and horsepower counters are SVG driven by the same timeline as the edit.</p></article><article class="feat rv"><span class="n">03</span><h3>An engine you can hear</h3><p>The engine note follows the RPM, the turbo spools and the bass drops, all synthesised live.</p></article></div>
+    <div class="feats"><article class="feat rv"><span class="n">01</span><h3>Cut like a heist</h3><p>A cut on every bar, a punch on every beat, a radial tunnel zoom on the build and a title slam on the bar, with every word held long enough to read.</p></article><article class="feat rv"><span class="n">02</span><h3>Gauges that mean it</h3><p>The tach needle, dyno curves and horsepower counters are SVG driven by the same timeline as the edit.</p></article><article class="feat rv"><span class="n">03</span><h3>Cut to real music</h3><p>"Vlog Rap Beat" by gr0za (Pixabay) plays locked to the timeline, with the engine note following the RPM under the intro and the dyno run.</p></article></div>
   </div></section>
   <section class="s cta" id="cta"><div class="wrap">
     <span class="lbl rv">Overdrive</span><h2 class="sh rv">Want a trailer that hits this hard?</h2><p class="rv">We cut launch trailers, reveal films and title sequences.</p>
@@ -256,7 +283,7 @@ section.s{ padding:clamp(70px,10vw,130px) 0; }
 <style>.bz-about{max-width:880px;margin:56px auto 32px;padding:26px 28px;border-radius:18px;border:1px solid rgba(127,127,127,.28);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(127,127,127,.06)}.bz-about h2{font:700 20px/1.25 Unbounded,system-ui,sans-serif;margin:0 0 10px}.bz-about p{margin:0 0 10px;opacity:.88}.bz-about .bz-links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}.bz-about .bz-links a{padding:9px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-weight:600;font-size:14px;color:inherit}@media(max-width:600px){.bz-about{margin:40px 16px 24px;padding:20px}}</style>
 <section class="bz-about" aria-labelledby="bzAboutTitle">
   <h2 id="bzAboutTitle">About &quot;Overdrive&quot;</h2>
-  <p>Hypercar trailer: 0.4 s match cuts, a 9,000 RPM tachometer, nitrous tunnel zoom and synthesised engine sound. &quot;Overdrive&quot; is a brand film concept designed and built by Bazozo Studio to show the kind of launch films, brand films and motion graphics we ship — the screens above are a working, interactive build, and the brand is fictional.</p>
+  <p>Hypercar trailer cut to a 154 BPM track: a cut on every bar, a 9,000 RPM tachometer, nitrous tunnel zoom and a live dyno run. &quot;Overdrive&quot; is a brand film concept designed and built by Bazozo Studio to show the kind of launch films, brand films and motion graphics we ship — the screens above are a working, interactive build, and the brand is fictional.</p>
   <p>Want something like this for your business? Bazozo Studio takes launch films, brand films and motion graphics from first sketch to final delivery, with a written quote before any work starts and full code ownership on final payment.</p>
   <nav class="bz-links" aria-label="Related"><a href="../../launch-video-production.html">Launch videos &amp; motion design &rarr;</a><a href="../../index.html#contact">Start a project</a></nav>
 </section>

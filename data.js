@@ -153,7 +153,7 @@ const projects = [
 {cat:'video',title:'"Product Drop"',desc:'Sneaker drop film: Katana whip-pans, stretch-slam type, diagonal footage slices and a live colourway switcher.'},
 {cat:'video',title:'"Skyline Reel"',desc:'Luxury property reel: FPV flythrough of aerial footage with tracked gold callouts, ROI chart and occupancy ring.'},
 {cat:'video',title:'"First Light"',desc:'Resort trail film: a 3D topographic map draws a glowing route through five stops with Polaroid footage.'},
-{cat:'video',title:'"Overdrive"',desc:'Hypercar trailer: 0.4 s match cuts, a 9,000 RPM tachometer, nitrous tunnel zoom and synthesised engine sound.'},
+{cat:'video',title:'"Overdrive"',desc:'Hypercar trailer cut to a 154 BPM rap beat: a cut on every bar, a 9,000 RPM tachometer, a nitrous tunnel zoom and a live dyno run.'},
 {cat:'video',title:'"Home Cooked"',desc:'Cloud-kitchen film: serif split over a sizzling pan, a chef’s-table dolly, nutrient rings per serving and an 18-minute tracker.'},
 {cat:'video',title:'"Afterparty"',desc:'Gym and event film cut at 128 BPM: strobe zooms, brutalist split screens, a live heart-rate waveform and ZERO EXCUSES pills.'},
 {cat:'video',title:'"Quiet Hands"',desc:'Light wellness film on a breathing dolly: macro artisan footage, glass cards, a +94% outcome donut and an appointment walkthrough.'},

@@ -157,7 +157,7 @@
   function motion(root, F) {
     const fps = F.fps || 60, W = F.W || 1600, HH = F.H || 900, dur = F.dur, total = Math.round(dur * fps);
     const snd = Sound(), A = snd.A;
-    root.dataset.ar = HH / W < .5 ? '239' : '169';
+    root.dataset.ar = HH > W ? '916' : HH / W < .5 ? '239' : '169';
 
     /* viewport: rig (perspective) > shaker > stage (preserve-3d) */
     const view = el('div', 'mo-view'), rig = el('div'), shaker = el('div', 'mo-shaker'), stage = el('div'), hud = el('div', 'mo-hud');
@@ -235,7 +235,7 @@
     const syncMedia = force => {
       const now = performance.now(); if (!force && now - lastSync < 180) return; lastSync = now;
       media.forEach(m => {
-        const near = T >= m.a - 2.6 && T <= m.b + .2;
+        const near = T >= m.a - 8 && T <= m.b + .2;   // fetch footage 8 s ahead: 720p clips often need more than 2-3 s to arrive
         if (near && !m.v.getAttribute('src')) { m.v.preload = 'auto'; m.v.src = m.src; }
         const want = playing && vis && T >= m.a - .4 && T <= m.b + .2;
         if (want && m.v.paused && m.v.getAttribute('src')) { const p = m.v.play(); if (p) p.catch(() => {}); }
@@ -274,6 +274,8 @@
     view.addEventListener('click', () => { if (!big.hidden) return; if (playing) pause(true); else { userPaused = false; play(); } });
     bFull.addEventListener('click', () => { big.hidden = true; const d = document; if (d.fullscreenElement) d.exitFullscreen(); else if (root.requestFullscreen) root.requestFullscreen().catch(() => toast('Full screen is not available here')); });
     document.addEventListener('fullscreenchange', () => { bFull.textContent = document.fullscreenElement === root ? '⤡ Exit full screen' : '⤢ Full screen'; setTimeout(fit, 60); });
+    /* frame-exact rendering to MP4 (only on ?render=1): an outside script seeks frame by frame */
+    if (/[?&]render=1/.test(location.search)) window.__film = { seek, pause: () => pause(true), media: () => media, dur, fps };
     root.addEventListener('keydown', e => {
       if (e.target.closest('input, select, textarea')) return;
       const k = e.key.toLowerCase();
@@ -339,7 +341,16 @@
 
 /* ---------- the film ---------- */
 /* OVERDRIVE — Cam 4 redline shake: 0.4 s match cuts, Dutch angles, radial tunnel zoom · Bg 5 35mm grain + halation + dust · Type 6 chromatic-split impact · skewed parallelogram stock cutouts */
-const CUT = .4;
+/* timed to "Vlog Rap Beat" by gr0za (Pixabay, free licence), 74–104 s cut: 154 BPM. Drop at 4.0 s, breakdown at beat 16,
+   second drop at beat 24, a dip at beat 52 and the return at beat 56. Every word holds at least 4 beats (1.56 s) so it can be read. */
+const BEAT = .3896, BAR = BEAT * 4, DROP = 4.006;
+const bt = n => DROP + n * BEAT;   // n beats after the drop
+/* 9:16 reel layout with ?ar=916 (Instagram); the wide 2.39:1 film otherwise */
+const VERT = new URLSearchParams(location.search).get('ar') === '916', CW = VERT ? 900 : 1600, CH = VERT ? 1600 : 670;
+const T2 = DROP, T3 = bt(16), T4N = bt(24), T4 = bt(32), T5 = bt(56), END = 29.5, DUR = 30;
+/* the six word cuts: three on the first drop, three on the second (start, end in beats) */
+const CUT_AT = [[0, 4], [4, 8], [8, 12], [12, 16], [24, 28], [28, 32]];
+const CUT = BAR;
 const CUTS = [
   { video: '15270404/15270404-hd_1280_720_60fps.mp4', word: '200 MPH', cr: 'PEXELS · NIGHT HIGHWAY' },
   { video: '13795953/13795953-hd_1280_720_30fps.mp4', word: 'NO BRAKES', cr: 'PEXELS · ERIK MCLEAN' },
@@ -348,17 +359,19 @@ const CUTS = [
   { video: '7628845/7628845-hd_1280_720_25fps.mp4', word: 'ZERO', cr: 'PEXELS · DONALD NICHOLSON' },
   { video: '5309381/5309381-hd_1280_720_25fps.mp4', word: 'MERCY', cr: 'PEXELS · SUPERCARS', grade: 1 }
 ];
-let voice = null;
+let voice = null, music = null;
+const MUSIC_SRC = 'audio/overdrive-vlog-rap-beat.mp3';
+const musicEl = () => { if (!music) { music = new Audio(MUSIC_SRC); music.preload = 'auto'; music.volume = .9; } return music; };
 const FILM = {
-  id: 'Overdrive', W: 1600, H: 670, dur: 13, fps: 60, seed: 13, poster: 7.6,
-  alt: 'Overdrive: a hypercar trailer. A tachometer sweeps to the 9,000 RPM redline, night-highway footage cuts every 0.4 seconds under Dutch angles, a cyan nitrous burst fires into a tunnel zoom, horsepower and torque curves draw on a dyno chart, and the title slams in with a chromatic split.',
-  badge: 'REDLINE SHAKE CAM · LIVE',
-  scenes: [[0, 'Ignition'], [2, 'Match cuts'], [4.4, 'Nitrous'], [6.6, 'Dyno'], [9.4, 'Title']],
+  id: 'Overdrive', W: CW, H: CH, dur: DUR, fps: 60, seed: 13, poster: T4 + 2,
+  alt: 'Overdrive: a hypercar trailer cut to a 154 BPM rap beat. A tachometer sweeps to the 9,000 RPM redline as the beat builds, night-highway footage cuts on every bar under Dutch angles, a cyan nitrous burst fires into a tunnel zoom, horsepower and torque curves draw on a dyno chart, and the title slams in with a chromatic split.',
+  badge: 'REDLINE SHAKE CAM · 154 BPM',
+  scenes: [[0, 'Ignition'], [T2, 'Match cuts'], [T3, 'Nitrous'], [T4N, 'Match cuts II'], [T4, 'Dyno'], [T5, 'Title']],
   tracks: {
-    V1: [[0, 2, 'Dutch −6° push'], [2, 4.4, '0.4 s match cuts'], [4.4, 6.6, 'Radial tunnel zoom'], [6.6, 9.4, 'Dutch +4° creep'], [9.4, 13, 'Impact shake']],
-    V2: [[0, 2, 'Tach 0 → redline'], [2, 4.4, 'Chromatic words'], [4.4, 6.6, 'NITROUS + flame burst'], [6.6, 9.4, 'HP / torque curves'], [9.4, 13, 'Title slam']],
-    V3: [[2, 4.4, '6 night cutouts'], [4.4, 6.6, 'POV highway'], [6.6, 9.4, 'Car still · dyno bay']],
-    A1: [[0, 2, 'Ignition + rev'], [2, 4.4, '150 BPM kicks'], [4.2, 4.6, 'Turbo spool + drop'], [6.6, 9.4, 'Shift pops'], [9.2, 13, 'Bass drop']]
+    V1: [[0, T2, 'Dutch −6° push'], [T2, T3, 'Cut every 4 beats'], [T3, T4N, 'Radial tunnel zoom'], [T4N, T4, 'Cut every 4 beats'], [T4, T5, 'Dutch +4° creep'], [T5, DUR, 'Impact shake']],
+    V2: [[0, T2, 'Tach 0 → redline'], [T2, T3, 'Chromatic words'], [T3, T4N, 'NITROUS + flame burst'], [T4N, T4, 'Chromatic words'], [T4, T5, 'HP / torque curves'], [T5, DUR, 'Title slam']],
+    V3: [[T2, T3, '4 night cutouts'], [T3, T4N, 'POV highway'], [T4N, T4, '2 night cutouts'], [T4, T5, 'Car still · dyno bay']],
+    A1: [[0, T2, 'Music build + engine rev'], [T2, T3, 'Drop · 154 BPM'], [T3, T4N, 'Breakdown'], [T4N, T4, 'Second drop'], [T4, T5, 'Shift pops'], [T5, DUR, 'Return + title']]
   },
   props: [
     { k: 'redline', label: 'Redline', type: 'range', min: 7000, max: 10000, step: 250, v: 9000, rebuild: true, fmt: v => v.toLocaleString('en-US') + ' rpm' },
@@ -368,6 +381,10 @@ const FILM = {
   ],
   onState(api, playing) {
     const A = api.A;
+    /* the music follows play / pause / sound on-off, and starts exactly where the film is */
+    const m = musicEl();
+    if (playing && A.on) { if (Math.abs(m.currentTime - api.t) > .12) { try { m.currentTime = api.t; } catch (_) {} } const p = m.play(); if (p) p.catch(() => {}); }
+    else m.pause();
     if (playing && A.on && !voice) {
       const c = A.ctx, o1 = c.createOscillator(), o2 = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain();
       o1.type = 'sawtooth'; o2.type = 'square'; lp.type = 'lowpass'; lp.frequency.value = 700; lp.Q.value = 4; g.gain.value = 0;
@@ -376,20 +393,21 @@ const FILM = {
     if (voice && (!playing || !A.on)) { const v = voice; voice = null; v.g.gain.setTargetAtTime(0, v.c.currentTime, .05); setTimeout(() => { try { v.o1.stop(); v.o2.stop(); } catch (_) {} }, 400); }
   },
   build(api) {
-    const { tl, stage, hud, split, G, el, svgEl, rnd, shaker } = api, P = api.props, SH = P.shake;
+    const { tl, stage, hud, split, G, el, svgEl, rnd } = api, P = api.props, SH = P.shake;
     const add = (p, cls, text) => api.add(p, 'div', cls, text);
-    G.set(stage, { transformOrigin: '800px 335px' });
+    G.set(stage, { transformOrigin: `${CW / 2}px ${CH / 2}px` });
     const rpm = { v: 0 };
+    musicEl();   // start downloading the track with the film
 
     /* Bg 5: 35mm grain + halation + dust (HUD, above everything) */
-    const grain = add(hud, 'od-grain'), hal = add(hud, 'od-hal');
-    for (let i = 0; i < 14; i++) { const d = add(hud, 'od-dust'); G.set(d, { x: rnd() * 1600, y: rnd() * 670, scale: .4 + rnd() }); tl.to(d, { x: '+=' + (rnd() * 200 - 100), y: '+=' + (rnd() * 120 - 60), duration: 13, ease: 'none' }, 0); }
+    add(hud, 'od-grain'); add(hud, 'od-hal');
+    for (let i = 0; i < 14; i++) { const d = add(hud, 'od-dust'); G.set(d, { x: rnd() * CW, y: rnd() * CH, scale: .4 + rnd() }); tl.to(d, { x: '+=' + (rnd() * 300 - 150), y: '+=' + (rnd() * 180 - 90), duration: DUR, ease: 'none' }, 0); }
     const top = api.mirror();
-    const speed = add(top, 'od-speed'); const sl = svgEl('svg', { viewBox: '-800 -335 1600 670', width: 1600, height: 670 }); speed.append(sl);
-    for (let i = 0; i < 70; i++) { const a = rnd() * Math.PI * 2, r1 = 160 + rnd() * 260, r2 = r1 + 200 + rnd() * 500; sl.append(svgEl('line', { x1: Math.cos(a) * r1, y1: Math.sin(a) * r1 * .6, x2: Math.cos(a) * r2, y2: Math.sin(a) * r2 * .6, class: i % 5 ? '' : 'c' })); }
+    const speed = add(top, 'od-speed'); const sl = svgEl('svg', { viewBox: `${-CW / 2} ${-CH / 2} ${CW} ${CH}`, width: CW, height: CH }); speed.append(sl);
+    for (let i = 0; i < 70; i++) { const a = rnd() * Math.PI * 2, r1 = 160 + rnd() * 260, r2 = r1 + 200 + rnd() * 500; const kx = VERT ? .6 : 1, ky = VERT ? 1 : .6; sl.append(svgEl('line', { x1: Math.cos(a) * r1 * kx, y1: Math.sin(a) * r1 * ky, x2: Math.cos(a) * r2 * kx, y2: Math.sin(a) * r2 * ky, class: i % 5 ? '' : 'c' })); }
     G.set(speed, { opacity: .25 });
 
-    /* scene 1: ignition + tachometer to the redline */
+    /* scene 1 (0 → drop): ignition while the music builds, the needle hits the redline exactly on the drop */
     const tach = add(top, 'od-tach'); const ts = svgEl('svg', { viewBox: '-200 -200 400 400', width: 400, height: 400 }); tach.append(ts);
     const max = P.redline + 1000, ang = r => -225 + 270 * Math.min(1, r / max), rad = a => a * Math.PI / 180;
     const arc = (r0, r1, R) => { const a0 = rad(ang(r0)), a1 = rad(ang(r1)); return `M${Math.cos(a0) * R} ${Math.sin(a0) * R} A${R} ${R} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${Math.cos(a1) * R} ${Math.sin(a1) * R}`; };
@@ -399,63 +417,87 @@ const FILM = {
     const rd = add(tach, 'od-rpm', '0'); add(tach, 'od-rl', 'RPM × 1000');
     const setRpm = () => { G.set(needle, { rotation: ang(rpm.v) + 90, svgOrigin: '0 0' }); rd.textContent = Math.round(rpm.v).toLocaleString('en-US'); tach.classList.toggle('hot', rpm.v >= P.redline); };
     setRpm();
-    const press = add(top, 'od-press', 'PRESS START'); tl.to(press, { opacity: 0, duration: .05, repeat: 5, yoyo: true }, 0); tl.to(press, { opacity: 0, duration: .1 }, .4);
-    tl.from(tach, { scale: .6, opacity: 0, duration: .5, ease: 'back.out(2)' }, .35);
-    tl.to(rpm, { v: 1200, duration: .3, ease: 'power2.out', onUpdate: setRpm }, .4);
-    tl.to(rpm, { v: P.redline + 300, duration: 1.2, ease: 'power3.in', onUpdate: setRpm }, .75);
-    tl.to(rpm, { v: P.redline - 600, duration: .2, ease: 'power1.inOut', onUpdate: setRpm }, 1.95);
-    tl.fromTo(stage, { rotateZ: 0, scale: 1 }, { rotateZ: -6, scale: 1.12, duration: 1.9, ease: 'power2.in' }, .1);
-    tl.to(speed, { opacity: .7, scale: 1.4, duration: 1.6, ease: 'power2.in' }, .4);
-    api.cue(.4, a => { a.impact(.7); a.osc(55, .6, { type: 'sawtooth', v: .25, lp: 400, to: 110 }); });
-    api.shake(1.7, .3, 8 * SH, 30, 1.5 * SH);
-    tl.to(tach, { x: -520, scale: .5, opacity: .9, duration: .35, ease: 'power4.inOut' }, 1.95);
+    /* intro backdrop: night supercar footage fades up from black, pushes in and sharpens as the revs climb */
+    /* a photo underneath shows at once; the clip fades over it as soon as it has loaded */
+    const intro = api.stock({ photo: api.PX(5880077, 1280), video: api.PXV('5309381/5309381-hd_1280_720_25fps.mp4'), from: 0, to: T2 + .3, cls: 'od-intro', fallback: 'radial-gradient(circle at 50% 60%, #2a0d05, #08080a 70%)', label: 'PEXELS · SUPERCARS', alt: 'Supercar at night' });
+    stage.prepend(intro);
+    tl.set(intro, { autoAlpha: 0 }, 0);
+    tl.fromTo(intro, { autoAlpha: 0 }, { autoAlpha: 1, duration: .8, ease: 'power1.out', immediateRender: false }, .1);
+    tl.fromTo(intro, { scale: 1.3, filter: 'blur(8px)' }, { scale: 1.06, filter: 'blur(0px)', duration: T2 - .2, ease: 'sine.inOut', immediateRender: false }, .1);
+    tl.set(intro, { autoAlpha: 0 }, T2);
+    const vig = add(top, 'od-vig'); tl.set(vig, { autoAlpha: 1 }, 0); tl.to(vig, { autoAlpha: 0, duration: .2 }, T2);
+    /* ignition: headlights flash on, then breathe with the revs */
+    const lamps = [add(top, 'od-lamp l'), add(top, 'od-lamp r')];
+    tl.set(lamps, { autoAlpha: 0 }, 0);
+    tl.fromTo(lamps, { autoAlpha: 0, scale: .4 }, { autoAlpha: 1, scale: 1, duration: .12, ease: 'power4.out', immediateRender: false }, 1.5);
+    tl.to(lamps, { autoAlpha: .55, duration: .5, ease: 'power2.out' }, 1.65);
+    tl.to(lamps, { autoAlpha: 1, scale: 1.25, duration: T2 - 2.3, ease: 'power3.in' }, 2.2);
+    tl.to(lamps, { autoAlpha: 0, duration: .15 }, T2);
+    api.flash(1.5, '#BFF6FF', .35, .45);
+    /* one line to read under the meter while it climbs */
+    const arm = add(top, 'od-arm'); arm.append(document.createTextNode('LAUNCH CONTROL · '), el('b', null, 'ARMED'));
+    tl.set(arm, { autoAlpha: 0 }, 0);
+    tl.fromTo(arm, { autoAlpha: 0, letterSpacing: '.9em' }, { autoAlpha: 1, letterSpacing: '.42em', duration: .6, ease: 'expo.out', immediateRender: false }, 1.9);
+    tl.to(arm.querySelector('b'), { opacity: .35, duration: BEAT / 2, repeat: 3, yoyo: true, ease: 'none' }, T2 - 4 * BEAT / 2 - .1);
+    tl.to(arm, { autoAlpha: 0, y: 20, duration: .25 }, T2 - .25);
+    const press = add(top, 'od-press', 'PRESS START');
+    tl.to(press, { opacity: .25, duration: .45, repeat: 1, yoyo: true, ease: 'sine.inOut' }, .1); tl.to(press, { opacity: 0, duration: .3 }, 1.3);
+    tl.from(tach, { scale: .6, opacity: 0, duration: .7, ease: 'back.out(2)' }, 1.3);
+    tl.to(rpm, { v: 1200, duration: .5, ease: 'power2.out', onUpdate: setRpm }, 1.5);
+    tl.to(rpm, { v: P.redline + 300, duration: T2 - 2.2, ease: 'power3.in', onUpdate: setRpm }, 2.1);
+    tl.to(rpm, { v: P.redline - 600, duration: .3, ease: 'power1.inOut', onUpdate: setRpm }, T2 + .05);
+    tl.fromTo(stage, { rotateZ: 0, scale: 1 }, { rotateZ: -6, scale: 1.12, duration: T2 - .1, ease: 'power2.in' }, .1);
+    tl.to(speed, { opacity: .7, scale: 1.4, duration: T2 - 1.2, ease: 'power2.in' }, 1.2);
+    api.cue(1.5, a => { a.impact(.45); a.osc(55, .8, { type: 'sawtooth', v: .18, lp: 400, to: 110 }); });
+    api.shake(T2 - .35, .3, 8 * SH, 30, 1.5 * SH);
+    tl.to(tach, VERT ? { y: -560, scale: .5, opacity: .9, duration: .4, ease: 'power4.inOut' } : { x: -520, scale: .5, opacity: .9, duration: .4, ease: 'power4.inOut' }, T2 - .05);
 
-    /* scene 2: 0.4 s match cuts in skewed frames */
+    /* scene 2 (drop → +6 bars): one cut per bar, a small punch on every beat, each word holds the whole bar */
     const shapes = ['polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%)', 'polygon(0% 0%, 92% 0%, 100% 100%, 8% 100%)'];
-    const frames = CUTS.map((c, i) => {
-      const t0 = 2 + i * CUT;
-      const m = api.stock({ video: c.video && api.PXV(c.video), photo: c.photo && api.PX(c.photo, 1280), from: t0 - .2, to: t0 + CUT + .1, cls: 'od-cut' + (c.grade ? ' night' : ''), fallback: `linear-gradient(${120 + i * 40}deg, #0b1a24, #08080a 60%, #2a0d05)`, label: c.cr, alt: 'Supercar at night in Shibuya' });
+    CUTS.forEach((c, i) => {
+      const t0 = bt(CUT_AT[i][0]), cl = bt(CUT_AT[i][1]) - t0;
+      const m = api.stock({ video: c.video && api.PXV(c.video), photo: c.photo && api.PX(c.photo, 1280), from: t0 - .2, to: t0 + cl + .1, cls: 'od-cut' + (c.grade ? ' night' : ''), fallback: `linear-gradient(${120 + i * 40}deg, #0b1a24, #08080a 60%, #2a0d05)`, label: c.cr, alt: 'Supercar at night in Shibuya' });
       stage.append(m); m.style.clipPath = shapes[i % 2];
-      tl.set(m, { autoAlpha: 0 }, 0); tl.set(m, { autoAlpha: 1 }, t0); tl.set(m, { autoAlpha: 0 }, t0 + CUT);
-      tl.fromTo(m, { scale: 1.18, x: i % 2 ? -60 : 60 }, { scale: 1, x: 0, duration: CUT, ease: 'power3.out', immediateRender: false }, t0);
+      tl.set(m, { autoAlpha: 0 }, 0); tl.set(m, { autoAlpha: 1 }, t0); tl.set(m, { autoAlpha: 0 }, t0 + cl);
+      tl.fromTo(m, { scale: 1.18, x: i % 2 ? -60 : 60 }, { scale: 1.02, x: 0, duration: cl, ease: 'power2.out', immediateRender: false }, t0);
       tl.set(stage, { rotateZ: i % 2 ? 5 : -6 }, t0);
+      for (let b = 1; b < Math.round(cl / BEAT); b++) tl.fromTo(m, { filter: 'brightness(1.35)' }, { filter: 'brightness(1)', duration: .22, ease: 'power2.out', immediateRender: false }, t0 + b * BEAT);
       const w = add(top, 'od-word'); split(w, c.word);
-      tl.set(w, { autoAlpha: 0 }, 0); tl.set(w, { autoAlpha: 1 }, t0); tl.set(w, { autoAlpha: 0 }, t0 + CUT);
-      tl.fromTo(w, { scale: 1.6, skewX: -14, '--ca': '18px' }, { scale: 1, skewX: -8, '--ca': '3px', duration: .25, ease: 'expo.out', immediateRender: false }, t0);
-      api.shake(t0, .16, 10 * SH, 40, 1.2 * SH);
-      api.cue(t0, a => { a.kick(.85); a.hiss(.06, { v: .2, f: 3000 }); });
-      return m;
+      tl.set(w, { autoAlpha: 0 }, 0); tl.set(w, { autoAlpha: 1 }, t0); tl.set(w, { autoAlpha: 0 }, t0 + cl - .05);
+      tl.fromTo(w, { scale: 1.5, skewX: -14, '--ca': '18px' }, { scale: 1, skewX: -8, '--ca': '3px', duration: .35, ease: 'expo.out', immediateRender: false }, t0);
+      tl.to(w, { scale: 1.06, duration: cl - .45, ease: 'none' }, t0 + .35);
+      api.shake(t0, .18, 10 * SH, 40, 1.2 * SH);
+      for (let b = 2; b < 4; b += 2) api.shake(t0 + b * BEAT, .1, 4 * SH, 40, .4 * SH);
+      api.cue(t0, a => a.hiss(.08, { v: .12, f: 3000 }));
     });
-    for (let t = 2; t < 4.4; t += CUT / 2) api.cue(t + CUT / 4, a => a.hat(.07));
-    api.flash(2, '#fff', .2, .8);
-    tl.to(speed, { opacity: .2, scale: 1, duration: .2 }, 2);
+    api.flash(T2, '#fff', .25, .8);
+    tl.to(speed, { opacity: .2, scale: 1, duration: .25 }, T2);
 
-    /* scene 3: NITROUS: tunnel zoom + cyan flame burst */
-    const pov = api.stock({ video: api.PXV('15270404/15270404-hd_1280_720_60fps.mp4'), from: 4.2, to: 6.8, cls: 'od-pov', fallback: 'radial-gradient(circle at 50% 55%, #1a2a3a, #08080a 60%)', label: 'PEXELS · NIGHT HIGHWAY' }); stage.append(pov);
-    tl.set(pov, { autoAlpha: 0 }, 0); tl.set(pov, { autoAlpha: 1 }, 4.4); tl.set(pov, { autoAlpha: 0 }, 6.6);
-    tl.set(stage, { rotateZ: 0 }, 4.4);
-    tl.fromTo(stage, { scale: 1 }, { scale: 1 + .5 * P.nitro, duration: 2.1, ease: 'power2.in', immediateRender: false }, 4.45);
-    tl.fromTo(speed, { opacity: .35, scale: .8 }, { opacity: .95, scale: 2.2, duration: 2.1, ease: 'power2.in', immediateRender: false }, 4.45);
+    /* scene 3 (2 bars): NITROUS, tunnel zoom + cyan flame burst */
+    const pov = api.stock({ video: api.PXV('15270404/15270404-hd_1280_720_60fps.mp4'), from: T3 - .2, to: T4N + .2, cls: 'od-pov', fallback: 'radial-gradient(circle at 50% 55%, #1a2a3a, #08080a 60%)', label: 'PEXELS · NIGHT HIGHWAY' }); stage.append(pov);
+    tl.set(pov, { autoAlpha: 0 }, 0); tl.set(pov, { autoAlpha: 1 }, T3); tl.set(pov, { autoAlpha: 0 }, T4N);
+    tl.set(stage, { rotateZ: 0 }, T3);
+    tl.fromTo(stage, { scale: 1 }, { scale: 1 + .5 * P.nitro, duration: T4N - T3 - .05, ease: 'power2.in', immediateRender: false }, T3 + .05);
+    tl.fromTo(speed, { opacity: .35, scale: .8 }, { opacity: .95, scale: 2.2, duration: T4N - T3 - .05, ease: 'power2.in', immediateRender: false }, T3 + .05);
     const nos = add(top, 'od-nos'); split(nos, 'NITROUS');
-    tl.set(nos, { autoAlpha: 0 }, 0); tl.set(nos, { autoAlpha: 1 }, 4.55);
-    tl.fromTo(nos.querySelectorAll('.mo-ch'), { scaleX: 2.4, opacity: 0, '--ca': '30px' }, { scaleX: 1, opacity: 1, '--ca': '4px', duration: .35, stagger: .04, ease: 'expo.out', immediateRender: false }, 4.55);
-    tl.to(nos, { scale: 1.6, opacity: 0, duration: .4, ease: 'power3.in' }, 6.2);
+    tl.set(nos, { autoAlpha: 0 }, 0); tl.set(nos, { autoAlpha: 1 }, T3 + .1);
+    tl.fromTo(nos.querySelectorAll('.mo-ch'), { scaleX: 2.4, opacity: 0, '--ca': '30px' }, { scaleX: 1, opacity: 1, '--ca': '4px', duration: .45, stagger: .05, ease: 'expo.out', immediateRender: false }, T3 + .1);
+    tl.to(nos, { scale: 1.6, opacity: 0, duration: .4, ease: 'power3.in' }, T4N - .45);
     const N = Math.round((api.lite ? 26 : 54) * P.nitro), flames = add(top, 'od-flames');
     for (let i = 0; i < N; i++) {
-      const f = add(flames, 'od-f'), a = (-.5 + rnd()) * .9 + Math.PI, d = 300 + rnd() * 700 * P.nitro, t = 4.5 + rnd() * .9;
-      tl.fromTo(f, { x: 0, y: 0, scale: .3 + rnd() * .6, opacity: 1 }, { x: Math.cos(a) * d, y: Math.sin(a) * d * .45, scale: 1.4 + rnd() * 2, opacity: 0, duration: .55 + rnd() * .5, ease: 'power2.out', immediateRender: false }, t);
+      const f = add(flames, 'od-f'), a = (-.5 + rnd()) * .9 + (VERT ? Math.PI / 2 : Math.PI), d = 300 + rnd() * 700 * P.nitro, t = T4N - 1.25 + rnd() * 1.3;
+      tl.fromTo(f, { x: 0, y: 0, scale: .3 + rnd() * .6, opacity: 1 }, { x: Math.cos(a) * d * (VERT ? .45 : 1), y: Math.sin(a) * d * (VERT ? 1 : .45), scale: 1.4 + rnd() * 2, opacity: 0, duration: .6 + rnd() * .6, ease: 'power2.out', immediateRender: false }, t);
     }
-    tl.set(flames, { autoAlpha: 0 }, 0); tl.set(flames, { autoAlpha: 1 }, 4.45); tl.set(flames, { autoAlpha: 0 }, 6.4);
-    api.cue(4.0, a => a.osc(700, .45, { v: .08, to: 3400, a: .4 })); api.cue(4.4, a => { a.drop(.95); a.hiss(.5, { v: .3, type: 'bandpass', f: 1800, to: 300, q: .8 }); });
-    api.shake(4.4, .5, 22 * SH, 34, 2.5 * SH); api.flash(4.4, '#00F0FF', .35, .7);
-    tl.to(rpm, { v: P.redline + 500, duration: .4, onUpdate: setRpm }, 4.4);
-    for (let t = 4.4; t < 6.6; t += CUT) api.cue(t, a => a.kick(.9));
+    tl.set(flames, { autoAlpha: 0 }, 0); tl.set(flames, { autoAlpha: 1 }, T4N - 1.3); tl.set(flames, { autoAlpha: 0 }, T4N + .7);
+    api.cue(T3 - .5, a => a.osc(700, .45, { v: .06, to: 3400, a: .4 })); api.cue(T3, a => a.hiss(.6, { v: .22, type: 'bandpass', f: 1800, to: 300, q: .8 }));
+    api.shake(T3, .3, 10 * SH, 34, 1.2 * SH); api.shake(T4N, .5, 22 * SH, 34, 2.5 * SH); api.flash(T4N, '#00F0FF', .45, .8);
+    tl.to(rpm, { v: P.redline + 500, duration: .4, onUpdate: setRpm }, T3);
 
-    /* scene 4: dyno chart */
+    /* scene 4 (3 bars): dyno chart, the curves draw slowly enough to read the numbers */
     const bay = api.stock({ photo: api.PX(5880077, 1280), cls: 'od-bay', fallback: 'linear-gradient(160deg,#1b1b22,#08080a)', alt: 'Sports car on a city street at night' }); stage.append(bay);
-    tl.set(bay, { autoAlpha: 0 }, 0); tl.set(bay, { autoAlpha: 1 }, 6.6); tl.set(bay, { autoAlpha: 0 }, 9.4);
-    tl.fromTo(stage, { scale: 1, rotateZ: 4 }, { scale: 1.08, rotateZ: 2, duration: 2.8, ease: 'sine.inOut', immediateRender: false }, 6.6);
-    tl.set(speed, { opacity: 0 }, 6.6);
+    tl.set(bay, { autoAlpha: 0 }, 0); tl.set(bay, { autoAlpha: 1 }, T4); tl.set(bay, { autoAlpha: 0 }, T5);
+    tl.fromTo(stage, { scale: 1, rotateZ: 4 }, { scale: 1.08, rotateZ: 2, duration: T5 - T4, ease: 'sine.inOut', immediateRender: false }, T4);
+    tl.set(speed, { opacity: 0 }, T4);
     const dyno = add(top, 'od-dyno'); const dh = add(dyno, 'od-dh'); dh.append(el('b', null, 'DYNO RUN 07'), el('span', null, 'WHEEL HP · TORQUE NM'));
     const ds = svgEl('svg', { viewBox: '0 0 640 300', class: 'od-ds' }); dyno.append(ds);
     for (let x = 0; x <= 640; x += 80) ds.append(svgEl('line', { x1: x, y1: 0, x2: x, y2: 300, class: 'g' }));
@@ -463,35 +505,45 @@ const FILM = {
     const hp = svgEl('path', { d: 'M0 290 C120 270 220 180 330 120 S520 40 640 30', class: 'hp', pathLength: 1 }), tq = svgEl('path', { d: 'M0 230 C90 120 200 70 300 70 S520 100 640 150', class: 'tq', pathLength: 1 });
     ds.append(hp, tq);
     const rd2 = add(dyno, 'od-read'); const hpN = el('b', 'c'), tqN = el('b', 'o'); const r1 = el('div'), r2 = el('div'), r3 = el('div'); r1.append(hpN, el('span', null, 'HP')); r2.append(tqN, el('span', null, 'NM')); r3.append(el('b', null, '2.3 s'), el('span', null, '0–100 KM/H')); rd2.append(r1, r2, r3);
-    tl.set(dyno, { autoAlpha: 0 }, 0); tl.set(dyno, { autoAlpha: 1 }, 6.6); tl.set(dyno, { autoAlpha: 0 }, 9.4);
-    tl.from(dyno, { x: 200, skewX: -12, opacity: 0, duration: .45, ease: 'expo.out' }, 6.6);
-    tl.fromTo([hp, tq], { attr: { 'stroke-dasharray': 1, 'stroke-dashoffset': 1 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 2.2, stagger: .15, ease: 'power2.inOut', immediateRender: true }, 6.8);
-    api.count(hpN, 0, 1200, 6.8, 2.2, v => Math.round(v).toLocaleString('en-US'), 'power2.inOut'); api.count(tqN, 0, 1050, 6.95, 2.1, v => Math.round(v).toLocaleString('en-US'), 'power2.inOut');
-    tl.to(tach, { x: -560, y: 40, scale: .42, duration: .4, ease: 'power3.inOut' }, 6.6);
-    [6.9, 7.6, 8.3, 9.0].forEach((t, i) => { tl.to(rpm, { v: P.redline - 200, duration: .6, ease: 'power2.in', onUpdate: setRpm }, t).to(rpm, { v: P.redline * .62, duration: .1, ease: 'none', onUpdate: setRpm }, t + .6); api.cue(t + .6, a => { a.hiss(.12, { v: .22, type: 'bandpass', f: 2600, q: 1.5 }); a.osc(90, .08, { type: 'square', v: .12, lp: 900 }); }); });
-    api.flash(6.6, '#FF3B00', .25, .5);
+    tl.set(dyno, { autoAlpha: 0 }, 0); tl.set(dyno, { autoAlpha: 1 }, T4); tl.set(dyno, { autoAlpha: 0 }, T5);
+    tl.from(dyno, { x: 200, skewX: -12, opacity: 0, duration: .5, ease: 'expo.out' }, T4);
+    const draw = 14 * BEAT;
+    tl.fromTo([hp, tq], { attr: { 'stroke-dasharray': 1, 'stroke-dashoffset': 1 } }, { attr: { 'stroke-dashoffset': 0 }, duration: draw, stagger: .2, ease: 'power2.inOut', immediateRender: true }, T4 + .3);
+    api.count(hpN, 0, 1200, T4 + .3, draw, v => Math.round(v).toLocaleString('en-US'), 'power2.inOut'); api.count(tqN, 0, 1050, T4 + .5, draw, v => Math.round(v).toLocaleString('en-US'), 'power2.inOut');
+    tl.to(tach, VERT ? { x: 0, y: 480, scale: .5, duration: .4, ease: 'power3.inOut' } : { x: -560, y: 40, scale: .42, duration: .4, ease: 'power3.inOut' }, T4);
+    /* a gear shift on every second beat of the bar grid */
+    [3, 7, 11, 15, 19].map(b => T4 + b * BEAT - .6).forEach(t => { tl.to(rpm, { v: P.redline - 200, duration: .55, ease: 'power2.in', onUpdate: setRpm }, t).to(rpm, { v: P.redline * .62, duration: .1, ease: 'none', onUpdate: setRpm }, t + .55); api.cue(t + .55, a => { a.hiss(.12, { v: .16, type: 'bandpass', f: 2600, q: 1.5 }); a.osc(90, .08, { type: 'square', v: .08, lp: 900 }); }); });
+    api.flash(T4, '#FF3B00', .3, .5);
 
-    /* scene 5: title slam with chromatic split */
-    tl.set(stage, { rotateZ: 0, scale: 1 }, 9.4);
+    /* scene 5 (to the end): title slam on the bar, holds 4 s, hard cut to black on the last beat */
+    tl.set(stage, { rotateZ: 0, scale: 1 }, T5);
     const tt = add(top, 'od-title'); const tch = split(tt, P.title);
     const sub = add(top, 'od-sub', 'REDLINE HEIST · COMING SOON');
-    tl.set([tt, sub], { autoAlpha: 0 }, 0); tl.set([tt, sub], { autoAlpha: 1 }, 9.4);
-    tl.fromTo(tch, { y: -260, scaleY: 1.8, opacity: 0, '--ca': '26px' }, { y: 0, scaleY: 1, opacity: 1, '--ca': '2px', duration: .45, stagger: .045, ease: 'expo.out', immediateRender: false }, 9.45);
-    tl.from(sub, { opacity: 0, letterSpacing: '1em', duration: .8, ease: 'expo.out' }, 10.1);
-    tl.fromTo(tt, { skewX: 0 }, { skewX: -8, duration: .3, ease: 'power2.out', immediateRender: false }, 9.9);
-    tl.to(tach, { x: 610, y: 150, scale: .38, opacity: .7, duration: .5, ease: 'power3.inOut' }, 9.4);
-    tl.to(rpm, { v: max, duration: .5, ease: 'power3.in', onUpdate: setRpm }, 11.6);
-    api.shake(9.4, .6, 26 * SH, 34, 3 * SH); api.flash(9.4, '#fff', .3, .9);
-    api.cue(9.2, a => a.riser(.25, .12)); api.cue(9.4, a => { a.drop(1); a.impact(.8); }); api.cue(12.1, a => a.impact(.6));
-    tl.to([tt, sub, tach], { opacity: 0, duration: .25 }, 12.6);
+    tl.set([tt, sub], { autoAlpha: 0 }, 0); tl.set([tt, sub], { autoAlpha: 1 }, T5);
+    tl.fromTo(tch, { y: -260, scaleY: 1.8, opacity: 0, '--ca': '26px' }, { y: 0, scaleY: 1, opacity: 1, '--ca': '2px', duration: .5, stagger: .05, ease: 'expo.out', immediateRender: false }, T5 + .05);
+    tl.from(sub, { opacity: 0, letterSpacing: '1em', duration: 1, ease: 'expo.out' }, T5 + BAR / 2);
+    tl.fromTo(tt, { skewX: 0 }, { skewX: -8, duration: .3, ease: 'power2.out', immediateRender: false }, T5 + BEAT);
+    tl.to(tach, VERT ? { x: 0, y: 470, scale: .42, opacity: .7, duration: .5, ease: 'power3.inOut' } : { x: 610, y: 150, scale: .38, opacity: .7, duration: .5, ease: 'power3.inOut' }, T5);
+    tl.to(rpm, { v: max, duration: .8, ease: 'power3.in', onUpdate: setRpm }, END - 1.4);
+    api.shake(T5, .6, 26 * SH, 34, 3 * SH); api.flash(T5, '#fff', .35, .9);
+    api.cue(T5, a => a.impact(.6)); api.cue(T5 + 2 * BAR, a => a.impact(.4));
+    tl.to([tt, sub, tach], { opacity: 0, duration: .25 }, END - .3);
     add(hud, 'od-blk');
-    tl.fromTo(api.view, { '--od-black': 0 }, { '--od-black': 1, duration: .2, immediateRender: false }, 12.75);
+    tl.fromTo(api.view, { '--od-black': 0 }, { '--od-black': 1, duration: .2, immediateRender: false }, END - .1);
 
-    /* engine voice follows the tach */
-    api.tick(() => { if (!voice || !api.playing) return; const f = 28 + rpm.v / max * 160, now = voice.c.currentTime; voice.o1.frequency.setTargetAtTime(f, now, .03); voice.o2.frequency.setTargetAtTime(f * .5, now, .03); voice.lp.frequency.setTargetAtTime(300 + rpm.v / max * 2600, now, .05); voice.g.gain.setTargetAtTime(api.t < .4 || api.t > 12.6 ? 0 : .09, now, .08); });
+    /* keep the music locked to the film (seek, restart, loop) and the engine voice following the tach */
+    api.tick(() => {
+      if (music && api.playing && api.A.on && Math.abs(music.currentTime - api.t) > .2) { try { music.currentTime = api.t; } catch (_) {} if (music.paused) { const p = music.play(); if (p) p.catch(() => {}); } }
+      if (!voice || !api.playing) return;
+      const f = 28 + rpm.v / max * 160, now = voice.c.currentTime;
+      voice.o1.frequency.setTargetAtTime(f, now, .03); voice.o2.frequency.setTargetAtTime(f * .5, now, .03); voice.lp.frequency.setTargetAtTime(300 + rpm.v / max * 2600, now, .05);
+      const loud = (api.t > 1.4 && api.t < T2 + .3) || (api.t > T4 && api.t < T5);   // engine under the intro and the dyno only: the track carries the rest
+      voice.g.gain.setTargetAtTime(loud ? .05 : 0, now, .08);
+    });
   }
 };
 function demo(root, H) { H.motion(root, FILM); }
 
+  { const cur = document.getElementById(VERT ? 'arReel' : 'arWide'); if (cur) cur.setAttribute('aria-current', 'page'); }
   demo(document.getElementById('mo'), H);
 })();

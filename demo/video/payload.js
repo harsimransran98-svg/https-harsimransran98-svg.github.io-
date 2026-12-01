@@ -235,7 +235,7 @@
     const syncMedia = force => {
       const now = performance.now(); if (!force && now - lastSync < 180) return; lastSync = now;
       media.forEach(m => {
-        const near = T >= m.a - 2.6 && T <= m.b + .2;
+        const near = T >= m.a - 8 && T <= m.b + .2;   // fetch footage 8 s ahead: 720p clips often need more than 2-3 s to arrive
         if (near && !m.v.getAttribute('src')) { m.v.preload = 'auto'; m.v.src = m.src; }
         const want = playing && vis && T >= m.a - .4 && T <= m.b + .2;
         if (want && m.v.paused && m.v.getAttribute('src')) { const p = m.v.play(); if (p) p.catch(() => {}); }
