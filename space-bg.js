@@ -109,6 +109,7 @@
         var e = L.t, z = 1 / (1 + 12 * e * e);                            /* steady approach: ~13x closer at the end */
         var lx = cx + ((L.x + L.dx * e) / z) * F * 0.9, ly = cy + (L.y / z) * F * 0.9;
         var sc = Math.min(4.2, 0.26 / z) * (Math.min(W, 1200) / 1200 + 0.3);
+        sc = Math.max(0.05, sc - 5 / 260);                                  /* letters 5 px smaller on screen (sc 1 = 260 px tall) */
         var fi = Math.min(1, L.t * 3.5), fo = Math.min(1, (1 - L.t) * 12);
         var fade = fi * fi * (3 - 2 * fi) * fo * fo * (3 - 2 * fo);          /* eased in / out */
         if(L.blink > 0 && L.t > L.blink && L.t < L.blink + 0.14){              /* neon flicker */
