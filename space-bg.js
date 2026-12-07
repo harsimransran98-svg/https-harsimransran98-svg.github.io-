@@ -68,7 +68,7 @@
   function spawnLetter(){
     var ch = 'BAZOZO'[letterIdx % 6], side = letterIdx % 2 ? 1 : -1;
     letterIdx++;
-    letters.push({ ch:ch, t:0, dur:rnd(3.6, 4.2), x:side * rnd(0.05, 0.16), y:rnd(-0.12, 0.08), dx:side * rnd(0.02, 0.06), rot:rnd(-0.15, 0.15), spin:rnd(-0.2, 0.2), ry:side * rnd(0.45, 0.75),
+    letters.push({ ch:ch, t:0, dur:rnd(5.6, 6.6), x:side * rnd(0.05, 0.16), y:rnd(-0.12, 0.08), dx:side * rnd(0.02, 0.06), rot:rnd(-0.15, 0.15), spin:rnd(-0.2, 0.2), ry:side * rnd(0.45, 0.75),
       blink: Math.random() < 0.4 ? rnd(0.2, 0.55) : -1, ph:rnd(0, 6.28) });   /* ~40% flicker like neon once mid-flight */
   }
 
@@ -91,7 +91,7 @@
     var cx = W / 2, cy = H / 2, i, s;
     for(i = 0; i < stars.length; i++){
       s = stars[i];
-      if(!reduce) s.z -= s.v * (1 + boost * 6) * dt * 2.2;
+      if(!reduce) s.z -= s.v * (1 + boost * 4) * dt * 1.3;
       if(s.z < 0.05){ star(s, true); continue; }
       var px = cx + (s.x / s.z) * F, py = cy + (s.y / s.z) * F;
       if(px < -40 || px > W + 40 || py < -40 || py > H + 40){ star(s, true); continue; }
@@ -102,7 +102,7 @@
     }
     /* B·A·Z·O·Z·O */
     if(!reduce && letterSprites){
-      if(lettersOn && now > nextLetter){ spawnLetter(); nextLetter = now + (letterIdx % 6 === 0 ? 2600 : 900); }
+      if(lettersOn && now > nextLetter){ spawnLetter(); nextLetter = now + (letterIdx % 6 === 0 ? 3800 : 1400); }
       for(i = letters.length - 1; i >= 0; i--){
         var L = letters[i]; L.t += dt / L.dur;
         if(L.t >= 1){ letters.splice(i, 1); continue; }
