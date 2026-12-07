@@ -656,107 +656,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 });
 
 /* ==================================================================
-   gear + chain drivetrain divider (generated SVG, scrubbed to scroll).
-   Every gear angle is derived from one number, chain travel s, so the
-   teeth and the roller chain stay meshed at every scroll position.
-   ================================================================== */
-function gearPath(cx, cy, r, n, phase, o = {}){
-  const step = 2 * Math.PI / n, m = 2 * r / n, ro = r + m * (o.add ?? 0.95), ri = r - m * (o.ded ?? 1.15);
-  const P = (R, a) => (cx + R * Math.cos(a)).toFixed(2) + ' ' + (cy + R * Math.sin(a)).toFixed(2);
-  let d = '';
-  for(let i = 0; i < n; i++){
-    const a = phase + i * step;
-    [[ri, a - step * 0.5], [ri, a - step * 0.29], [ro, a - step * 0.15], [ro, a + step * 0.15], [ri, a + step * 0.29]]
-      .forEach(([R, A], k) => { d += (i === 0 && k === 0 ? 'M' : 'L') + P(R, A); });
-  }
-  d += 'Z';
-  const hole = (hx, hy, hr) => `M${(hx + hr).toFixed(2)} ${hy.toFixed(2)}A${hr.toFixed(2)} ${hr.toFixed(2)} 0 1 0 ${(hx - hr).toFixed(2)} ${hy.toFixed(2)}A${hr.toFixed(2)} ${hr.toFixed(2)} 0 1 0 ${(hx + hr).toFixed(2)} ${hy.toFixed(2)}Z`;
-  d += hole(cx, cy, o.hub ?? r * 0.16);
-  for(let k = 0; k < (o.spokes || 0); k++){ const a = phase + k * 2 * Math.PI / o.spokes; d += hole(cx + Math.cos(a) * r * 0.56, cy + Math.sin(a) * r * 0.56, r * 0.17); }
-  return d;
-}
-
-function buildDrivetrain(){
-  const svg = document.getElementById('gdSvg');
-  if(!svg) return null;
-  const pitch = 2 * Math.PI * 70 / 22;              // chain pitch = sprocket tooth pitch
-  const rad = n => n * pitch / (2 * Math.PI);
-  const cy = 150, rS = rad(22), Ls = 44 * pitch;     // straight run = 44 links
-  const xA = 305, xB = xA + Ls;
-  const L = 2 * Ls + 2 * Math.PI * rS;              // 110 links total
-  const step = n => 2 * Math.PI / n;
-
-  /* gear table. k = radians turned per px of chain travel */
-  const G = [];
-  const A = { id:'A', cx:xA, cy, n:22, r:rS, phase:-Math.PI / 2 + step(22) / 2, k:1 / rS, cls:'gd-sprocket', o:{ add:0.7, ded:0.9, spokes:5 } };
-  const B = { id:'B', cx:xB, cy, n:22, r:rS, phase:-Math.PI / 2 + step(22) / 2, k:1 / rS, cls:'gd-sprocket', o:{ add:0.7, ded:0.9, spokes:5 } };
-  G.push(A, B);
-  function mesh(parent, n, dir, extra){
-    const r = rad(n), sp = step(parent.n), sc = step(n);
-    const delta = (((dir - parent.phase) % sp) + sp) % sp;
-    const g = { n, r, cx: parent.cx + Math.cos(dir) * (parent.r + r), cy: parent.cy + Math.sin(dir) * (parent.r + r),
-      phase: dir + Math.PI + delta * parent.r / r + sc / 2, k: -parent.k * parent.r / r, cls:'gd-gear', o: extra || {} };
-    G.push(g); return g;
-  }
-  const gL = mesh(A, 18, Math.PI, { spokes:5 });
-  mesh(gL, 10, Math.PI * 0.72, { hub:3.4 });
-  const gR = mesh(B, 28, 0, { spokes:6 });
-  mesh(gR, 12, -Math.PI * 0.24, { hub:3.6 });
-
-  const g = (cls) => svgEl('g', cls ? { class: cls } : null);
-  const back = g('gd-back'), front = g('gd-front');
-  svg.append(svgEl('rect', { class:'gd-bed', x:0, y:0, width:1600, height:300 }), back, front);
-
-  /* dotted pitch circles + centre label inside the chain loop */
-  G.forEach(t => back.append(svgEl('circle', { class:'gd-pitch', cx:t.cx.toFixed(2), cy:t.cy.toFixed(2), r:t.r.toFixed(2) })));
-  const label = svgEl('text', { class:'gd-label', x:((xA + xB) / 2).toFixed(1), y:cy + 5, 'text-anchor':'middle' });
-  label.textContent = 'TWELVE DISCIPLINES  ·  ONE DRIVETRAIN';
-  back.append(svgEl('path', { class:'gd-axis', d:`M${xA} ${cy}H${xB}` }), label);
-
-  const gearEls = G.map(t => {
-    const p = svgEl('path', { class:'gd-g ' + t.cls, 'fill-rule':'evenodd', d: gearPath(t.cx, t.cy, t.r, t.n, t.phase, t.o) });
-    (t.cls === 'gd-sprocket' ? front : back).append(p);
-    return p;
-  });
-  G.forEach(t => (t.cls === 'gd-sprocket' ? front : back).append(svgEl('circle', { class:'gd-axle', cx:t.cx.toFixed(2), cy:t.cy.toFixed(2), r:4 })));
-
-  /* roller chain: clockwise stadium path around both sprockets */
-  const top = cy - rS, bot = cy + rS;
-  const d = `M${xA} ${top}L${xB} ${top}A${rS} ${rS} 0 0 1 ${xB} ${bot}L${xA} ${bot}A${rS} ${rS} 0 0 1 ${xA} ${top}Z`;
-  const chain = [
-    { cls:'gd-c-outer', dash:`${(pitch * 1.3).toFixed(3)} ${(pitch * 0.7).toFixed(3)}`, base: pitch * 0.15 },
-    { cls:'gd-c-inner', dash:`${(pitch * 1.05).toFixed(3)} ${(pitch * 0.95).toFixed(3)}`, base: -pitch * 0.975 },
-    { cls:'gd-c-roll', dash:`0.01 ${(pitch - 0.01).toFixed(3)}`, base: 0 }
-  ].map(c => { const p = svgEl('path', { class:c.cls, d, 'stroke-dasharray':c.dash, 'stroke-dashoffset':c.base.toFixed(3) }); front.append(p); return { el:p, base:c.base }; });
-
-  /* twelve coloured links, one per discipline, riding the chain */
-  const along = u => {
-    u = ((u % L) + L) % L;
-    if(u < Ls) return [xA + u, top, 0];
-    u -= Ls; if(u < Math.PI * rS){ const t = -Math.PI / 2 + u / rS; return [xB + rS * Math.cos(t), cy + rS * Math.sin(t), t + Math.PI / 2]; }
-    u -= Math.PI * rS; if(u < Ls) return [xB - u, bot, Math.PI];
-    u -= Ls; const t = Math.PI / 2 + u / rS; return [xA + rS * Math.cos(t), cy + rS * Math.sin(t), t + Math.PI / 2];
-  };
-  const tags = dialCats.map((c, i) => {
-    const el = svgEl('g', { class:'gd-tag' });
-    el.append(svgEl('rect', { x:-15, y:-7.5, width:30, height:15, rx:7.5, fill:c.color }), svgEl('circle', { cx:0, cy:0, r:2.6, class:'gd-tag-pin' }));
-    front.append(el);
-    return { el, u0: (Math.round(i * 110 / 12) + 0.5) * pitch };
-  });
-
-  let lastS = null;
-  function set(s){
-    if(s === lastS) return; lastS = s;
-    G.forEach((t, i) => gearEls[i].setAttribute('transform', `rotate(${(t.k * s * 180 / Math.PI).toFixed(3)} ${t.cx.toFixed(2)} ${t.cy.toFixed(2)})`));
-    chain.forEach(c => c.el.setAttribute('stroke-dashoffset', (c.base - s).toFixed(3)));
-    tags.forEach(t => { const [x, y, a] = along(t.u0 + s); t.el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(a * 180 / Math.PI).toFixed(2)})`); });
-  }
-  set(0);
-  return { set, rS };
-}
-const drivetrain = buildDrivetrain();
-
-/* ==================================================================
    scroll choreography (responsive via gsap.matchMedia)
    ================================================================== */
 const sectionTitles = [...document.querySelectorAll('section:not(.hero) .section-title, .contact-title')];
@@ -771,7 +670,6 @@ mm.add({
   reduced:'(prefers-reduced-motion: reduce)'
 }, ctx => {
   const { desktop, reduced } = ctx.conditions;
-  let meterFn = null;
   const spineFill = document.getElementById('tlSpineFill');
   const spineSvg = document.getElementById('tlSpine');
   const tlHead = document.getElementById('tlHead');
@@ -804,34 +702,6 @@ mm.add({
   ScrollTrigger.create({ trigger:'.hero', start:'top top', end:'+=60%', pin:true, pinSpacing:true, scrub:1, refreshPriority:10 });
   gsap.to('.hero-content', { opacity:0.15, y:-40, scale:0.94, ease:'none', scrollTrigger:{ trigger:'.hero', start:'top top', end:'+=60%', scrub:1 } });
   gsap.to('.hero-bottom', { y:-40, ease:'none', scrollTrigger:{ trigger:'.hero', start:'top top', end:'+=60%', scrub:1 } });   // dial + scroll cue stay fully visible
-
-  /* drivetrain: chain travel + opposing marquees, scrub:1 */
-  if(drivetrain){
-    const svg = document.getElementById('gdSvg');
-    svg.setAttribute('viewBox', desktop ? '0 0 1600 300' : '40 0 760 300');
-    const travel = desktop ? 2400 : 1500;
-    const proxy = { s:0 };
-    let prevS = 0, rpm = 0;
-    const rpmEl = document.getElementById('gdRpm'), travelEl = document.getElementById('gdTravel');
-    gsap.to(proxy, {
-      s: travel, ease:'none',
-      scrollTrigger:{ trigger:'#gearDivider', start:'top bottom', end:'bottom top', scrub:1 },
-      onUpdate: () => drivetrain.set(proxy.s)
-    });
-    const meter = () => {
-      const ds = Math.abs(proxy.s - prevS); prevS = proxy.s;
-      const inst = ds * 60 / (2 * Math.PI * drivetrain.rS) * 60;      // px/frame -> sprocket rpm
-      rpm += (inst - rpm) * 0.12;
-      const r = pad(Math.round(rpm), 3), t = pad(Math.round(proxy.s * 0.8), 4);
-      if(rpmEl.textContent !== r) rpmEl.textContent = r;
-      if(travelEl.textContent !== t) travelEl.textContent = t;
-    };
-    gsap.ticker.add(meter);
-    gsap.fromTo('#gdTrack1', { xPercent:0 }, { xPercent:-25, ease:'none', scrollTrigger:{ trigger:'#gearDivider', start:'top bottom', end:'bottom top', scrub:1 } });
-    gsap.fromTo('#gdTrack2', { xPercent:-25 }, { xPercent:0, ease:'none', scrollTrigger:{ trigger:'#gearDivider', start:'top bottom', end:'bottom top', scrub:1 } });
-    gsap.from('.gd-rig', { scale:0.92, opacity:0.2, ease:'none', scrollTrigger:{ trigger:'#gearDivider', start:'top bottom', end:'top 45%', scrub:1 } });
-    meterFn = meter;
-  }
 
   /* kinetic section titles: per-word mask rise */
   titleWords.forEach((words, i) => {
@@ -881,7 +751,7 @@ mm.add({
   gsap.fromTo('#contactMarquee', { xPercent:0 }, { xPercent:-30, ease:'none', scrollTrigger:{ trigger:'#contact', start:'top bottom', end:'bottom top', scrub:1 } });
   gsap.from('.contact-item', { opacity:0, y:30, duration:0.7, ease:'power3.out', stagger:0.08, scrollTrigger:{ trigger:'.contact-row', start:'top 92%', once:true } });
 
-  return () => { if(meterFn) gsap.ticker.remove(meterFn); ScrollTrigger.removeEventListener('refreshInit', onRefreshInit); };
+  return () => { ScrollTrigger.removeEventListener('refreshInit', onRefreshInit); };
 });
 
 /* ==================================================================

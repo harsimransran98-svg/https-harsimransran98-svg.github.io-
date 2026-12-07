@@ -20,12 +20,20 @@
   function makeSeq(dir, n) { const imgs = new Array(n); let started = false;
     return { n, load() { if (started) return; started = true; const order = []; for (let s = 8; s >= 1; s = s >> 1) for (let i = 0; i < n; i += s) if (!order.includes(i)) order.push(i); order.forEach(i => { const im = new Image(); im.decoding = 'async'; im.src = dir + '/f' + String(i + 1).padStart(3, '0') + '.webp'; imgs[i] = im; }); },
       frame(t) { const i = Math.round(clamp(t, 0, 1) * (n - 1)); for (let k = 0; k < n; k++) { const a = imgs[i - k], b = imgs[i + k]; if (a && a.complete && a.naturalWidth) return a; if (b && b.complete && b.naturalWidth) return b; } return null; } }; }
-  const SEQ = { ignite: makeSeq('thecollection/seq/ignite', 81), garage: makeSeq('thecollection/seq/garage', 101), arrive: makeSeq('thecollection/seq/arrive', 111), walk: makeSeq('thecollection/seq/walk', 101) };
-  SEQ.ignite.load(); setTimeout(() => { SEQ.garage.load(); setTimeout(() => { SEQ.arrive.load(); setTimeout(() => SEQ.walk.load(), 1500); }, 1500); }, 800);
+  const SEQ = { beam: makeSeq('thecollection/seq/beam', 246), garage: makeSeq('thecollection/seq/garage', 101), arrive: makeSeq('thecollection/seq/arrive', 111), walk: makeSeq('thecollection/seq/walk', 101) };
+  SEQ.beam.load(); setTimeout(() => { SEQ.garage.load(); setTimeout(() => { SEQ.arrive.load(); setTimeout(() => SEQ.walk.load(), 1500); }, 1500); }, 800);
   const surface = cvEl => { const c = cvEl.getContext('2d'); let last = null; return { el: cvEl, size() { const r = Math.min(devicePixelRatio || 1, 1.5), b = cvEl.getBoundingClientRect(); cvEl.width = Math.max(2, Math.round(b.width * r)); cvEl.height = Math.max(2, Math.round(b.height * r)); last = null; },
     draw(seq, t) { const im = seq.frame(t); if (!im || im === last) return; last = im; const W = cvEl.width, Hh = cvEl.height, s = Math.max(W / im.naturalWidth, Hh / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; c.drawImage(im, (W - w) / 2, (Hh - h) / 2, w, h); } }; };
   const main = surface($('#seq')), wk = surface($('#wkCv')), wkBg = surface($('#wkBg'));
   const resizeAll = () => { main.size(); wk.size(); wkBg.size(); }; addEventListener('resize', resizeAll);
+
+  /* 01 headlight modes, scrubbed by scroll through the beam clip (246 frames @ 24 fps = 10.2 s).
+     Each mode maps a slice of the scene's scroll to a slice of clip time; blinking flips between
+     an "on" and an "off" frame so the lights flash as you scroll. */
+  const BEAM_LEN = 245 / 24, BEAM = [[0, .08, .5, .62, 'OFF'], [.08, .25, .62, 1.4, 'DRL ON'], [.25, .45, 1.4, 3.2, 'HIGH BEAM'], [.45, .62, 3.2, 5.8, 'LOW BEAM'], [.62, .82, -1, -1, 'BLINKING'], [.82, 1, 9.0, 10.2, 'DRL ON']];
+  const beamAt = u => { u = clamp(u, 0, 1); const b = BEAM.find(m => u <= m[1]) || BEAM[BEAM.length - 1], k = (u - b[0]) / (b[1] - b[0]);
+    const sec = b[2] < 0 ? (Math.floor(k * 10) % 2 ? 8.7 : 9.3) : b[2] + (b[3] - b[2]) * k; return { t: sec / BEAM_LEN, mode: b[4] }; };
+  const BEAM_END = 9.5; let beamMode = 'OFF';
 
   /* ceiling light strips that switch on with scroll */
   const strips = $('#strips'), STRIPS = Array.from({ length: small ? 3 : 5 }, () => { const i = el('i'); strips.append(i); return i; });
@@ -77,7 +85,7 @@
   const lSeq = $('#lSeq'), cvMain = $('#seq'), lDoors = $('#lDoors'), lWalk = $('#lWalk'), dark = $('#dark'), flash = $('#flash'), lGar = $('#lGarage'), lPaint = $('#lPaint'), lFin = $('#lFinale'), fin = $('#finale');
   tl.set(lSeq, { autoAlpha: 1 }, 0); tl.to('#hint', { autoAlpha: 0, duration: 1 }, .4);
   /* 01 lights on: the headlight ignites, then the garage lights come up strip by strip */
-  tl.to(dark, { opacity: 0, duration: 1.6 }, .5); tl.fromTo(F, { bright: .25 }, { bright: 1, duration: 6 }, .5);
+  gsap.set(dark, { opacity: 0 }); /* the car is visible from the first screen; its lights wake with scroll */ tl.fromTo(F, { bright: .25 }, { bright: 1, duration: 6 }, .5);
   STRIPS.forEach((s2, i) => { const at = 7 + i * .9; tl.to(s2, { opacity: 1, duration: .15 }, at); tl.to(s2, { opacity: .25, duration: .08 }, at + .2); tl.to(s2, { opacity: 1, duration: .1 }, at + .35); });
   tl.to(strips, { autoAlpha: 0, duration: 1 }, 13.4);
   tl.fromTo(tPre, { autoAlpha: 0, letterSpacing: '1.4em' }, { autoAlpha: 1, letterSpacing: '.6em', duration: 1.6 }, 1.5); tl.to(tPre, { autoAlpha: 0, duration: .8 }, 5);
@@ -113,14 +121,14 @@
   /* ---------------- per-frame ---------------- */
   const sub = $('#sub'), tf = $('#tf'), gear = $('#gear'), lapEl = $('#lap'); let curSub = -1;
   gsap.ticker.add(() => { const p = tl.progress() * 100;
-    if (p < 7) main.draw(SEQ.ignite, .14 + .86 * p / 7); else if (p < 14) main.draw(SEQ.garage, (p - 7) / 7); else if (p < 26.2) main.draw(SEQ.arrive, (p - 14) / 11);
-    cvMain.style.opacity = p < 26 ? String(F.bright) : '';
+    if (p < BEAM_END) { const b = beamAt(p / BEAM_END); main.draw(SEQ.beam, b.t); beamMode = b.mode; } else if (p < 14) main.draw(SEQ.garage, (p - BEAM_END) / (14 - BEAM_END)); else if (p < 26.2) main.draw(SEQ.arrive, (p - 14) / 11);
+    cvMain.style.opacity = p < BEAM_END ? '1' : p < 26 ? String(F.bright) : '';
     if (p > 36 && p < 48.5) { const t = (p - 37) / 9.5; wk.draw(SEQ.walk, t); wkBg.draw(SEQ.walk, t); }
     if (p > 26 && p < 37.5) placeTags();
     const k = clamp((p - 39) / 5.5, 0, 1); specRows.forEach((r, i) => r.classList.toggle('on', k > i / SPEC.length));
     [[lGar, vGarage], [lFin, vFinale]].forEach(([l, v]) => { const on = +getComputedStyle(l).opacity > .02; if (on && v.paused) v.play().catch(() => {}); else if (!on && !v.paused) v.pause(); });
     const s = SUBS.findIndex(([a, b]) => p >= a && p <= b); if (s !== curSub) { curSub = s; if (s >= 0) { sub.textContent = SUBS[s][2]; gsap.fromTo(sub, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .6 }); } else gsap.to(sub, { opacity: 0, duration: .4 }); }
-    tf.style.strokeDashoffset = String(151 * (1 - p / 100)); const lp = LAPS.filter(([a]) => p >= a).pop(); gear.textContent = lp[2]; lapEl.textContent = lp[1]; });
+    tf.style.strokeDashoffset = String(151 * (1 - p / 100)); const lp = LAPS.filter(([a]) => p >= a).pop(); gear.textContent = lp[2]; lapEl.textContent = p < BEAM_END ? 'LIGHTS · ' + beamMode : lp[1]; });
 
   /* ---------------- menu, jumps, magnetic buttons ---------------- */
   const burger = $('.burger'), laps = $('#laps'), JUMP = { lights: 8, arrive: 18, doors: 33, spin: 42, stock: 52, garage: 83, finale: 97 };
