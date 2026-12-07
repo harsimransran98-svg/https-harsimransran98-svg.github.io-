@@ -1052,7 +1052,34 @@ function initHeroGL(){
   animate();
   return { setTint(hex){ material.color.set(hex); } };
 }
+/* dark-mode asteroid-field video behind the hero: sources attached only in dark mode, so light mode never downloads it */
+function loadHeroSpace(){
+  const v = document.getElementById('heroSpace');
+  if(!v) return;
+  const saveData = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+  const isDark = () => document.documentElement.getAttribute('data-theme') !== 'light';
+  const start = () => {
+    if(!v.dataset.ready){
+      v.dataset.ready = '1';
+      v.poster = 'images/hero/space/space-poster.webp';
+      if(!prefersReduced && !saveData){
+        v.src = 'images/hero/space/space.mp4';
+      }
+    }
+    v.classList.add('on');
+    if(!prefersReduced && !saveData){ const p = v.play(); if(p && p.catch) p.catch(() => {}); }
+  };
+  const stop = () => { v.classList.remove('on'); v.pause(); };
+  if(isDark()) start();
+  new MutationObserver(() => isDark() ? start() : stop())
+    .observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
+  /* pause while the hero is off screen */
+  if('IntersectionObserver' in window) new IntersectionObserver(es => { if(!v.dataset.ready || !isDark() || prefersReduced) return; es[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(v);
+}
+loadHeroSpace();
 function loadHeroGL(){
+  /* the asteroid video already gives the hero its 3D depth: skip the particle field and its ~600 KB library */
+  if(document.getElementById('heroSpace')) return;
   const saveData = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
   if(prefersReduced || window.THREE || isTouch || saveData || window.innerWidth < 900) return;
   /* the particle field only shows in dark mode: skip the ~600 KB library in light mode (the default) */

@@ -242,6 +242,17 @@ html.menu-open, html.menu-open body{ overflow:hidden; }
   position:relative; min-height:100svh; display:flex; flex-direction:column; justify-content:center;
   padding-top:var(--nav-h); overflow:hidden;
 }
+/* dark-mode asteroid-field loop (main.js loadHeroSpace) + a shade that keeps the headline side readable */
+.hero-space{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none;
+  opacity:0; transition:opacity 1.6s ease; }
+.hero-space.on{ opacity:.9; }
+.hero-space-shade{ position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 45%, transparent 75%),
+             linear-gradient(0deg, var(--bg) 0%, transparent 28%); }
+[data-theme="light"] .hero-space, [data-theme="light"] .hero-space-shade{ display:none; }
+/* dark mode: let the asteroid field fill the right side instead of the screenshot cards */
+:root:not([data-theme="light"]) .hero .hs-card{ display:none; }
+@media(max-width:900px){ .hero-space.on{ opacity:.6; } }
 #hero-gl{ position:absolute; inset:0; z-index:0; opacity:0.55; }
 
 .hero-content{ position:relative; z-index:2; }

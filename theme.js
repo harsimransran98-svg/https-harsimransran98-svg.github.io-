@@ -1,4 +1,4 @@
-/* Light / dark theme. Light is the default; the visitor's choice is remembered.
+/* Light / dark theme. Dark is the default; the visitor's choice is remembered.
    Loaded in <head> without defer so the page never flashes the wrong theme. */
 (function(){
   var root = document.documentElement, saved = null;
@@ -8,7 +8,7 @@
     var m = document.querySelector('meta[name="theme-color"]');
     if(m) m.content = t === 'dark' ? '#09090b' : '#ECE1CE';
   }
-  apply(saved === 'dark' ? 'dark' : 'light');
+  apply(saved === 'light' ? 'light' : 'dark');
   document.addEventListener('DOMContentLoaded', function(){
     var btn = document.getElementById('themeBtn');
     if(!btn) return;
