@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>No-Show Cost Calculator for Med Spas &amp; Clinics · Bazozo</title>
+<meta name="description" content="Free calculator: see what no-shows and late cancellations cost your med spa, salon or clinic every year, and how much you could win back with deposits, reminders and a waitlist.">
+<link rel="canonical" href="https://bazozo.in/tools/no-show-calculator.html">
+<meta property="og:title" content="What are no-shows costing your clinic?">
+<meta property="og:description" content="Free 20-second calculator for med spas, salons and clinics.">
+<meta property="og:image" content="https://bazozo.in/og-image-v2.jpg">
+<meta property="og:url" content="https://bazozo.in/tools/no-show-calculator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;700;800&family=Funnel+Sans:wght@400;500;600;700&family=Syne+Mono&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="calc.css?v=20261207a">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">bazozo<span class="dot"></span></a>
+  <span class="tag">FREE TOOL · 01</span>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker">NO-SHOW COST CALCULATOR</p>
+    <h1>What are empty chairs <em>really</em> costing you?</h1>
+    <p class="lede">Move the sliders to match your clinic. It takes about 20 seconds, and nothing you enter leaves this page.</p>
+  </section>
+
+  <section class="calc" aria-label="Calculator">
+    <div class="inputs">
+      <fieldset class="cur" aria-label="Currency">
+        <legend>Currency</legend>
+        <div class="seg" id="cur">
+          <button type="button" data-c="USD" class="on">$ USD</button>
+          <button type="button" data-c="GBP">£ GBP</button>
+          <button type="button" data-c="EUR">€ EUR</button>
+          <button type="button" data-c="AUD">A$ AUD</button>
+          <button type="button" data-c="CAD">C$ CAD</button>
+          <button type="button" data-c="AED">AED</button>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="val">Average treatment value</label>
+        <div class="row"><input type="range" id="val" min="20" max="2000" step="10" value="450"><output id="valO" for="val"></output></div>
+      </div>
+      <div class="field">
+        <label for="ns">No-shows &amp; late cancels per week</label>
+        <div class="row"><input type="range" id="ns" min="0" max="30" step="1" value="3"><output id="nsO" for="ns"></output></div>
+      </div>
+      <div class="field">
+        <label for="wk">Weeks open per year</label>
+        <div class="row"><input type="range" id="wk" min="20" max="52" step="1" value="52"><output id="wkO" for="wk"></output></div>
+      </div>
+      <div class="field">
+        <label for="rc">Share you think you could win back <small>(your estimate)</small></label>
+        <div class="row"><input type="range" id="rc" min="0" max="100" step="5" value="50"><output id="rcO" for="rc"></output></div>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <p class="rlabel">No-shows cost you</p>
+      <p class="big" id="year">$0</p>
+      <p class="per">a year</p>
+      <div class="split">
+        <div><span class="mono">PER MONTH</span><strong id="month">$0</strong></div>
+        <div><span class="mono">EMPTY CHAIRS / YEAR</span><strong id="chairs">0</strong></div>
+      </div>
+      <div class="win">
+        <span class="mono">YOU COULD WIN BACK</span>
+        <strong id="back">$0</strong>
+        <div class="bar"><i id="barI"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fixes">
+    <p class="kicker">THE 3 FIXES</p>
+    <ol>
+      <li><b>Deposit at booking.</b> People who've paid show up.</li>
+      <li><b>Two reminders with one-tap confirm:</b> one a day before and one 2 hours before.</li>
+      <li><b>Auto-fill from a waitlist.</b> When someone cancels, the next client gets a text and books the slot in one tap. <em>This is the one most clinics miss.</em></li>
+    </ol>
+  </section>
+
+  <section class="cta">
+    <h2>Want all three running <em>on autopilot</em>?</h2>
+    <p>We build booking apps under your own brand for med spas, salons and clinics, with deposits, reminders and a waitlist built in. No marketplace listing your competitors next to you.</p>
+    <div class="btns">
+      <a class="btn primary" id="wa" href="https://wa.me/917347500770" target="_blank" rel="noopener">Send me my numbers on WhatsApp</a>
+      <a class="btn" id="mail" href="mailto:hello@bazozo.in">Email hello@bazozo.in</a>
+    </div>
+    <p class="fine">The figures are estimates based on what you enter, not a guarantee.</p>
+  </section>
+</main>
+
+<footer class="foot"><a href="../">bazozo.in</a> · <a href="../privacy-policy.html">Privacy</a> · <a href="https://instagram.com/bazozo.in/" target="_blank" rel="noopener">Instagram</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="calc.js?v=20261207a"></script>
+</body>
+</html>
