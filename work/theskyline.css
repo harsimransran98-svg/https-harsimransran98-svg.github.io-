@@ -1,8 +1,8 @@
 /* Your Developments · The Skyline. Swap these three to re-theme in seconds. */
 :root{
-  --bg:#07080B;
+  --bg:#030304;
   --text:#F3EEE4;
-  --accent:#D9B26F;
+  --accent:#FFB72B;
   --accent-2:#7FB3D5;
   --dim:rgba(243,238,228,.62);
   --line:rgba(243,238,228,.18);
@@ -143,3 +143,30 @@ img{ display:block; }
   .tw{ left:50%; transform:translateX(-50%); top:calc(var(--lb) + 1vh); bottom:auto; height:52vh; }
   .am.a1{ left:14px; right:14px; width:auto; height:40vh; } .am.a2{ display:none; } .am-list{ left:14px; right:14px; width:auto; }
 }
+
+/* ---- The Skyline: architectural style. Vertical shutters that build like floors, blueprint grid, altitude gauge, towering serif type ---- */
+.t-pre{ top:calc(50% - clamp(92px, 12vw, 210px)); letter-spacing:1em; color:var(--accent); }
+.t-main{ font:400 clamp(60px, 15.5vw, 270px)/.82 var(--display); letter-spacing:-.035em; text-transform:uppercase; color:#fff; }
+.t-main .ch{ display:inline-block; overflow:hidden; vertical-align:bottom; padding-bottom:.04em; } .t-main .ch > span{ display:inline-block; }
+.t-main em{ margin-top:22px; font:italic 400 clamp(18px, 2.3vw, 32px) var(--display); letter-spacing:0; text-transform:none; }
+.t-slate{ top:var(--lb); bottom:var(--lb); left:0; right:auto; width:clamp(96px, 13vw, 200px); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; background:linear-gradient(90deg, rgba(3,3,4,.82), rgba(3,3,4,0)); border-right:1px solid rgba(255,183,43,.5); }
+.t-slate span{ font:500 11px var(--mono); letter-spacing:.3em; color:var(--accent); }
+.t-slate i{ font:italic 400 clamp(56px, 8vw, 132px)/1 var(--display); color:var(--accent); font-style:italic; }
+.t-slate b{ margin:18px 0 0; font:400 clamp(26px, 3.4vw, 54px)/1 var(--display); letter-spacing:.02em; color:#fff; text-transform:uppercase; writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap; }
+.shut{ position:absolute; z-index:36; inset:0; display:flex; pointer-events:none; }
+.shut i{ flex:1; height:100%; background:var(--accent); transform:scaleY(0); transform-origin:50% 100%; box-shadow:inset -1px 0 0 rgba(0,0,0,.35); }
+.shut i:nth-child(even){ background:#0B0B0D; box-shadow:inset 0 0 0 1px rgba(255,183,43,.35); }
+.blue{ position:absolute; z-index:34; inset:0; pointer-events:none; opacity:0; background:linear-gradient(rgba(255,183,43,.55) 1px, transparent 1px) 0 0/100% 8.33vh, linear-gradient(90deg, rgba(255,183,43,.55) 1px, transparent 1px) 0 0/8.33vw 100%; mix-blend-mode:screen; }
+.alt{ position:absolute; z-index:64; right:22px; top:calc(var(--lb) + 4vh); bottom:calc(var(--lb) + 4vh); width:70px; display:flex; flex-direction:column; align-items:flex-end; justify-content:flex-end; gap:4px; pointer-events:none; text-align:right; }
+.alt-rail{ position:absolute; right:0; top:0; bottom:74px; width:9px; background:repeating-linear-gradient(0deg, rgba(243,238,228,.35) 0 1px, transparent 1px 12px); }
+.alt-rail u{ position:absolute; left:0; right:0; bottom:0; height:0; background:var(--accent); box-shadow:0 0 18px rgba(255,183,43,.7); }
+.alt b{ font:400 34px/1 var(--display); color:#fff; font-variant-numeric:tabular-nums; } .alt small{ font:400 9px var(--mono); letter-spacing:.22em; color:var(--dim); text-transform:uppercase; } .alt span{ font:500 11px var(--mono); letter-spacing:.2em; color:#000; background:var(--accent); padding:3px 7px; }
+.credits h2{ font:400 clamp(48px, 9vw, 150px)/.86 var(--display); letter-spacing:-.03em; text-transform:uppercase; }
+.credits h2 em{ display:block; margin-top:10px; font:italic 400 clamp(26px, 4vw, 60px) var(--display); text-transform:none; letter-spacing:0; }
+.cr-k{ letter-spacing:.6em; }
+.cta, .ghost{ border-radius:0; }
+.cta{ color:#000; background:var(--accent); box-shadow:none; } .cta::after{ content:''; position:absolute; inset:0; background:#fff; transform:scaleY(0); transform-origin:bottom; transition:transform .45s cubic-bezier(.7,0,.2,1); } .cta:hover::after{ transform:scaleY(1); } .cta span{ position:relative; z-index:1; }
+.card h3{ font-family:var(--display); text-transform:uppercase; letter-spacing:-.01em; }
+#imgCons, #imgMarina, .l-seq canvas{ filter:contrast(1.14) saturate(1.12); }
+@media (max-width:760px){ .t-slate{ width:78px; } .t-slate b{ font-size:22px; } .alt{ right:10px; transform:scale(.8); transform-origin:right bottom; } .alt b{ font-size:26px; } }
+@media (prefers-reduced-motion: reduce){ .shut, .blue{ display:none; } }

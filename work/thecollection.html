@@ -10,10 +10,10 @@
 <meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Saira:wght@300;400;500;600&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Syncopate:wght@400;700&family=Saira:wght@300;400;500;600&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://videos.pexels.com">
 <link rel="preconnect" href="https://images.pexels.com">
-<link rel="stylesheet" href="thecollection.css">
+<link rel="stylesheet" href="thecollection.css?v=20261207aggro">
 </head>
 <body>
 <a class="skip" href="#finale">Skip the film</a>
@@ -30,7 +30,7 @@
 <nav class="laps" id="laps" aria-label="Scenes" hidden>
   <ol>
     <li><button type="button" data-jump="lights"><span>01</span>Lights on</button></li>
-    <li><button type="button" data-jump="arrive"><span>02</span>The arrival</button></li>
+    <li><button type="button" data-jump="arrive"><span>02</span>Ignition</button></li>
     <li><button type="button" data-jump="doors"><span>03</span>Doors up</button></li>
     <li><button type="button" data-jump="spin"><span>04</span>Walkaround</button></li>
     <li><button type="button" data-jump="stock"><span>05</span>In stock</button></li>
@@ -41,7 +41,7 @@
 
 <main class="stage" id="stage">
   <!-- 01-02 real footage scrubbed by scroll: headlight modes, garage lights, arrival -->
-  <div class="layer l-seq" id="lSeq"><canvas id="seq" aria-label="A sports car's headlights wake with scroll: running lights, high beam, low beam, then blinking; then a sports car arrives at night"></canvas><div class="strips" id="strips" aria-hidden="true"></div></div>
+  <div class="layer l-seq" id="lSeq"><canvas id="seq" aria-label="A sports car's headlights wake with scroll: running lights, high beam, low beam, then blinking; then an LED headlight flares amber to white"></canvas><div class="strips" id="strips" aria-hidden="true"></div></div>
   <!-- 03 doors up: real cars -->
   <div class="layer l-doors" id="lDoors"><img class="dr d1" id="d1" alt="Black supercar with its scissor doors raised in a dark garage"><img class="dr d2" id="d2" alt="Red supercar with dihedral doors open on a showroom turntable"><svg class="lines" id="lines" aria-hidden="true"></svg><div class="tags" id="tags"></div></div>
   <!-- 04 walkaround: real dealership footage + spec -->
@@ -53,7 +53,9 @@
   </div>
   <div class="layer l-paint" id="lPaint"><img class="p-before" id="pBefore" alt="Supercar paint before correction: dull and swirled"><img class="p-after" id="pAfter" alt="The same paint after correction and ceramic coating: deep gloss"><i class="swirl" id="swirl"></i><i class="blade" id="blade"></i><p class="p-lab l"><b>Before</b>Swirls · oxidation · 62 GU</p><p class="p-lab r"><b>After</b>Corrected + ceramic · 94 GU</p></div>
   <div class="layer l-video" id="lFinale"><video id="vFinale" muted loop playsinline preload="metadata" aria-hidden="true"></video><i class="shade deep"></i></div>
+  <i class="speed" id="speed" aria-hidden="true"></i>
   <div class="flash" id="flash" aria-hidden="true"></div>
+  <i class="slash" id="slashA" aria-hidden="true"></i><i class="slash s2" id="slashB" aria-hidden="true"></i>
   <div class="dark" id="dark" aria-hidden="true"></div>
 
   <div class="titles" id="titles"></div>
@@ -70,6 +72,7 @@
   </section>
 
   <i class="lb top" aria-hidden="true"></i><i class="lb bot" aria-hidden="true"></i><i class="vig" aria-hidden="true"></i><i class="grain" aria-hidden="true"></i>
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
   <div class="tacho" aria-hidden="true"><svg viewBox="0 0 120 70"><path class="tb" d="M12 62 A50 50 0 0 1 108 62"/><path class="tf" id="tf" d="M12 62 A50 50 0 0 1 108 62"/></svg><b id="gear">N</b><span id="lap">LIGHTS</span></div>
   <div class="hint" id="hint" aria-hidden="true">Scroll to turn on the lights<i></i></div>
 </main>
@@ -80,6 +83,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
-<script src="thecollection.js?v=20261207beam2" defer></script>
+<script src="thecollection.js?v=20261207aggro" defer></script>
 </body>
 </html>

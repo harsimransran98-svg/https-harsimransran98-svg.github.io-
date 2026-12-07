@@ -20,8 +20,8 @@
   function makeSeq(dir, n) { const imgs = new Array(n); let started = false;
     return { n, load() { if (started) return; started = true; const order = []; for (let s = 8; s >= 1; s = s >> 1) for (let i = 0; i < n; i += s) if (!order.includes(i)) order.push(i); order.forEach(i => { const im = new Image(); im.decoding = 'async'; im.src = dir + '/f' + String(i + 1).padStart(3, '0') + '.webp'; imgs[i] = im; }); },
       frame(t) { const i = Math.round(clamp(t, 0, 1) * (n - 1)); for (let k = 0; k < n; k++) { const a = imgs[i - k], b = imgs[i + k]; if (a && a.complete && a.naturalWidth) return a; if (b && b.complete && b.naturalWidth) return b; } return null; } }; }
-  const SEQ = { beam: makeSeq('thecollection/seq/beam', 246), garage: makeSeq('thecollection/seq/garage', 101), arrive: makeSeq('thecollection/seq/arrive', 111), walk: makeSeq('thecollection/seq/walk', 101) };
-  SEQ.beam.load(); setTimeout(() => { SEQ.garage.load(); setTimeout(() => { SEQ.arrive.load(); setTimeout(() => SEQ.walk.load(), 1500); }, 1500); }, 800);
+  const SEQ = { beam: makeSeq('thecollection/seq/beam', 246), garage: makeSeq('thecollection/seq/garage', 101), flare: makeSeq('thecollection/seq/flare', 110), walk: makeSeq('thecollection/seq/walk', 101) };
+  SEQ.beam.load(); setTimeout(() => { SEQ.garage.load(); setTimeout(() => { SEQ.flare.load(); setTimeout(() => SEQ.walk.load(), 1500); }, 1500); }, 800);
   const surface = cvEl => { const c = cvEl.getContext('2d'); let last = null; return { el: cvEl, size() { const r = Math.min(devicePixelRatio || 1, 1.5), b = cvEl.getBoundingClientRect(); cvEl.width = Math.max(2, Math.round(b.width * r)); cvEl.height = Math.max(2, Math.round(b.height * r)); last = null; },
     draw(seq, t) { const im = seq.frame(t); if (!im || im === last) return; last = im; const W = cvEl.width, Hh = cvEl.height, s = Math.max(W / im.naturalWidth, Hh / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; c.drawImage(im, (W - w) / 2, (Hh - h) / 2, w, h); } }; };
   const main = surface($('#seq')), wk = surface($('#wkCv')), wkBg = surface($('#wkBg'));
@@ -67,21 +67,34 @@
   /* ---------------- garage + paint ---------------- */
   const SVC = [['Major service', 'Oil, filters, plugs, 120-point check', 'from AED 1,450'], ['Ceramic coating', '9H · 5-year warranty', 'from AED 3,900'], ['Paint protection film', 'Self-healing · full body', 'from AED 14,500'], ['Window tint', 'Ceramic 50% · RTA compliant', 'from AED 1,200'], ['Bodywork & paint', 'OEM-matched · dust-free booth', 'by quote'], ['Detailing', 'Interior + engine bay', 'from AED 650']];
   const svc = $('#svc'); SVC.forEach(([n, d, pr], i) => { const li = el('li'), m = el('div'); m.append(el('b', null, n), el('small', null, d)); li.append(el('i', null, String(i + 1).padStart(2, '0')), m, el('em', null, pr)); svc.append(li); });
-  const vGarage = $('#vGarage'), vFinale = $('#vFinale');  vGarage.src = PXV(6158068, 30); vFinale.poster = PX(337909, 1600); vFinale.src = PXV(13796181, 24);
+  const vGarage = $('#vGarage'), vFinale = $('#vFinale');  vGarage.src = PXV(6158068, 30); vFinale.poster = 'thecollection/seq/garage/f060.webp'; vFinale.src = 'thecollection/finale.mp4';
   $('#pBefore').src = PX(337909, small ? 1000 : 1800); $('#pAfter').src = PX(337909, small ? 1000 : 1800);
 
 
   /* ---------------- titles ---------------- */
   const titles = $('#titles'), T = (cls, txt, em) => { const t = el('div', 't ' + cls, txt); if (em) t.append(el('em', null, em)); titles.append(t); return t; };
   const tPre = T('t-pre', 'Your Motors presents'), tMain = T('t-main', 'THE COLLECTION', 'luxury · performance · care');
-  const lap = (n, name) => { const t = el('div', 't t-lap', 'SCENE ' + n); t.append(el('b', null, name)); titles.append(t); return t; };
-  const L2 = lap('02', 'The arrival'), L3 = lap('03', 'Doors up'), L4 = lap('04', 'Walkaround'), L5 = lap('05', 'In stock'), L6 = lap('06', 'The garage');
-  const SUBS = [[4, 9, 'Every car deserves an entrance.'], [17, 23, 'Hand-picked. Inspected on 160 points. Delivered to your door.'], [29, 35, 'Open it up. Every panel, every stitch, exactly as described.'], [44.5, 48.5, 'Step through the glass…'], [79.5, 84.5, 'And when it needs us again, our own technicians take it from here.']];
-  const LAPS = [[0, 'LIGHTS', 'N'], [14, 'ARRIVAL', '1'], [26, 'DOORS', '2'], [37, 'WALKAROUND', '3'], [50, 'IN STOCK', '4'], [78.5, 'GARAGE', '5'], [91, 'TEST DRIVE', '6']];
+  const lap = (n, name) => { const t = el('div', 't t-lap'); t.append(el('i', null, n), el('span', null, 'Scene ' + n), el('b', null, name)); titles.append(t); return t; };
+  const L2 = lap('02', 'Ignition'), L3 = lap('03', 'Doors up'), L4 = lap('04', 'Walkaround'), L5 = lap('05', 'In stock'), L6 = lap('06', 'The garage');
+  const SUBS = [[4, 9, 'Every car deserves an entrance.'], [16, 22, 'Amber. White. Awake. Built to be seen first.'], [29, 35, 'Open it up. Every panel, every stitch, exactly as described.'], [44.5, 48.5, 'Step through the glass…'], [79.5, 84.5, 'And when it needs us again, our own technicians take it from here.']];
+  const LAPS = [[0, 'LIGHTS', 'N'], [14, 'IGNITION', '1'], [26, 'DOORS', '2'], [37, 'WALKAROUND', '3'], [50, 'IN STOCK', '4'], [78.5, 'GARAGE', '5'], [91, 'TEST DRIVE', '6']];
   const roll = $('#roll'), rl = el('div'); [['Dealer', 'Your Motors'], ['Garage', 'Your Motors Service Centre'], ['Showroom', 'Sheikh Zayed Road · Dubai'], ['Workshop', 'Industrial Area 4 · Sharjah'], ['Website', 'Bazozo Studio']].forEach(([k, v]) => { const s2 = el('span', null, k + ' · '); s2.append(el('b', null, v)); rl.append(s2); }); roll.append(rl);
+
+  /* hazard ticker in the letterbox */
+  const tick = $('#tick'), TICK = ['0–100 in 2.9 s', '720 hp', 'GCC spec', '160-point inspection', 'Test drives 7 days', 'Part-exchange today', 'Ceramic · PPF · tint', 'Dubai · Sharjah'];
+  for (let k = 0; k < 2; k++) TICK.forEach(t => tick.append(el('span', null, t)));
+  gsap.to(tick, { xPercent: -50, duration: 22, ease: 'none', repeat: -1 });
 
   /* ---------------- master timeline ---------------- */
   const tl = gsap.timeline({ defaults: { ease: 'none' } }), F = { bright: 0 };
+  /* aggressive grammar: slam titles, slash cuts, screen shake, speed lines (all scroll-scrubbed) */
+  const layers = document.querySelectorAll('.stage > .layer'), speed = $('#speed'), sA = $('#slashA'), sB = $('#slashB');
+  const mmA = gsap.matchMedia(); let AMT = 0; mmA.add({ big: '(min-width: 761px)', small: '(max-width: 760px)', calm: '(prefers-reduced-motion: reduce)' }, c => { AMT = c.conditions.calm ? 0 : c.conditions.small ? 6 : 14; });
+  const shake = (at, m) => { if (!AMT) return; const a = AMT * (m || 1); tl.to(layers, { keyframes: { x: [0, -a, a * .8, -a * .5, a * .3, 0], y: [0, a * .6, -a * .5, a * .3, -a * .1, 0] }, duration: .55, ease: 'none' }, at); };
+  const OFF = 'polygon(-60% 0, -25% 0, -45% 100%, -80% 100%)', MID = 'polygon(-10% 0, 70% 0, 50% 100%, -30% 100%)', OUT = 'polygon(125% 0, 160% 0, 140% 100%, 105% 100%)';
+  const slashCut = at => { [sA, sB].forEach((s, i) => { tl.fromTo(s, { clipPath: OFF }, { clipPath: MID, duration: .35, ease: 'power3.in', immediateRender: false }, at + i * .1); tl.to(s, { clipPath: OUT, duration: .45, ease: 'power3.out' }, at + .35 + i * .1); }); shake(at + .3); };
+  const rush = (at, d) => { tl.fromTo(speed, { opacity: 0, scale: 1.5, rotate: 0 }, { opacity: .8, scale: 1, rotate: 6, duration: d * .8, ease: 'power2.in', immediateRender: false }, at); tl.to(speed, { opacity: 0, duration: .5 }, at + d); };
+  const slam = (n, at, out) => { tl.fromTo(n, { autoAlpha: 0, x: -140, skewX: -25 }, { autoAlpha: 1, x: 0, skewX: 0, duration: .7, ease: 'expo.out', immediateRender: false }, at); tl.fromTo(n.querySelector('i'), { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: 'power3.out', immediateRender: false }, at); shake(at + .25, .6); if (out) tl.to(n, { autoAlpha: 0, x: 80, duration: .5, ease: 'power2.in' }, out); };
   const lSeq = $('#lSeq'), cvMain = $('#seq'), lDoors = $('#lDoors'), lWalk = $('#lWalk'), dark = $('#dark'), flash = $('#flash'), lGar = $('#lGarage'), lPaint = $('#lPaint'), lFin = $('#lFinale'), fin = $('#finale');
   tl.set(lSeq, { autoAlpha: 1 }, 0); tl.to('#hint', { autoAlpha: 0, duration: 1 }, .4);
   /* 01 lights on: the headlight ignites, then the garage lights come up strip by strip */
@@ -89,30 +102,30 @@
   STRIPS.forEach((s2, i) => { const at = 7 + i * .9; tl.to(s2, { opacity: 1, duration: .15 }, at); tl.to(s2, { opacity: .25, duration: .08 }, at + .2); tl.to(s2, { opacity: 1, duration: .1 }, at + .35); });
   tl.to(strips, { autoAlpha: 0, duration: 1 }, 13.4);
   tl.fromTo(tPre, { autoAlpha: 0, letterSpacing: '1.4em' }, { autoAlpha: 1, letterSpacing: '.6em', duration: 1.6 }, 1.5); tl.to(tPre, { autoAlpha: 0, duration: .8 }, 5);
-  tl.fromTo(tMain, { autoAlpha: 0, scale: .88, filter: 'blur(12px)' }, { autoAlpha: 1, scale: 1, filter: 'blur(0px)', duration: 2.2, ease: 'power3.out' }, 8.6); tl.to(tMain, { autoAlpha: 0, y: -30, duration: 1.2 }, 12.4);
+  tl.fromTo(tMain, { autoAlpha: 0, scale: 2.8, skewX: -12, filter: 'blur(18px)', textShadow: '-40px 0 rgba(255,42,18,.9), 40px 0 rgba(0,220,255,.55)' }, { autoAlpha: 1, scale: 1, skewX: -8, filter: 'blur(0px)', textShadow: '-4px 0 rgba(255,42,18,.9), 4px 0 rgba(0,220,255,.55)', duration: 1.3, ease: 'expo.out' }, 8.6); shake(9.4, 1.3); tl.to(tMain, { autoAlpha: 0, scale: .7, x: 200, skewX: -30, duration: .9, ease: 'power3.in' }, 12.4); slashCut(13.2);
   /* 02 the arrival */
-  tl.to(L2, { autoAlpha: 1, duration: 1 }, 14.4); tl.to(L2, { autoAlpha: 0, duration: 1 }, 18.4); tl.fromTo(cvMain, { scale: 1.12 }, { scale: 1, duration: 11 }, 14);
+  slam(L2, 14.4, 18.6); tl.fromTo(cvMain, { scale: 1.12 }, { scale: 1, duration: 11 }, 14);
   /* 03 doors up: the garage lights find the car, then the turntable car with tags */
-  tl.to(cvMain, { scale: 2.2, filter: 'blur(10px) brightness(1.5)', duration: 1.4, ease: 'power2.in' }, 24.4); tl.to(flash, { opacity: 1, duration: .6 }, 25.4); tl.set(lDoors, { autoAlpha: 1 }, 26); tl.set(lSeq, { autoAlpha: 0 }, 26.1); tl.to(flash, { opacity: 0, duration: 1.2 }, 26.1);
-  tl.fromTo('#d1', { scale: 1.3, filter: 'brightness(.15) contrast(1.3)' }, { scale: 1.04, filter: 'brightness(1) contrast(1)', duration: 4, ease: 'power2.out' }, 26); tl.to(L3, { autoAlpha: 1, duration: 1 }, 26.4); tl.to(L3, { autoAlpha: 0, duration: 1 }, 30);
+  tl.to(cvMain, { scale: 2.2, filter: 'blur(10px) brightness(1.5)', duration: 1.4, ease: 'power2.in' }, 24.4); rush(24.2, 1.8); slashCut(25.6); tl.to(flash, { opacity: 1, duration: .6 }, 25.4); tl.set(lDoors, { autoAlpha: 1 }, 26); tl.set(lSeq, { autoAlpha: 0 }, 26.1); tl.to(flash, { opacity: 0, duration: 1.2 }, 26.1);
+  tl.fromTo('#d1', { scale: 1.3, filter: 'brightness(.15) contrast(1.3)' }, { scale: 1.04, filter: 'brightness(1) contrast(1)', duration: 4, ease: 'power2.out' }, 26); slam(L3, 26.6, 30.2); shake(30.8, .8);
   tl.fromTo('#d2', { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 1.6, ease: 'power2.out' }, 30.6); TAGS.forEach((_, i) => { tl.to(tagShow, { [i]: 1, duration: .7 }, 32 + i * 1.1); tl.to(tagShow, { [i]: 0, duration: .5 }, 36.4); });
   /* 04 walkaround: real dealership footage, spec line by line */
-  tl.to(lWalk, { autoAlpha: 1, duration: 1.2 }, 36.8); tl.set(lDoors, { autoAlpha: 0 }, 38.1); tl.fromTo('#wk', { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.4, ease: 'power3.out' }, 37); tl.to(L4, { autoAlpha: 1, duration: 1 }, 37.4); tl.to(L4, { autoAlpha: 0, duration: 1 }, 40.6);
+  tl.to(lWalk, { autoAlpha: 1, duration: 1.2 }, 36.8); tl.set(lDoors, { autoAlpha: 0 }, 38.1); tl.fromTo('#wk', { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.4, ease: 'power3.out' }, 37); slam(L4, 37.4, 40.6); slashCut(36.6);
   tl.to('#spec', { autoAlpha: 1, duration: 1 }, 38.4); tl.to('#spec', { autoAlpha: 0, duration: .8 }, 45.2);
   /* through the driver-side glass into the stock */
-  tl.to('#wkCv', { scale: 3.4, filter: 'blur(8px) brightness(1.6)', duration: 2.4, ease: 'power2.in' }, 45.6); tl.to(flash, { opacity: 1, duration: .6 }, 47.6); tl.set(lStock, { autoAlpha: 1 }, 48.2); tl.set(lWalk, { autoAlpha: 0 }, 48.3); tl.to(flash, { opacity: 0, duration: 1.2 }, 48.3);
+  tl.to('#wkCv', { scale: 3.4, filter: 'blur(8px) brightness(1.6)', duration: 2.4, ease: 'power2.in' }, 45.6); rush(45.6, 2.4); shake(47.8, 1.2); tl.to(flash, { opacity: 1, duration: .6 }, 47.6); tl.set(lStock, { autoAlpha: 1 }, 48.2); tl.set(lWalk, { autoAlpha: 0 }, 48.3); tl.to(flash, { opacity: 0, duration: 1.2 }, 48.3);
   /* 05 stock: each car zooms out of its own side glass, then we dive into the next */
-  tl.fromTo(L5, { autoAlpha: 0 }, { autoAlpha: 1, duration: .5 }, 48.4); tl.to(L5, { autoAlpha: 0, duration: .4 }, 49.3);
+  slam(L5, 48.6, 51);
   carEls.forEach((c, i) => { const at = 48.3 + i * 7.4; tl.set(c.box, { autoAlpha: 1 }, at); tl.fromTo(c.im, { scale: 3.2, filter: 'blur(14px) brightness(1.8)' }, { scale: 1.04, filter: 'blur(0px) brightness(1)', duration: 2, ease: 'power3.out' }, at);
     tl.fromTo(c.box.querySelectorAll('.ccard > .n, .ccard h3'), { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, stagger: .2, duration: .8 }, at + 1);
     c.rows.forEach((r, k) => tl.to(r, { opacity: 1, x: 0, duration: .5 }, at + 1.8 + k * .55)); tl.to(c.cta, { opacity: 1, duration: .5 }, at + 5.4);
-    if (i < carEls.length - 1) { tl.to(c.im, { scale: 4.2, filter: 'blur(10px) brightness(1.7)', duration: 1.4, ease: 'power3.in' }, at + 6); tl.to(c.box.querySelector('.ccard'), { autoAlpha: 0, duration: .5 }, at + 6); tl.set(c.box, { autoAlpha: 0 }, at + 7.4); } });
+    if (i < carEls.length - 1) { tl.to(c.im, { scale: 4.2, filter: 'blur(10px) brightness(1.7)', duration: 1.4, ease: 'power3.in' }, at + 6); tl.to(c.box.querySelector('.ccard'), { autoAlpha: 0, duration: .5 }, at + 6); rush(at + 6, 1.4); shake(at + 7.2, .9); tl.set(c.box, { autoAlpha: 0 }, at + 7.4); } });
   /* 06 garage + paint correction */
-  tl.to(lGar, { autoAlpha: 1, duration: 1 }, 78.4); tl.to(carEls[3].box, { autoAlpha: 0, duration: 1 }, 78.8); tl.to(L6, { autoAlpha: 1, duration: .8 }, 78.6); tl.to(L6, { autoAlpha: 0, duration: .6 }, 80);
+  tl.to(lGar, { autoAlpha: 1, duration: 1 }, 78.4); tl.to(carEls[3].box, { autoAlpha: 0, duration: 1 }, 78.8); slam(L6, 78.6, 81); slashCut(77.9);
   tl.to('#svc li', { opacity: 1, x: 0, stagger: .7, duration: .6 }, 80.4); tl.fromTo('#vGarage', { scale: 1.15 }, { scale: 1, duration: 8 }, 78.4);
   tl.to(lPaint, { autoAlpha: 1, duration: 1 }, 85.4); tl.fromTo('#pAfter', { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 3.6, ease: 'power1.inOut' }, 86.6); tl.fromTo('#blade', { left: '100%' }, { left: '0%', duration: 3.6, ease: 'power1.inOut' }, 86.6); tl.fromTo('#swirl', { clipPath: 'inset(0 0% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', duration: 3.6, ease: 'power1.inOut' }, 86.6); tl.fromTo('#lPaint img', { scale: 1.12 }, { scale: 1, duration: 5 }, 85.4);
   /* 07 finale */
-  tl.to(lFin, { autoAlpha: 1, duration: 1.2 }, 91); tl.to([lGar, lPaint], { autoAlpha: 0, duration: .5 }, 92); tl.fromTo('#vFinale', { scale: 1.2 }, { scale: 1, duration: 9 }, 91); tl.fromTo(fin, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1.6 }, 93); tl.set({}, {}, 100);
+  tl.to(lFin, { autoAlpha: 1, duration: 1.2 }, 91); tl.to([lGar, lPaint], { autoAlpha: 0, duration: .5 }, 92); tl.fromTo('#vFinale', { scale: 1.2 }, { scale: 1, duration: 9 }, 91); slashCut(90.4); tl.fromTo(fin, { autoAlpha: 0, scale: 1.5 }, { autoAlpha: 1, scale: 1, duration: 1.2, ease: 'expo.out' }, 93); shake(93.5, 1.2); tl.set({}, {}, 100);
   gsap.set('.ccard .row, #svc li', { x: 20, transition: 'none' });
   const st = ScrollTrigger.create({ trigger: spacer, start: 'top top', end: 'bottom bottom', scrub: reduced ? true : 1.6, animation: tl });
   gsap.to(rl, { yPercent: -50, duration: 12, ease: 'none', repeat: -1 });
@@ -121,7 +134,7 @@
   /* ---------------- per-frame ---------------- */
   const sub = $('#sub'), tf = $('#tf'), gear = $('#gear'), lapEl = $('#lap'); let curSub = -1;
   gsap.ticker.add(() => { const p = tl.progress() * 100;
-    if (p < BEAM_END) { const b = beamAt(p / BEAM_END); main.draw(SEQ.beam, b.t); beamMode = b.mode; } else if (p < 14) main.draw(SEQ.garage, (p - BEAM_END) / (14 - BEAM_END)); else if (p < 26.2) main.draw(SEQ.arrive, (p - 14) / 11);
+    if (p < BEAM_END) { const b = beamAt(p / BEAM_END); main.draw(SEQ.beam, b.t); beamMode = b.mode; } else if (p < 14) main.draw(SEQ.garage, (p - BEAM_END) / (14 - BEAM_END)); else if (p < 26.2) main.draw(SEQ.flare, (p - 14) / 11);
     cvMain.style.opacity = p < BEAM_END ? '1' : p < 26 ? String(F.bright) : '';
     if (p > 36 && p < 48.5) { const t = (p - 37) / 9.5; wk.draw(SEQ.walk, t); wkBg.draw(SEQ.walk, t); }
     if (p > 26 && p < 37.5) placeTags();

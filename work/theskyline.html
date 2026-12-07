@@ -14,7 +14,7 @@
 <link rel="preload" as="image" href="theskyline/seq/dusk/f001.webp" fetchpriority="high">
 <link rel="preconnect" href="https://videos.pexels.com">
 <link rel="preconnect" href="https://images.pexels.com">
-<link rel="stylesheet" href="theskyline.css">
+<link rel="stylesheet" href="theskyline.css?v=20261207tower">
 </head>
 <body>
 <a class="skip" href="#credits">Skip the film</a>
@@ -41,7 +41,7 @@
 
 <main class="stage" id="stage" aria-live="off">
   <!-- 01-02 real footage, scrubbed by scroll (frame sequences) -->
-  <div class="layer l-seq" id="lSeq"><canvas id="seq" aria-label="Dubai skyline, from day into night, then a drone flight over the coast"></canvas><div class="tint" id="seqTint"></div></div>
+  <div class="layer l-seq" id="lSeq"><canvas id="seq" aria-label="Dubai skyline, from day into night, then a night drone flight over the city lights"></canvas><div class="tint" id="seqTint"></div></div>
   <div class="layer l-photo" id="lMarina"><img id="imgMarina" alt="Aerial view of Dubai Marina towers and yachts"></div>
   <!-- 03 the build -->
   <div class="layer l-photo" id="lCons"><img id="imgCons" alt="A residential tower under construction, cranes on top"><i class="cons-done" id="consDone"></i><i class="cons-line" id="consLine"></i><div class="build-hud" id="buildHud" aria-hidden="true"></div></div>
@@ -49,7 +49,9 @@
   <div class="layer l-tower" id="lTower"><img class="tw-bg" id="twBg" alt=""><figure class="tw" id="tw"><img id="twImg" alt="Residential tower with balconies above a pool deck"><i class="band" id="band"></i></figure><svg class="callout-lines" id="lines" aria-hidden="true"></svg><div class="callouts" id="callouts"></div></div>
   <!-- 04b amenities -->
   <div class="layer l-amen" id="lAmen"><figure class="am a1"><img id="am1" alt="Rooftop pool with a city view"><figcaption><small>Level 49</small>Infinity pool</figcaption></figure><figure class="am a2"><img id="am2" alt="Infinity pool on a skyscraper terrace"><figcaption><small>Podium</small>Residents’ lido</figcaption></figure><ul class="am-list" id="amList"></ul></div>
+  <i class="blue" id="blue" aria-hidden="true"></i>
   <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="shut" id="shut" aria-hidden="true"></div>
   <!-- 05 interior: before / after -->
   <div class="layer l-int" id="lInt">
     <div class="ba"><img class="before" id="imgBefore" alt="An empty, unfurnished apartment room with white walls"><img class="after" id="imgAfter" alt="The same kind of room finished as a warm, modern living space"><i class="sweep" id="sweep"></i></div>
@@ -81,6 +83,7 @@
   <!-- cinema chrome -->
   <i class="lb top" aria-hidden="true"></i><i class="lb bot" aria-hidden="true"></i>
   <i class="vignette" aria-hidden="true"></i><i class="grain" aria-hidden="true"></i>
+  <div class="alt" aria-hidden="true"><i class="alt-rail"><u id="altFill"></u></i><b id="altM">000</b><small>m · altitude</small><span id="altFl">GL</span></div>
   <div class="hud" aria-hidden="true"><span id="tc">00:00:00:00</span><span id="scn">SC 01 · OPENING</span></div>
   <div class="hint" id="hint" aria-hidden="true"><i></i>Scroll to roll the film</div>
 </main>
@@ -93,6 +96,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
-<script src="theskyline.js" defer></script>
+<script src="theskyline.js?v=20261207tower" defer></script>
 </body>
 </html>

@@ -20,14 +20,14 @@
   function makeSeq(dir, n) { const imgs = new Array(n); let started = false;
     return { n, load() { if (started) return; started = true; const order = []; for (let s = 8; s >= 1; s = s >> 1) for (let i = 0; i < n; i += s) if (!order.includes(i)) order.push(i); order.forEach(i => { const im = new Image(); im.decoding = 'async'; im.src = dir + '/f' + String(i + 1).padStart(3, '0') + '.webp'; imgs[i] = im; }); },
       frame(t) { const i = Math.round(clamp(t, 0, 1) * (n - 1)); for (let k = 0; k < n; k++) { const a = imgs[i - k], b = imgs[i + k]; if (a && a.complete && a.naturalWidth) return a; if (b && b.complete && b.naturalWidth) return b; } return null; } }; }
-  const SEQ = { dusk: makeSeq('theskyline/seq/dusk', 121), drone: makeSeq('theskyline/seq/drone', 111), build: makeSeq('theskyline/seq/build', 101) };
-  SEQ.dusk.load(); setTimeout(() => { SEQ.drone.load(); setTimeout(() => SEQ.build.load(), 1500); }, 1200);
+  const SEQ = { dusk: makeSeq('theskyline/seq/dusk', 121), drone: makeSeq('theskyline/seq/drone', 111) };
+  SEQ.dusk.load(); setTimeout(() => SEQ.drone.load(), 1200);
   const cv = $('#seq'), cx = cv.getContext('2d'); let lastImg = null;
   function sizeCv() { const r = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(innerWidth * r); cv.height = Math.round(innerHeight * r); lastImg = null; } addEventListener('resize', sizeCv); sizeCv();
   function drawSeq(seq, t) { const im = seq.frame(t); if (!im || im === lastImg) return; lastImg = im; const W = cv.width, Hh = cv.height, s = Math.max(W / im.naturalWidth, Hh / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; cx.drawImage(im, (W - w) / 2, (Hh - h) / 2, w, h); }
 
   /* ---------- media ---------- */
-  const vFinale = $('#vFinale'); vFinale.poster = PX(1571460, small ? 900 : 1800); vFinale.src = PXV(11630727, 25);
+  const vFinale = $('#vFinale'); vFinale.poster = 'theskyline/seq/dusk/f121.webp'; vFinale.src = 'theskyline/finale.mp4';
   $('#imgBefore').src = PX(7031599, small ? 1000 : 2000); $('#imgAfter').src = PX(1571460, small ? 1000 : 2000);
   $('#imgMarina').src = PX(34738875, small ? 1100 : 2200); $('#imgCons').src = PX(13986101, small ? 1100 : 2000);
   $('#twImg').src = PX(30707660, small ? 900 : 1400); $('#twBg').src = PX(30707660, 600); $('#am1').src = PX(29149087, small ? 1000 : 1800); $('#am2').src = PX(14546230, 1000);
@@ -74,59 +74,65 @@
   /* ---------- titles ---------- */
   const titles = $('#titles'); const T = (cls, txt, em) => { const t = el('div', 't ' + cls, txt); if (em) t.append(el('em', null, em)); titles.append(t); return t; };
   const tPre = T('t-pre', 'Your Developments presents'), tMain = T('t-main', 'THE SKYLINE', 'a film about living above the city');
-  const slate = (n, name) => { const t = el('div', 't t-slate', 'SC ' + n); t.append(el('b', null, name)); titles.append(t); return t; };
+  const slate = (n, name) => { const t = el('div', 't t-slate'); t.append(el('span', null, 'Scene'), el('i', null, n), el('b', null, name)); titles.append(t); return t; };
   const S2 = slate('02', 'Over the city'), S3 = slate('03', 'The build'), S4 = slate('04', 'The residences'), S45 = slate('04', 'The amenities'), S5 = slate('05', 'The interior'), S6 = slate('06', 'The plan');
   const SUBS = [[5.5, 10, 'Every great address begins as a line on the horizon.'], [10.3, 14.5, 'From first light to city lights, Dubai never stops rising.'], [20, 27, 'We build where the city looks up.'], [38.5, 44, 'Engineered, poured and glazed floor by floor, on schedule and on budget.'], [70.5, 75, 'Every residence is handed over finished by our own interior studio.'], [88.5, 93.5, 'Bedrooms, kitchens, living rooms: designed, built and styled in-house.']];
   const SCENES = [[0, 'SC 01 · OPENING'], [16, 'SC 02 · OVER THE CITY'], [31, 'SC 03 · THE BUILD'], [44, 'SC 04 · THE RESIDENCES'], [69, 'SC 05 · THE INTERIOR'], [81, 'SC 06 · THE PLAN'], [94.5, 'SC 07 · END CREDITS']];
   const roll = $('#roll'), rl = el('div'); [['Developer', 'Your Developments'], ['Main contractor', 'Your Contracting LLC'], ['Interior design', 'Your Interiors Studio'], ['Sales', 'Your Realty'], ['Location', 'Dubai · Sharjah'], ['Website', 'Bazozo Studio']].forEach(([k, val]) => { const d = el('span', null, k + ' · '); d.append(el('b', null, val)); rl.append(d); }); roll.append(rl);
   const amList = $('#amList'); [['Level 49', 'Infinity pool'], ['Level 30', 'Sky gym'], ['Podium', 'Kids’ club'], ['Podium', 'Padel court'], ['Lobby', 'Concierge 24/7'], ['B1–B3', 'Valet parking']].forEach(([k, v]) => { const li = el('li'); li.append(el('b', null, k), document.createTextNode(v)); amList.append(li); });
   const bh = $('#buildHud'), BH = [['Structure', 1], ['Façade', .92], ['MEP', .85], ['Fit-out', .7]]; bh.append(el('p', null, 'Construction progress · Tower A')); BH.forEach(([n]) => { const d = el('div'), s2 = el('span'), b = el('b'); s2.append(document.createTextNode(n), b); const i = el('i'), u = el('u'); i.append(u); d.append(s2, i); bh.append(d); });
-  gsap.set([tPre, tMain], { autoAlpha: 1 });
+  gsap.set([tPre, tMain], { autoAlpha: 1 }); const mainTxt = tMain.firstChild; if (mainTxt && mainTxt.nodeType === 3) { const frag = document.createDocumentFragment(); [...mainTxt.textContent].forEach(ch => { const w = el('span', 'ch'), inner = el('span', null, ch === ' ' ? '\u00a0' : ch); w.append(inner); frag.append(w); }); tMain.replaceChild(frag, mainTxt); tMain.setAttribute('aria-label', 'The Skyline'); }
+  if (!reduced) gsap.from('.t-main .ch > span', { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: { each: .06, from: 'random' }, delay: .25 });
 
   /* ---------- master timeline (0–100) ---------- */
   const tl = gsap.timeline({ defaults: { ease: 'none' } }); const show = (n, at, d) => tl.to(n, { autoAlpha: 1, duration: d || 1.2 }, at), hide = (n, at, d) => tl.to(n, { autoAlpha: 0, duration: d || 1.2 }, at);
+  /* tower grammar: shutters that build up like floors, blueprint grid flash, titles that rise (all scroll-scrubbed) */
+  const shut = $('#shut'), blue = $('#blue'), BARS = Array.from({ length: small ? 5 : 9 }, () => { const i = el('i'); shut.append(i); return i; });
+  const rise = at => { tl.fromTo(BARS, { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .45, ease: 'power3.in', stagger: { each: .05, from: 'center' }, immediateRender: false }, at); tl.set(BARS, { transformOrigin: '50% 0%' }, at + .9); tl.to(BARS, { scaleY: 0, duration: .5, ease: 'power3.out', stagger: { each: .05, from: 'edges' } }, at + .92); };
+  const grid = (at, d) => { tl.fromTo(blue, { opacity: 0, backgroundPosition: '0 40px, 0 0' }, { opacity: .55, backgroundPosition: '0 0, 0 0', duration: Math.min(d * .5, .8), immediateRender: false }, at); tl.to(blue, { opacity: 0, duration: .6 }, at + d); };
+  const up = (n, at, out) => { tl.fromTo(n, { autoAlpha: 0, clipPath: 'inset(100% 0 0 0)' }, { autoAlpha: 1, clipPath: 'inset(0% 0 0 0)', duration: .9, ease: 'expo.out', immediateRender: false }, at); tl.fromTo(n.querySelector('b'), { y: 120 }, { y: 0, duration: 1.1, ease: 'expo.out', immediateRender: false }, at + .1); if (out) tl.to(n, { autoAlpha: 0, clipPath: 'inset(0 0 100% 0)', duration: .6, ease: 'power2.in' }, out); };
   const lSeq = $('#lSeq'), lMar = $('#lMarina'), lCons = $('#lCons'), lTow = $('#lTower'), lAmen = $('#lAmen'), lInt = $('#lInt'), lPlan = $('#lPlan'), lTun = $('#lTunnel'), lFin = $('#lFinale'), flash = $('#flash'), cred = $('#credits'), hint = $('#hint');
   const B = { build: 0 };
   /* 01 opening: Dubai, day into night */
-  tl.to(hint, { autoAlpha: 0, duration: 1.4 }, .6); tl.to(tPre, { autoAlpha: 0, duration: 1.2 }, 2.2); tl.to(tMain, { autoAlpha: 0, scale: .94, filter: 'blur(10px)', duration: 2 }, 3.4);
+  tl.to(hint, { autoAlpha: 0, duration: 1.4 }, .6); tl.to(tPre, { autoAlpha: 0, duration: 1.2 }, 2.2); tl.to('.t-main .ch > span', { yPercent: -110, stagger: .04, duration: .9, ease: 'power3.in' }, 3.4); tl.to(tMain, { autoAlpha: 0, duration: .3 }, 4.6);
   tl.fromTo(cv, { scale: 1.08 }, { scale: 1, duration: 13 }, 0);
-  tl.to(cv, { scale: 2.6, filter: 'blur(12px) brightness(1.5)', duration: 2.4, ease: 'power2.in' }, 13.2); tl.to(flash, { opacity: 1, duration: .8 }, 15); tl.set(cv, { scale: 1.12, filter: 'blur(0px) brightness(1)' }, 15.9); tl.to(flash, { opacity: 0, duration: 1.4 }, 16);
+  tl.to(cv, { scale: 2.6, filter: 'blur(12px) brightness(1.5)', duration: 2.4, ease: 'power2.in' }, 13.2); grid(13.2, 2.4); rise(15.3); tl.to(flash, { opacity: 1, duration: .8 }, 15); tl.set(cv, { scale: 1.12, filter: 'blur(0px) brightness(1)' }, 15.9); tl.to(flash, { opacity: 0, duration: 1.4 }, 16);
   /* 02 over the city (drone) → zoom into the Marina */
-  show(S2, 16.6, 1); hide(S2, 21, 1); tl.to(cv, { scale: 1, duration: 11 }, 16);
-  show(lMar, 27.4, 1.4); tl.fromTo('#imgMarina', { scale: 1.04 }, { scale: 2.1, duration: 4.4, ease: 'power1.in' }, 27.4); tl.to('#imgMarina', { filter: 'blur(8px) brightness(1.5)', duration: .9 }, 30.9); tl.to(flash, { opacity: 1, duration: .6 }, 31.1); hide(lMar, 31.7, .2); tl.to(flash, { opacity: 0, duration: 1.2 }, 31.8);
+  up(S2, 16.6, 21); tl.to(cv, { scale: 1, duration: 11 }, 16);
+  show(lMar, 27.4, 1.4); tl.fromTo('#imgMarina', { scale: 1.04 }, { scale: 2.1, duration: 4.4, ease: 'power1.in' }, 27.4); tl.to('#imgMarina', { filter: 'blur(8px) brightness(1.5)', duration: .9 }, 30.9); grid(29.4, 2.2); tl.to(flash, { opacity: 1, duration: .6 }, 31.1); hide(lMar, 31.7, .2); tl.to(flash, { opacity: 0, duration: 1.2 }, 31.8);
   /* 03 the build: crane timelapse, then the tower completes floor by floor */
-  show(S3, 31.8, 1); hide(S3, 35.6, 1); tl.fromTo(cv, { scale: 1.1 }, { scale: 1, duration: 6 }, 31.6);
-  show(lCons, 37.2, 1.2); hide(lSeq, 38.6, .4); tl.fromTo('#imgCons', { scale: 1.18 }, { scale: 1.02, duration: 7 }, 37.2); tl.to(B, { build: 1, duration: 5.6, ease: 'power1.inOut' }, 38); show('#buildHud', 38.2, 1); hide('#buildHud', 43.6, .8);
+  up(S3, 32.4, 36);
+  tl.set(lCons, { autoAlpha: 1 }, 31.7); hide(lSeq, 31.8, .2); tl.fromTo('#imgCons', { scale: 1.3 }, { scale: 1.02, duration: 12, immediateRender: false }, 31.7); tl.to(B, { build: 1, duration: 9.6, ease: 'power1.inOut' }, 33.4); show('#buildHud', 33.6, 1); hide('#buildHud', 43.6, .8);
   /* 04 the residences: rise up the real tower, one flat at a time */
-  show(lTow, 43.8, 1.2); hide(lCons, 45, .4); show(S4, 44.4, 1); hide(S4, 47.8, 1); tl.fromTo(tw, { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.6, ease: 'power3.out' }, 43.8);
+  rise(43.4); show(lTow, 43.8, .4); hide(lCons, 44.3, .2); up(S4, 44.4, 47.8); tl.fromTo(tw, { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.6, ease: 'power3.out' }, 43.8);
   FLATS.forEach((f, i) => { const at = 46.5 + i * 4.2; tl.to(ZOOM, { s: 1.45, oy: f.y + 3, duration: 2, ease: 'power2.inOut' }, at - 1.4); tl.fromTo(band, { top: f.y + '%', opacity: 0 }, { top: f.y + '%', opacity: 1, duration: .8 }, at); if (i < FLATS.length - 1) tl.to(band, { opacity: 0, duration: .5 }, at + 3.4); });
   tl.to(band, { opacity: 0, duration: .5 }, 63); tl.to(ZOOM, { s: 1.25, oy: 52, ox: 50, duration: 1.6, ease: 'power2.inOut' }, 62.8);
   /* 04b amenities */
-  show(lAmen, 65.8, 1.2); hide(lTow, 66.8, .4); tl.fromTo('#am1', { scale: 1.2 }, { scale: 1.02, duration: 4 }, 65.8); tl.fromTo('.am.a2', { y: 80, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.4, ease: 'power3.out' }, 66.4); tl.to('#amList li', { opacity: 1, stagger: .3, duration: .5 }, 66.8);
+  rise(65.3); show(lAmen, 65.8, .5); up(S45, 66.2, 68.4); hide(lTow, 66.8, .4); tl.fromTo('#am1', { scale: 1.2 }, { scale: 1.02, duration: 4 }, 65.8); tl.fromTo('.am.a2', { y: 80, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.4, ease: 'power3.out' }, 66.4); tl.to('#amList li', { opacity: 1, stagger: .3, duration: .5 }, 66.8);
   /* zoom through the pool glass into a finished interior */
-  tl.to('.am.a1', { scale: 2.4, filter: 'blur(8px) brightness(1.6)', duration: 1.6, ease: 'power2.in' }, 68.6); tl.to(flash, { opacity: 1, duration: .6 }, 69.6); show(lInt, 70.1, .2); hide(lAmen, 70.3, .2); tl.to(flash, { opacity: 0, duration: 1.3 }, 70.3);
+  tl.to('.am.a1', { scale: 2.4, filter: 'blur(8px) brightness(1.6)', duration: 1.6, ease: 'power2.in' }, 68.6); grid(68.4, 1.8); tl.to(flash, { opacity: 1, duration: .6 }, 69.6); show(lInt, 70.1, .2); hide(lAmen, 70.3, .2); tl.to(flash, { opacity: 0, duration: 1.3 }, 70.3);
   /* 05 interior: bare shell → designed home */
-  show(S5, 70.5, 1); hide(S5, 74, 1); tl.fromTo('#lInt .ba', { scale: 1.16 }, { scale: 1, duration: 11 }, 70.1);
+  up(S5, 70.6, 74); tl.fromTo('#lInt .ba', { scale: 1.16 }, { scale: 1, duration: 11 }, 70.1);
   tl.fromTo('#imgAfter', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 4.2, ease: 'power1.inOut' }, 71.6); tl.fromTo('#sweep', { left: '0%', autoAlpha: 1 }, { left: '100%', duration: 4.2, ease: 'power1.inOut' }, 71.6); tl.to('#sweep', { autoAlpha: 0, duration: .4 }, 75.8);
   tl.to('#pins .pin', { autoAlpha: 1, stagger: .45, duration: .6 }, 75.6); tl.fromTo('#palette .sw', { autoAlpha: 0, x: 80, rotate: 8 }, { autoAlpha: 1, x: 0, rotate: 0, stagger: .35, duration: .8, ease: 'back.out(1.6)' }, 76.2);
   /* 06 plan draws itself */
-  tl.to('#lInt .ba', { scale: 1.5, filter: 'blur(6px)', duration: 1.8, ease: 'power2.in' }, 79.4); show(lPlan, 80.6, 1); hide(lInt, 81.6, .4); show(S6, 81.2, 1); hide(S6, 84.6, 1);
+  tl.to('#lInt .ba', { scale: 1.5, filter: 'blur(6px)', duration: 1.8, ease: 'power2.in' }, 79.4); show(lPlan, 80.6, 1); hide(lInt, 81.6, .4); up(S6, 81.2, 84.6); rise(80.2);
   walls.forEach((p, i) => tl.to(p, { strokeDashoffset: 0, duration: 3.2 }, 81.2 + i * .8)); tl.fromTo(dims, { opacity: 0 }, { opacity: 1, stagger: .12, duration: .4 }, 83.6); tl.fromTo('#planCard', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1 }, 84.6);
   /* zoom-through room tunnel */
-  show(lTun, 87.2, .8); hide(lPlan, 87.8, .6); ROOMSHOTS.forEach((f, i) => { const at = 87.6 + i * 2.2; tl.fromTo(f, { z: -3200, opacity: 0 }, { z: 0, opacity: 1, duration: 1.9, ease: 'power1.out' }, at); tl.to(f, { z: 1100, opacity: 0, duration: 1.3, ease: 'power2.in' }, at + 2); });
+  show(lTun, 87.2, .8); grid(87.4, 6); hide(lPlan, 87.8, .6); ROOMSHOTS.forEach((f, i) => { const at = 87.6 + i * 2.2; tl.fromTo(f, { z: -3200, opacity: 0 }, { z: 0, opacity: 1, duration: 1.9, ease: 'power1.out' }, at); tl.to(f, { z: 1100, opacity: 0, duration: 1.3, ease: 'power2.in' }, at + 2); });
   /* 07 finale + credits */
-  show(lFin, 94.2, 1.2); hide(lTun, 95, .6); tl.fromTo('#vFinale', { scale: 1.2 }, { scale: 1, duration: 5.8 }, 94.2); tl.fromTo(cred, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1.4 }, 95.4); tl.set({}, {}, 100);
+  show(lFin, 94.2, 1.2); hide(lTun, 95, .6); tl.fromTo('#vFinale', { scale: 1.2 }, { scale: 1, duration: 5.8 }, 94.2); rise(93.8); tl.fromTo(cred, { autoAlpha: 0, clipPath: 'inset(100% 0 0 0)' }, { autoAlpha: 1, clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.out' }, 95.4); tl.set({}, {}, 100);
   const st = ScrollTrigger.create({ trigger: spacer, start: 'top top', end: 'bottom bottom', scrub: reduced ? true : 1.6, animation: tl });
   gsap.to(rl, { yPercent: -50, duration: 14, ease: 'none', repeat: -1 });
 
   /* ---------- per frame ---------- */
-  const sub = $('#sub'), tc = $('#tc'), scn = $('#scn'), cl = $('#consLine'), cd = $('#consDone'); let curSub = -1;
+  const altM = $('#altM'), altFill = $('#altFill'), altFl = $('#altFl'), sub = $('#sub'), tc = $('#tc'), scn = $('#scn'), cl = $('#consLine'), cd = $('#consDone'); let curSub = -1;
   gsap.ticker.add(() => {
     const p = tl.progress() * 100;
-    if (p > 4) SEQ.drone.load(); if (p > 18) SEQ.build.load();
-    if (p < 16) drawSeq(SEQ.dusk, p / 14.5); else if (p < 31.6) drawSeq(SEQ.drone, (p - 16) / 12); else if (p < 39) drawSeq(SEQ.build, (p - 31.6) / 6.6);
+    if (p > 4) SEQ.drone.load();
+    if (p < 16) drawSeq(SEQ.dusk, p / 14.5); else if (p < 31.8) drawSeq(SEQ.drone, (p - 16) / 15.8);
     const on = +getComputedStyle(lFin).opacity > .02; if (on && vFinale.paused) vFinale.play().catch(() => {}); else if (!on && !vFinale.paused) vFinale.pause();
-    if (p > 37 && p < 45) { const k = B.build, top = 100 - k * 72; cl.style.top = top + '%'; cl.dataset.floor = 'FLOOR ' + Math.round(k * 48) + ' / 48'; cd.style.background = 'linear-gradient(0deg, rgba(217,178,111,.0) 0%, rgba(242,199,126,.22) ' + Math.max(0, 100 - top - 1) + '%, transparent ' + (100 - top) + '%)';
+    if (p > 31 && p < 45) { const k = B.build, top = 100 - k * 72; cl.style.top = top + '%'; cl.dataset.floor = 'FLOOR ' + Math.round(k * 48) + ' / 48'; cd.style.background = 'linear-gradient(0deg, rgba(217,178,111,.0) 0%, rgba(242,199,126,.22) ' + Math.max(0, 100 - top - 1) + '%, transparent ' + (100 - top) + '%)';
       bh.querySelectorAll('div').forEach((d, i) => { const v2 = clamp(Math.min(BH[i][1], k * (1.25 - i * .12)), 0, 1); d.querySelector('b').textContent = Math.round(v2 * 100) + '%'; d.querySelector('u').style.width = v2 * 100 + '%'; }); }
     let fi = -1; if (p >= 45.8 && p < 65.6) { FLATS.forEach((f, i) => { if (p >= 46.5 + i * 4.2 - .3) fi = i; }); if (p >= 63.6) fi = FLATS.length; }
     if (fi !== cur) { cur = fi; buildCard(fi); } twImg.style.transformOrigin = ZOOM.ox + '% ' + ZOOM.oy + '%'; twImg.style.transform = 'scale(' + ZOOM.s + ')'; band.style.transformOrigin = ''; if (fi >= 0) placeCard(fi);
@@ -134,6 +140,7 @@
     const s = SUBS.findIndex(([a, b]) => p >= a && p <= b); if (s !== curSub) { curSub = s; if (s >= 0) { sub.textContent = SUBS[s][2]; gsap.fromTo(sub, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .6 }); } else gsap.to(sub, { opacity: 0, duration: .4 }); }
     const secs = p * 3; tc.textContent = ['00', String(Math.floor(secs / 60)).padStart(2, '0'), String(Math.floor(secs % 60)).padStart(2, '0'), String(Math.floor((secs % 1) * 24)).padStart(2, '0')].join(':');
     scn.textContent = SCENES.filter(([a]) => p >= a).pop()[1];
+    const alt = Math.round(Math.pow(p / 100, .8) * 312); altM.textContent = String(alt).padStart(3, '0'); altFill.style.height = p + '%'; altFl.textContent = alt < 6 ? 'GL' : 'FL ' + Math.min(48, Math.round(alt / 6.5));
   });
 
   /* ---------- menu, scene jumps, magnetic buttons ---------- */
