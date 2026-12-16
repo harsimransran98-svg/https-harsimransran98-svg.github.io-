@@ -2,7 +2,7 @@
    Loaded in <head> without defer so the page never flashes the wrong theme. */
 (function(){
   var root = document.documentElement, saved = null;
-  try { saved = localStorage.getItem('theme'); } catch(e){}
+  try { saved = localStorage.getItem('theme-v2'); } catch(e){}
   function apply(t){
     if(t === 'dark') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'light');
     var m = document.querySelector('meta[name="theme-color"]');
@@ -15,7 +15,7 @@
     btn.addEventListener('click', function(){
       var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       apply(next);
-      try { localStorage.setItem('theme', next); } catch(e){}
+      try { localStorage.setItem('theme-v2', next); } catch(e){}
     });
   });
 })();
