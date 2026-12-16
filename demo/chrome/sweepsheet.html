@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stop Copy-Paste: Chrome Extension That Sends Web Data to Google Sheets in 1 Click · Live Demo</title>
+<meta name="description" content="Try SweepSheet, a live demo of a custom Chrome extension that pulls leads, emails and phone numbers from open tabs into Google Sheets or CSV in one click. Duplicates merged, zero copy-paste. By Bazozo Studio.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0A0C10">
+<link rel="canonical" href="https://bazozo.in/demo/chrome/sweepsheet.html">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bazozo">
+<meta property="og:title" content="One click. Zero copy-paste. · SweepSheet Chrome extension demo">
+<meta property="og:description" content="Try SweepSheet, a live demo of a custom Chrome extension that pulls leads, emails and phone numbers from open tabs into Google Sheets or CSV in one click. Duplicates merged, zero copy-paste. By Bazozo Studio.">
+<meta property="og:url" content="https://bazozo.in/demo/chrome/sweepsheet.html">
+<meta property="og:image" content="https://bazozo.in/og-image-v2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://bazozo.in/demo/chrome/sweepsheet.html",
+   "url": "https://bazozo.in/demo/chrome/sweepsheet.html",
+   "name": "Stop copy-paste: Chrome extension that sends web data to Google Sheets in one click (live demo)",
+   "description": "Try SweepSheet: a live demo of a custom Chrome extension that sweeps leads from three open tabs into one sheet in one click, merges duplicates and exports CSV. Built by Bazozo Studio.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-16",
+   "dateModified": "2026-12-16",
+   "isPartOf": {
+    "@id": "https://bazozo.in/#website"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "SweepSheet (concept demo)",
+   "applicationCategory": "BrowserApplication",
+   "operatingSystem": "Chrome, Edge",
+   "description": "Concept Chrome extension that collects names, emails and phone numbers from open tabs into one spreadsheet in one click, merging duplicates and exporting CSV.",
+   "url": "https://bazozo.in/demo/chrome/sweepsheet.html",
+   "author": {
+    "@id": "https://bazozo.in/#business"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can a Chrome extension copy data from a website into Google Sheets automatically?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A custom extension can read the fields you need from any page you have open (names, emails, phone numbers, prices, order IDs) and add them as rows in Google Sheets, Excel, a CSV file or your CRM in one click, with no copy-paste."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which websites can it pull data from?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The ones your team actually uses: business directories, supplier and marketplace pages, property portals, job boards, web inboxes and internal admin tools. Each extension is written for your sites and the exact fields you need."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it safe to use with client data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It runs inside your own browser and only on the sites you approve. Data goes straight to your sheet or CRM; nothing passes through a third-party scraping service. You get the full source code."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does it take to build?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A focused one-click extension for a few sites usually takes 1 to 3 weeks, with a written quote before any work starts."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Bazozo",
+     "item": "https://bazozo.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Chrome extension development",
+     "item": "https://bazozo.in/chrome-extension-development.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SweepSheet demo",
+     "item": "https://bazozo.in/demo/chrome/sweepsheet.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="sweepsheet.css">
+</head>
+<body>
+<a class="skip" href="#sim">Skip to the demo</a>
+
+<header class="top">
+  <a class="brand" href="../../index.html" aria-label="Bazozo home">bazozo<span>.</span></a>
+  <p class="tag">Live demo · Chrome extension · Concept build</p>
+  <a class="hire mag" href="../../chrome-extension-development.html"><span>Get one built</span></a>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kick"><i aria-hidden="true"></i>Your team copy-pastes <b id="heroCount">437</b> times a day</p>
+    <h1><span class="w1">One click.</span> <span class="w2">Zero copy-paste.</span></h1>
+    <p class="lede">Three tabs full of leads. Normally someone copies every name, email and phone into a sheet by hand. Press the <b>SweepSheet</b> icon in the toolbar below and watch it happen in one click.</p>
+  </section>
+
+  <section class="sim" id="sim" aria-label="SweepSheet extension simulator">
+    <div class="browser">
+      <div class="chrome-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="tabs" role="tablist" aria-label="Open tabs">
+          <button class="tab on" role="tab" aria-selected="true" aria-controls="p0" id="t0" data-tab="0"><i aria-hidden="true">D</i>Trade Directory<em class="badge" id="b0"></em></button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p1" id="t1" data-tab="1" tabindex="-1"><i aria-hidden="true">C</i>Contact pages<em class="badge" id="b1"></em></button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" data-tab="2" tabindex="-1"><i aria-hidden="true">@</i>Enquiries inbox<em class="badge" id="b2"></em></button>
+        </div>
+      </div>
+      <div class="url-row">
+        <span class="url" id="url">tradedirectory.example/listings?city=dubai</span>
+        <button class="ext mag" id="extBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop" aria-label="SweepSheet extension"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M4 10h16 M10 10v9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 2l2 2-2 2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><b class="ping" aria-hidden="true"></b></button>
+        <div class="pop" id="pop" role="dialog" aria-label="SweepSheet" hidden>
+          <p class="pop-h"><b>SweepSheet</b><span>3 tabs ready</span></p>
+          <ul class="pop-list" id="popList"></ul>
+          <label class="pop-row"><input type="checkbox" id="dedupe" checked> Merge duplicates</label>
+          <button class="sweep" id="sweep" type="button"><span>Sweep 3 tabs → Sheet</span></button>
+          <p class="pop-f">Runs in your browser. Nothing leaves the page.</p>
+        </div>
+      </div>
+      <div class="pages">
+        <div class="page" role="tabpanel" id="p0" aria-labelledby="t0"></div>
+        <div class="page" role="tabpanel" id="p1" aria-labelledby="t1" hidden></div>
+        <div class="page" role="tabpanel" id="p2" aria-labelledby="t2" hidden></div>
+      </div>
+    </div>
+
+    <div class="sheet-wrap">
+      <div class="sheet-head">
+        <p><b>Leads · this week</b><span id="sheetState">Empty. Waiting for a sweep.</span></p>
+        <div class="sheet-actions">
+          <button class="btn-ghost" id="csv" type="button" disabled><span>Download CSV</span></button>
+          <button class="btn-ghost" id="reset" type="button" disabled><span>Reset</span></button>
+        </div>
+      </div>
+      <div class="sheet-scroll">
+        <table class="sheet" aria-label="Lead sheet">
+          <thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Company</th><th scope="col">Email</th><th scope="col">Phone</th><th scope="col">City</th><th scope="col">Source</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="score" aria-live="polite">
+    <div><b id="sFields">0</b><span>fields captured</span></div>
+    <div><b id="sPastes">0</b><span>copy-pastes saved</span></div>
+    <div><b id="sDupes">0</b><span>duplicates merged</span></div>
+    <div><b id="sTime">0 s</b><span>vs <em id="sManual">0 min</em> by hand</span></div>
+  </section>
+
+  <section class="faq" aria-labelledby="faqH">
+    <h2 id="faqH">Stop copy-pasting data from websites</h2>
+    <div class="faq-list">
+      <details><summary>Can a Chrome extension copy data from a website into Google Sheets automatically?</summary><p>Yes. A custom extension can read the fields you need from any page you have open (names, emails, phone numbers, prices, order IDs) and add them as rows in Google Sheets, Excel, a CSV file or your CRM in one click, with no copy-paste.</p></details>
+      <details><summary>Which websites can it pull data from?</summary><p>The ones your team actually uses: business directories, supplier and marketplace pages, property portals, job boards, web inboxes and internal admin tools. Each extension is written for your sites and the exact fields you need.</p></details>
+      <details><summary>Is it safe to use with client data?</summary><p>It runs inside your own browser and only on the sites you approve. Data goes straight to your sheet or CRM; nothing passes through a third-party scraping service. You get the full source code.</p></details>
+      <details><summary>How long does it take to build?</summary><p>A focused one-click extension for a few sites usually takes 1 to 3 weeks, with a written quote before any work starts.</p></details>
+    </div>
+  </section>
+
+  <section class="cta-block">
+    <h2>Your workflow, minus the copy-paste.</h2>
+    <p>This is a concept build. We write custom Chrome extensions that pull data out of the exact sites your team uses (portals, directories, CRMs, supplier pages, inboxes) and drop it where it belongs. Full source code is yours.</p>
+    <div class="ctas">
+      <a class="btn-hot mag" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%20saw%20SweepSheet.%20My%20team%20copy-pastes%20data%20from%3A%20" target="_blank" rel="noopener noreferrer"><span>Tell us what you copy-paste</span></a>
+      <a class="btn-ghost big mag" href="../../chrome-extension-development.html"><span>Chrome extension development →</span></a>
+    </div>
+    <p class="fine">All companies, names, emails and numbers in this demo are fictional.</p>
+  </section>
+</main>
+
+<div class="fly" id="fly" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
+<script src="sweepsheet.js" defer></script>
+</body>
+</html>

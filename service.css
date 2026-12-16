@@ -113,3 +113,24 @@ main{ max-width:1180px; margin:0 auto; padding:0 24px; }
 .article-cta{ margin:48px 0 72px; padding:26px; border-radius:var(--r); border:1px solid var(--line); background:linear-gradient(180deg, var(--surface), var(--bg-soft)); }
 .article-cta b{ font:700 19px Unbounded, sans-serif; }
 .article-cta p{ margin:8px 0 16px; }
+
+/* "Kill copy-paste" feature band (chrome-extension-development.html) */
+.kill{ display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); gap:48px; align-items:center; }
+.kill h2{ font-size:clamp(32px, 4.6vw, 60px); margin-bottom:18px; }
+.kill h2 em{ font-style:normal; color:var(--brass); }
+.kill-lede{ color:var(--ink-dim); max-width:620px; margin:0 0 22px; font-size:17px; }
+.kill-list{ list-style:none; padding:0; margin:0 0 28px; display:grid; gap:12px; }
+.kill-list li{ display:flex; flex-direction:column; padding-left:18px; border-left:2px solid var(--brass); }
+.kill-list b{ font-size:15.5px; } .kill-list span{ font-size:14.5px; color:var(--ink-dim); }
+.kill-vs{ display:flex; flex-direction:column; gap:12px; padding:22px; border-radius:var(--r); text-decoration:none; background:linear-gradient(160deg, var(--surface-2), var(--surface)); box-shadow:inset 0 0 0 1px var(--line); transition:transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease; }
+.kill-vs:hover{ transform:translateY(-4px) rotate(-.5deg); box-shadow:inset 0 0 0 1px var(--brass), 0 24px 60px -24px color-mix(in srgb, var(--brass) 55%, transparent); }
+.vs-row{ display:grid; grid-template-columns:1fr auto; grid-template-rows:auto auto; column-gap:14px; padding:16px 18px; border-radius:14px; background:var(--bg-soft); }
+.vs-k{ font:500 11px "JetBrains Mono", monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+.vs-row b{ grid-row:1 / 3; grid-column:2; align-self:center; font:800 clamp(40px, 5vw, 64px)/1 Unbounded, sans-serif; }
+.vs-d{ font-size:14px; color:var(--ink-dim); }
+.vs-row.bad b{ color:#F87171; text-decoration:line-through; text-decoration-thickness:4px; }
+.vs-row.good{ box-shadow:inset 0 0 0 1px var(--brass); } .vs-row.good b{ color:var(--brass); }
+.vs-go{ font-size:14px; font-weight:600; padding:4px 4px 0; }
+.kill-vs:hover .vs-go{ color:var(--brass); }
+.demo-new{ border-color:var(--brass); box-shadow:0 0 0 1px var(--brass), 0 18px 40px -24px var(--brass); }
+@media(max-width:860px){ .kill{ grid-template-columns:1fr; gap:28px; } }

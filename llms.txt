@@ -15,7 +15,8 @@ SEO & technical SEO, website migration, website redesign, performance optimizati
 Websites, Graphics/ Video Editing, Chrome extensions, Firefox Add-ons, Safari App Extensions, WordPress Plugins, Android apps, iOS apps, Windows Applications, macOS Applications, Android games, iOS games.
 
 ## Service pages
-- [Chrome extension development (Manifest V3, Firefox, Safari)](https://bazozo.in/chrome-extension-development.html): custom browser extensions, web app → extension, MV2 → MV3 migration; 48 live demos
+- [Chrome extension development (Manifest V3, Firefox, Safari)](https://bazozo.in/chrome-extension-development.html): custom browser extensions, web app → extension, MV2 → MV3 migration; extensions that end copy-paste (web data → Sheets/CRM in one click); 49 live demos
+- [SweepSheet live demo: stop copy-paste with a Chrome extension](https://bazozo.in/demo/chrome/sweepsheet.html): one click sweeps leads from three open tabs into one sheet, duplicates merged, CSV export
 - [iOS & Android app development](https://bazozo.in/mobile-app-development.html): mobile apps and casual games; 64 live demos
 - [Custom WordPress plugin development](https://bazozo.in/wordpress-plugin-development.html): WordPress and WooCommerce plugins, updating outdated plugins; 16 live demos
 - [Product launch videos & motion design](https://bazozo.in/launch-video-production.html): launch films, motion graphics, social cuts; 17 live examples
