@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PlotBook — plot map app for land developers · Built by Bazozo Studio</title>
+<meta name="description" content="PlotBook: a plot inventory app for real-estate developers with many land projects. Tap any plot on the layout map to see owner, size, dimensions, price and payments; book, hold and resell plots, show buyers the site with GPS, and add newly bought land to a project. Interactive demo by Bazozo Studio.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0E1712">
+<link rel="canonical" href="https://bazozo.in/work/plotbook.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PlotBook — every plot, on the map, in your pocket">
+<meta property="og:description" content="Live plot map for land developers: tap a plot to see who owns it, size, dimensions, price and dues. Book, hold, resell, and add new land. Built by Bazozo Studio.">
+<meta property="og:url" content="https://bazozo.in/work/plotbook.html">
+<meta property="og:image" content="https://bazozo.in/images/preview/plotbook.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PlotBook","applicationCategory":"BusinessApplication","operatingSystem":"Android, iOS, Web","description":"Plot inventory and sales app for real-estate land developers: interactive layout map, plot owner and payment details, bookings, holds, resale, leads, team roles and land acquisition.","url":"https://bazozo.in/work/plotbook.html","creator":{"@type":"Organization","name":"Bazozo Studio","url":"https://bazozo.in/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"INR","description":"Interactive demo"}}
+</script>
+<style>
+:root{
+  --bg:#0E1712;
+  --text:#F1EEE4;
+  --accent:#E9B949;
+  --dim:rgba(241,238,228,.64);
+  --faint:rgba(241,238,228,.38);
+  --line:rgba(241,238,228,.1);
+  --card:#15221B;
+  --avail:#22C55E; --booked:#F5B82E; --sold:#EF4444; --resale:#A855F7; --hold:#64748B;
+  --display:'Fraunces', Georgia, serif;
+  --body:'Manrope', system-ui, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --head-h:62px;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ background:var(--bg); -webkit-text-size-adjust:100%; }
+body{ background:var(--bg); color:var(--text); font-family:var(--body); font-size:16px; line-height:1.5; overflow-x:clip; -webkit-font-smoothing:antialiased; }
+a{ color:inherit; }
+button{ font:inherit; color:inherit; cursor:pointer; border:0; background:none; }
+h1,h2,h3{ font-family:var(--display); font-weight:600; letter-spacing:-.02em; line-height:1.05; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:8px; }
+
+/* header */
+.head{ position:sticky; top:0; z-index:30; height:var(--head-h); display:flex; align-items:center; gap:12px; padding:0 clamp(14px,3vw,32px); background:rgba(14,23,18,.84); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+.brand{ display:flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--display); font-size:22px; font-weight:600; }
+.brand .logo{ width:34px; height:34px; border-radius:10px; background:var(--accent); color:var(--bg); display:grid; place-items:center; box-shadow:0 0 24px -4px rgba(233,185,73,.7); }
+.brand .logo svg{ width:20px; height:20px; }
+.by{ font-size:13.5px; color:var(--dim); text-decoration:none; padding:5px 11px; border-radius:999px; border:1px solid var(--line); white-space:nowrap; transition:border-color .25s, box-shadow .25s; }
+.by b{ color:var(--text); font-weight:800; }
+.by:hover{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(233,185,73,.15); }
+.pill{ display:none; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--avail); align-items:center; gap:6px; }
+.pill::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--avail); animation:pulse 1.6s infinite; }
+@keyframes pulse{ 50%{ opacity:.3; } }
+.actions{ margin-left:auto; display:flex; gap:6px; }
+.hbtn{ display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 12px; border-radius:12px; font-size:14px; font-weight:700; color:var(--dim); text-decoration:none; transition:background .2s, color .2s, transform .3s var(--spring); }
+.hbtn:hover{ background:rgba(255,255,255,.07); color:var(--text); }
+.hbtn:active{ transform:scale(.95); }
+.hbtn svg{ width:17px; height:17px; transition:transform .6s var(--ease); }
+.hbtn.reset:hover svg{ transform:rotate(-200deg); }
+.hbtn.reset.armed{ background:var(--accent); color:var(--bg); }
+.hbtn .lbl{ display:none; }
+
+/* intro strip */
+.intro{ max-width:1280px; margin:0 auto; padding:22px clamp(16px,3vw,32px) 0; display:flex; flex-wrap:wrap; gap:10px 28px; align-items:end; justify-content:space-between; }
+.intro h1{ font-size:clamp(30px,3.6vw,46px); max-width:24ch; }
+.intro h1 em{ font-style:italic; color:var(--accent); }
+.legend{ display:flex; flex-wrap:wrap; gap:8px; }
+.legend span{ display:inline-flex; align-items:center; gap:7px; height:30px; padding:0 11px; border-radius:999px; font-size:12.5px; font-weight:700; color:var(--dim); box-shadow:inset 0 0 0 1px var(--line); }
+.legend i{ width:9px; height:9px; border-radius:3px; }
+
+/* mobile switch */
+.switch{ position:sticky; top:var(--head-h); z-index:20; display:flex; gap:4px; margin:14px 12px 10px; padding:4px; border-radius:16px; background:var(--card); border:1px solid var(--line); }
+.switch button{ flex:1; height:42px; border-radius:12px; font-size:14px; font-weight:800; color:var(--dim); display:flex; align-items:center; justify-content:center; gap:7px; transition:background .3s, color .3s; }
+.switch button svg{ width:17px; height:17px; }
+.switch button[aria-selected="true"]{ background:var(--accent); color:var(--bg); }
+
+.dev iframe{ display:block; border:0; background:var(--bg); }
+.dev-label{ display:none; }
+.dev-label b{ font-family:var(--mono); font-weight:500; font-size:11px; letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:6px; background:rgba(255,255,255,.07); color:var(--dim); }
+
+@media (max-width:999px){
+  .dev{ display:none; }
+  .dev.on{ display:block; }
+  .scaler, .frame, .screen, .lid{ width:auto !important; height:auto !important; transform:none !important; position:static !important; padding:0 !important; margin:0 !important; border-radius:0 !important; background:none !important; box-shadow:none !important; zoom:1 !important; }
+  .dev iframe{ width:100% !important; height:calc(100vh - var(--head-h) - 72px) !important; height:calc(100dvh - var(--head-h) - 72px) !important; }
+  .island, .status, .home-ind, .btn-side, .cam, .base, .sync-chip, .glow, .route{ display:none !important; }
+}
+@media (min-width:1000px){
+  .stage{ position:relative; display:flex; align-items:flex-end; justify-content:center; padding:clamp(16px,3vh,34px) clamp(16px,3vw,44px) 14px; min-height:0; padding-top:44px !important; overflow:hidden; isolation:isolate; }
+  .switch{ display:none; }
+  .dev{ display:block; position:relative; }
+  .dev-label{ display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; font-size:14px; font-weight:700; color:var(--dim); }
+  .scaler{ position:relative; }
+  .frame{ position:absolute; left:0; top:0; }
+  .laptop .scaler{ width:900px; height:600px; }
+  .phone .scaler{ width:330px; height:692px; } .phone .frame{ zoom:.797; }
+  .phone{ z-index:3; margin-left:-60px; }
+}
+/* survey-grid light behind the devices */
+.glow{ position:absolute; z-index:-1; inset:0; pointer-events:none;
+  background:radial-gradient(closest-side at 50% 45%, rgba(233,185,73,.14), transparent 70%),
+             linear-gradient(rgba(241,238,228,.035) 1px, transparent 1px) 0 0/44px 44px,
+             linear-gradient(90deg, rgba(241,238,228,.035) 1px, transparent 1px) 0 0/44px 44px;
+  -webkit-mask:radial-gradient(closest-side at 50% 50%, #000 40%, transparent); mask:radial-gradient(closest-side at 50% 50%, #000 40%, transparent); }
+
+/* laptop */
+.laptop .frame{ width:1400px; }
+.laptop .lid{ width:1340px; margin:0 auto; padding:26px 30px 30px; border-radius:30px 30px 10px 10px; background:linear-gradient(160deg,#2B302D,#121614 40%,#22272A); box-shadow:inset 0 0 0 2px #3A403C, 0 0 0 1px #000; position:relative; }
+.laptop .screen{ position:relative; width:1280px; height:800px; border-radius:8px; overflow:hidden; background:var(--bg); }
+.laptop iframe{ width:1280px; height:800px; }
+.laptop .cam{ position:absolute; top:10px; left:50%; width:7px; height:7px; margin-left:-3.5px; border-radius:50%; background:#0B0D0C; box-shadow:inset 0 0 0 1.5px #3A403C; }
+.laptop .base{ position:relative; height:30px; border-radius:0 0 26px 26px; background:linear-gradient(#C9CCC6,#8D918B 55%,#5D615C); box-shadow:0 40px 70px -30px rgba(0,0,0,.95); }
+.laptop .base::before{ content:''; position:absolute; top:0; left:50%; width:220px; height:12px; margin-left:-110px; border-radius:0 0 12px 12px; background:#7B7F79; }
+
+/* phone */
+.phone .frame{ width:414px; height:868px; padding:12px; border-radius:62px; background:linear-gradient(145deg,#3B4A40,#16201A 45%,#2F3B33); box-shadow:inset 0 0 0 2px #4E5E53, 0 0 0 1px rgba(0,0,0,.5), 0 50px 80px -30px rgba(0,0,0,.9); }
+.phone .screen{ position:relative; width:390px; height:844px; border-radius:50px; overflow:hidden; background:var(--bg); }
+.phone .status{ height:50px; display:flex; align-items:center; justify-content:space-between; padding:8px 30px 0 36px; font-family:-apple-system, 'SF Pro Text', var(--body); font-weight:700; font-size:17px; color:var(--text); background:var(--bg); }
+.phone .status svg{ height:13px; fill:var(--text); }
+.phone .status .r{ display:flex; gap:6px; align-items:center; }
+.phone .island{ position:absolute; top:11px; left:50%; width:122px; height:35px; margin-left:-61px; border-radius:20px; background:#000; z-index:2; }
+.phone iframe{ width:390px; height:794px; }
+.phone .home-ind{ position:absolute; bottom:8px; left:50%; width:136px; height:5px; margin-left:-68px; border-radius:4px; background:rgba(241,238,228,.55); z-index:3; pointer-events:none; }
+.phone .btn-side{ position:absolute; width:4px; border-radius:2px; background:#2B362F; }
+
+.sync-chip{ position:absolute; z-index:6; left:50%; top:10px; transform:translateX(-50%); display:flex; align-items:center; gap:7px; padding:6px 12px; border-radius:999px; background:var(--card); border:1px solid var(--line); font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); white-space:nowrap; transition:color .3s, border-color .3s, box-shadow .3s; }
+.sync-chip i{ width:7px; height:7px; border-radius:50%; background:var(--avail); }
+.sync-chip.flash{ color:var(--accent); border-color:var(--accent); box-shadow:0 0 22px -4px rgba(233,185,73,.7); }
+.route{ position:absolute; z-index:4; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+.route path{ fill:none; stroke:var(--accent); stroke-width:2; stroke-dasharray:6 7; opacity:0; }
+.route circle{ fill:var(--accent); opacity:0; filter:drop-shadow(0 0 8px var(--accent)); }
+
+/* how it works: scroll-scrubbed plot grid */
+.how{ max-width:1180px; margin:0 auto; padding:80px clamp(16px,3vw,32px) 20px; display:grid; gap:34px; align-items:center; }
+.eyebrow{ font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
+.how h2, .guide h2{ font-size:clamp(28px,4.4vw,44px); max-width:18ch; }
+.how-copy p{ color:var(--dim); margin-top:14px; max-width:46ch; }
+.ticks{ list-style:none; display:grid; gap:10px; margin-top:22px; }
+.ticks li{ display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border-radius:14px; background:var(--card); border:1px solid var(--line); font-size:15px; transition:transform .35s var(--spring), border-color .3s; }
+.ticks li:hover{ transform:translateX(6px); border-color:rgba(233,185,73,.5); }
+.ticks i{ flex:none; width:12px; height:12px; margin-top:5px; border-radius:4px; }
+.map-art{ position:relative; border-radius:26px; padding:18px; background:#F1EEE4; box-shadow:0 40px 80px -40px #000, inset 0 0 0 1px rgba(0,0,0,.08); }
+.map-art svg{ display:block; width:100%; height:auto; }
+.map-art .cap{ position:absolute; left:18px; bottom:-14px; padding:6px 12px; border-radius:999px; background:var(--bg); font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); box-shadow:inset 0 0 0 1px var(--line); }
+
+.guide{ max-width:1180px; margin:0 auto; padding:70px clamp(16px,3vw,32px) 10px; }
+.steps{ display:grid; gap:12px; margin-top:24px; }
+.step{ position:relative; padding:20px; border-radius:22px; background:var(--card); border:1px solid var(--line); transition:transform .4s var(--spring), border-color .3s, box-shadow .3s; overflow:hidden; }
+.step:hover{ transform:translateY(-4px) rotate(-.4deg); border-color:rgba(233,185,73,.5); box-shadow:0 20px 40px -24px rgba(233,185,73,.5); }
+.step .n{ font-family:var(--display); font-size:44px; line-height:1; color:var(--accent); }
+.step strong{ display:block; font-size:17px; margin:10px 0 6px; }
+.step p{ color:var(--dim); font-size:15px; }
+.bz-about{ max-width:780px; margin:0 auto; padding:64px 20px 30px; }
+.bz-about h2{ font-size:clamp(26px,4vw,36px); margin-bottom:16px; }
+.bz-about p{ color:var(--dim); margin-bottom:12px; }
+.bz-about ul{ color:var(--dim); margin:0 0 14px 18px; display:grid; gap:6px; font-size:15.5px; }
+.bz-about li b{ color:var(--text); }
+.bz-links{ display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+.mag{ display:inline-flex; align-items:center; gap:8px; height:46px; padding:0 20px; border-radius:14px; font-weight:800; text-decoration:none; border:1px solid var(--line); transition:transform .35s var(--spring), box-shadow .3s, border-color .3s, background .3s; will-change:transform; }
+.mag.pri{ background:var(--accent); color:var(--bg); border-color:var(--accent); box-shadow:0 12px 30px -14px var(--accent); }
+.mag:hover{ border-color:var(--accent); box-shadow:0 0 0 5px rgba(233,185,73,.16); }
+.foot{ padding:24px 20px 44px; text-align:center; font-size:13.5px; color:var(--faint); border-top:1px solid var(--line); margin-top:30px; }
+.foot a{ font-weight:700; color:var(--dim); }
+
+@media (min-width:640px){ .hbtn .lbl{ display:inline; } .steps{ grid-template-columns:repeat(2,1fr); } }
+@media (min-width:900px){ .how{ grid-template-columns:1fr 1.1fr; gap:60px; } .steps{ grid-template-columns:repeat(4,1fr); } }
+@media (min-width:1000px){ .pill{ display:inline-flex; } }
+@media (max-width:420px){ .brand-name{ display:none; } }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+</style>
+</head>
+<body>
+<header class="head">
+  <a class="brand" href="../index.html#work" aria-label="Back to Bazozo work"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor"/></svg></span><span class="brand-name">PlotBook</span></a>
+  <a class="by" href="../index.html" aria-label="Created by Bazozo Studio">by <b>Bazozo Studio</b></a>
+  <span class="pill">Live demo</span>
+  <div class="actions">
+    <button class="hbtn reset" id="resetBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span class="lbl">Reset demo</span></button>
+    <a class="hbtn" href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span class="lbl">Bazozo</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="intro" aria-label="Introduction">
+    <h1>Every plot, on the map, <em>in your pocket.</em></h1>
+    <div class="legend" aria-label="Plot colours"><span><i style="background:var(--avail)"></i>Available</span><span><i style="background:var(--booked)"></i>Booked</span><span><i style="background:var(--sold)"></i>Sold</span><span><i style="background:var(--resale)"></i>For resale</span><span><i style="background:var(--hold)"></i>On hold</span></div>
+  </section>
+
+  <section class="stage" id="stage" aria-label="Live demo">
+    <span class="glow" aria-hidden="true"></span>
+    <div class="switch" role="tablist" aria-label="Choose screen">
+      <button role="tab" aria-selected="true" data-dev="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M11 18h2"/></svg>On site</button>
+      <button role="tab" aria-selected="false" data-dev="laptop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Office</button>
+    </div>
+
+    <div class="dev laptop" id="laptop">
+      <div class="scaler"><div class="frame">
+        <div class="lid"><span class="cam"></span>
+          <div class="screen"><iframe id="laptopFrame" title="PlotBook office dashboard" src="plotbook-app.html?view=office&amp;setup=skip"></iframe></div>
+        </div>
+        <div class="base"></div>
+      </div></div>
+      <p class="dev-label"><b>Laptop</b>Owner in the office</p>
+    </div>
+
+    <div class="dev phone on" id="phone">
+      <div class="scaler"><div class="frame">
+        <span class="btn-side" style="left:-3px;top:170px;height:32px"></span>
+        <span class="btn-side" style="left:-3px;top:225px;height:62px"></span>
+        <span class="btn-side" style="right:-3px;top:250px;height:96px"></span>
+        <div class="screen">
+          <span class="island"></span>
+          <div class="status"><span id="clock">9:41</span><span class="r"><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12" aria-hidden="true"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#F1EEE4" opacity=".4"/><rect x="2.5" y="2.5" width="17" height="7" rx="2"/></svg></span></div>
+          <iframe id="phoneFrame" title="PlotBook app on the agent's phone at the site" src="plotbook-app.html?view=site"></iframe>
+          <span class="home-ind"></span>
+        </div>
+      </div></div>
+      <p class="dev-label"><b>Phone</b>Agent at the site</p>
+    </div>
+
+    <svg class="route" id="route" aria-hidden="true"><path id="routePath" d=""/><circle id="routeDot" r="5"/></svg>
+    <span class="sync-chip" id="syncChip"><i></i><span>Site ⇄ office · live</span></span>
+  </section>
+
+  <section class="how" aria-labelledby="howH">
+    <div class="how-copy">
+      <p class="eyebrow">How it works</p>
+      <h2 id="howH">One map. Every plot tells its own story.</h2>
+      <p>Your layout plan becomes a live map. Each plot is coloured by its status, and one tap shows who owns it, the exact size and side lengths, the price with corner and park premiums, and every payment made.</p>
+      <ul class="ticks">
+        <li><i style="background:var(--avail)"></i><span><b>Show the site.</b> A buyer stands at the gate; the agent zooms in, taps a green plot and walks them to it with GPS.</span></li>
+        <li><i style="background:var(--booked)"></i><span><b>Book it there and then.</b> Token, instalment plan and receipt in one tap. The office sees it the same second.</span></li>
+        <li><i style="background:var(--resale)"></i><span><b>Resell for owners.</b> A buyer who wants to sell lists the plot again; your team earns the commission on the transfer.</span></li>
+        <li><i style="background:var(--accent)"></i><span><b>Add new land.</b> Bought the field next door? Add the parcel, cut it into plots and it appears on the map, ready to sell.</span></li>
+      </ul>
+    </div>
+    <div class="map-art">
+      <svg id="howMap" viewBox="0 0 420 300" role="img" aria-label="A layout plan whose plots change colour from available to booked, sold and for resale as you scroll, then a new parcel of land is added">
+        <rect x="6" y="6" width="300" height="288" rx="6" fill="#E4DFCF" stroke="#0E1712" stroke-width="2" stroke-dasharray="7 5"/>
+        <rect x="146" y="14" width="18" height="272" fill="#D4CEBB"/>
+        <g id="howPlots"></g>
+        <g id="howNew" opacity="0"><rect x="316" y="6" width="98" height="288" rx="6" fill="#E4DFCF" stroke="#E9B949" stroke-width="2.5" stroke-dasharray="7 5"/><g id="howNewPlots"></g></g>
+        <g id="howPin" opacity="0"><circle cx="0" cy="0" r="12" fill="#E9B949" opacity=".35"/><circle cx="0" cy="0" r="6" fill="#0E1712" stroke="#E9B949" stroke-width="2.5"/></g>
+      </svg>
+      <span class="cap" id="howCap">Day 1 · plotted</span>
+    </div>
+  </section>
+
+  <section class="guide" aria-labelledby="guideH">
+    <p class="eyebrow">Try it in a minute</p>
+    <h2 id="guideH">Sell a plot on the phone. Watch the office update.</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><strong>Pick your units</strong><p>On the phone, choose how you measure land (sq yd, sq ft, marla, kanal, acre) and your currency. Everything converts.</p></div>
+      <div class="step"><span class="n">2</span><strong>Tap a green plot</strong><p>Zoom in, tap any available plot and read its size, sides, facing, price and plan. Try “Walk me there” and the satellite view.</p></div>
+      <div class="step"><span class="n">3</span><strong>Book or hold it</strong><p>Book it for a buyer or hold it for 48 hours. The plot turns yellow on the office laptop at the same moment.</p></div>
+      <div class="step"><span class="n">4</span><strong>Run the business</strong><p>On the laptop: dues, receipts, resale, leads, team commission, and “Add land” to grow a project.</p></div>
+    </div>
+  </section>
+
+  <section class="bz-about" aria-labelledby="bzAbout">
+    <p class="eyebrow">About this build</p>
+    <h2 id="bzAbout">Stop selling plots from a printed map and a register.</h2>
+    <p>PlotBook is a plot inventory and sales app for land developers with several projects at once: some ongoing, some sold out, some just plotted. It was designed and built by Bazozo Studio as a working sample.</p>
+    <ul>
+      <li><b>Map</b>: layout plan or aerial view, colour-coded plots, search by plot number or owner, filters for corner, park-facing, facing and size.</li>
+      <li><b>Plot card</b>: owner, size in your unit, every side length, price with premiums, payment schedule, documents and full history.</li>
+      <li><b>Sales</b>: book, 48-hour hold, payments and receipts, cancellation, resale with commission, plot split and merge, WhatsApp share, printable brochure.</li>
+      <li><b>Business</b>: dashboard, overdue dues with WhatsApp reminders, leads and follow-ups, team roles (owner, agent, accountant), site QR board and visitor mode that hides private details.</li>
+      <li><b>Growth</b>: add newly bought land to a project, import plots from a spreadsheet, or set up a new project from its layout.</li>
+    </ul>
+    <p>This demo runs in your browser and saves to your device only; the aerial view is a drawn stand-in. The production version runs on a server with real satellite maps, GPS, user logins, payments and Android and iOS apps.</p>
+    <p>Want this for your projects? Bazozo Studio takes apps from first sketch to launch, with a written quote before any work starts and full code ownership on final payment.</p>
+    <nav class="bz-links" aria-label="Related"><a class="mag pri" href="../index.html#contact">Start a project</a><a class="mag" href="../mobile-app-development.html">App development &rarr;</a></nav>
+  </section>
+</main>
+<footer class="foot">© <span id="year"></span> · <b>Created by Bazozo Studio</b> · Product design &amp; build · Concept project, fictional developer and buyers · <a href="../index.html#work">← Back to Bazozo</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
+<script src="plotbook-showcase.js" defer></script>
+</body>
+</html>
