@@ -28,6 +28,9 @@ function svgEl(tag, attrs){ const n = document.createElementNS(SVGNS, tag); if(a
 const pad = (n, l = 2) => String(n).padStart(l, '0');
 function seeded(seed){ let t = (seed * 2654435761) >>> 0; return () => { t += 0x6D2B79F5; let r = Math.imul(t ^ t >>> 15, 1 | t); r ^= r + Math.imul(r ^ r >>> 7, 61 | r); return ((r ^ r >>> 14) >>> 0) / 4294967296; }; }
 const countFor = cats => projects.filter(p => cats.includes(p.cat)).length;
+/* one project count everywhere: every [data-total] and the search placeholder follow the real list */
+document.querySelectorAll('[data-total]').forEach(n => { n.textContent = String(projects.length); });
+{ const ps = document.getElementById('projSearch'); if(ps) ps.placeholder = `Search ${projects.length} builds by industry, stack, or tool...`; }
 const comingSoonHref = label => 'coming-soon.html?topic=' + encodeURIComponent(label).replace(/%20/g, '+');
 /* hero: "Watch our 30-second intro" opens the studio intro in a native dialog */
 (() => {
@@ -444,8 +447,7 @@ function entrance(cards){
 }
 function updateCount(filtered){
   const label = (activeCat === 'all' ? 'all disciplines' : catMap[activeCat].label) + (query ? ` · “${query}”` : '');
-  const live = filtered.filter(p => p.live).length;
-  projCount.textContent = `Showing ${Math.min(visibleCount, filtered.length)} of ${filtered.length} · ${label} · ${live} live interactive builds · ${projects.length} total across the studio`;
+  projCount.textContent = `Showing ${Math.min(visibleCount, filtered.length)} of ${filtered.length} · ${label}`;
 }
 /* instant search: title, description, discipline and stack keywords */
 const STACK_WORDS = {
