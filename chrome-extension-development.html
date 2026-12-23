@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Chrome Extension Development (Manifest V3) — Bazozo Studio</title>
 <meta name="description" content="Hire a Chrome extension developer: custom Manifest V3 extensions that end copy-paste (web data to Sheets or CRM in one click), ports to Firefox and Safari, and MV2 → MV3 migrations. 49 live interactive demos, including SweepSheet: one click, zero copy-paste.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#1D46C4">
 <link rel="canonical" href="https://bazozo.in/chrome-extension-development.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
@@ -20,9 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="service.css?v=20261216kill">
-<script src="theme.js"></script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="preload" as="image" href="images/film/sweep/f001.webp" media="(min-aspect-ratio: 85/100)">
+<link rel="preload" as="image" href="images/film/sweep-m/f001.webp" media="(max-aspect-ratio: 85/100)">
+<link rel="stylesheet" href="film.css?v=5">
+<link rel="stylesheet" href="svc.css?v=1">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -34,7 +38,7 @@
    "name": "Chrome Extension Development (Manifest V3) — Bazozo Studio",
    "description": "Hire a Chrome extension developer: custom Manifest V3 extensions that end copy-paste (web data to Sheets or CRM in one click), ports to Firefox and Safari, and MV2 → MV3 migrations. 49 live interactive demos.",
    "inLanguage": "en",
-   "dateModified": "2026-12-16",
+   "dateModified": "2026-12-23",
    "isPartOf": {
     "@id": "https://bazozo.in/#website"
    }
@@ -124,155 +128,132 @@
 }
 </script>
 </head>
-<body>
-<header class="svc-nav">
-  <a class="brand" href="index.html" aria-label="Bazozo home">bazozo<span>.</span></a>
-  <nav aria-label="Primary"><a href="index.html#work">Work</a><a href="index.html#services">Services</a><a href="index.html#faq">FAQ</a></nav>
-  <a class="cta" href="#contact">Start a project <i aria-hidden="true">&rarr;</i></a>
-  <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light / dark mode"><span aria-hidden="true">◐</span></button>
+<body class="svc" data-film="sweep" data-over="1" style="--stage:#1D46C4;--stage-ink:#fff">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a href="index.html" class="logo" aria-label="Bazozo home">bazozo<i aria-hidden="true"></i></a>
+  <nav class="nav-links" aria-label="Main"><a href="#build">What we build</a><a href="#demos">Live demos</a><a href="#faq">Questions</a><a href="index.html">Home</a></nav>
+  <a href="#contact" class="btn btn-ink btn-s">Start a project</a>
+  <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<div class="menu" id="menu" hidden><nav aria-label="Mobile"><a href="#build">What we build</a><a href="#demos">Live demos</a><a href="#faq">Questions</a><a href="index.html">Home</a><a href="#contact">Start a project</a></nav></div>
 
-<main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Bazozo</a> <span aria-hidden="true">/</span> <span>Chrome extension development</span></nav>
-  <section class="hero">
-    <p class="kicker">Bazozo Studio · India · Remote worldwide</p>
-    <h1>Chrome extension development — Manifest V3, Firefox &amp; Safari</h1>
-    <p class="answer">Bazozo Studio designs and builds custom browser extensions on Manifest V3 — for Chrome, Edge, Firefox and Safari — from one shared codebase where possible. Every extension is written from scratch for your product, handed over with full source code, and ready for the Chrome Web Store, Firefox Add-ons and the Mac App Store.</p>
-    <div class="ctas">
-      <a class="btn primary" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%27d%20like%20to%20talk%20about%20a%20browser%20extension%20%28Chrome%20/%20Firefox%20/%20Safari%29." target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
-      <a class="btn" href="#demos">See 49 live demos &darr;</a>
+<main id="main">
+<section class="track hero stage" id="hero" aria-labelledby="heroTitle">
+  <div class="pin">
+    <canvas class="film" id="film" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1 id="heroTitle"><small>Chrome extension development</small> <span>One click.</span> <span>No copy-paste.</span></h1>
+      <p>Custom browser extensions for Chrome, Edge, Firefox and Safari, built around the websites your team already uses.</p>
+      <div class="cta"><a href="#contact" class="btn btn-main">Start a project</a><a href="#demos" class="btn btn-alt">See 49 live demos</a></div>
     </div>
-    <ul class="facts">
-      <li><b>49</b><span>live interactive demos</span></li>
-      <li><b>1</b><span>written quote before work starts</span></li>
-      <li><b>100%</b><span>code ownership on final payment</span></li>
-    </ul>
-  </section>
+    <p class="hint" aria-hidden="true">Scroll</p>
+    <div class="film-cap side" id="cap"><h2>Three tabs. <br>One sheet. <br>One click.</h2><p>SweepSheet, our live demo, reads the open tabs, merges the duplicates and fills the sheet.</p><a class="btn btn-white" href="demo/chrome/sweepsheet.html">Try SweepSheet</a></div>
+  </div>
+</section>
 
-  <section class="block kill" id="copy-paste" aria-labelledby="killH">
-    <div class="kill-copy">
-      <p class="kicker">The extension most teams need first</p>
-      <h2 id="killH">Kill copy-paste.<br><em>One click instead.</em></h2>
-      <p class="kill-lede">If your team copies names, prices, order numbers or leads from one website into a sheet, CRM or form, that is hours a week of Ctrl+C, Ctrl+V. We build a custom Chrome extension that reads the exact sites you use and drops the data where it belongs, in one click.</p>
-      <ul class="kill-list">
-        <li><b>Portals &amp; directories → sheet</b><span>Leads, listings and contacts swept into Google Sheets, Excel or CSV.</span></li>
-        <li><b>Supplier &amp; marketplace pages → CRM</b><span>Prices, stock and order details pushed into your CRM or ERP.</span></li>
-        <li><b>Inbox &amp; web forms → records</b><span>Enquiries turned into clean rows, duplicates merged automatically.</span></li>
-      </ul>
-      <div class="ctas">
-        <a class="btn primary" href="demo/chrome/sweepsheet.html">Try the live demo: SweepSheet</a>
-        <a class="btn" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20my%20team%20copy-pastes%20data%20from%3A%20" target="_blank" rel="noopener noreferrer">Tell us what you copy-paste</a>
-      </div>
-    </div>
-    <a class="kill-vs" href="demo/chrome/sweepsheet.html" aria-label="Open the SweepSheet demo">
-      <div class="vs-row bad"><span class="vs-k">By hand</span><b>437</b><span class="vs-d">copy-pastes a day · about 58 min</span></div>
-      <div class="vs-row good"><span class="vs-k">With an extension</span><b>1</b><span class="vs-d">click · a few seconds</span></div>
-      <span class="vs-go">Watch it sweep 3 tabs into a sheet →</span>
-    </a>
-  </section>
+<section class="blk builder" id="copy-paste" aria-labelledby="bdT">
+  <h2 class="h-big" id="bdT">What do you copy all day?</h2>
+  <p class="sent" aria-live="polite">Move <b id="sA">leads</b> from <b id="sB">a directory</b> into <b id="sC">Google Sheets</b>.</p>
+  <div class="bd-cols">
+    <fieldset><legend>I copy</legend><div class="tap" data-out="sA"><button type="button">leads</button><button type="button">prices</button><button type="button">orders</button><button type="button">contacts</button><button type="button">stock levels</button></div></fieldset>
+    <fieldset><legend>From</legend><div class="tap" data-out="sB"><button type="button">a directory</button><button type="button">a supplier site</button><button type="button">a marketplace</button><button type="button">my inbox</button><button type="button">a web portal</button></div></fieldset>
+    <fieldset><legend>Into</legend><div class="tap" data-out="sC"><button type="button">Google Sheets</button><button type="button">Excel</button><button type="button">my CRM</button><button type="button">my ERP</button><button type="button">another website</button></div></fieldset>
+  </div>
+  <a class="btn btn-ink" id="sentWa" href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">Ask for this extension</a>
+</section>
 
-  <section class="block">
-    <h2>What we build</h2>
-    <div class="grid">
-      <div class="card"><h3>New extensions for your product</h3><p>Toolbar tools, side panels, content scripts and popups that put your product where your users already work.</p></div>
-      <div class="card"><h3>Web app → extension</h3><p>Turn an existing web app or SaaS into a companion extension that syncs with your account system and API.</p></div>
-      <div class="card"><h3>Manifest V2 → V3 migration</h3><p>Move older extensions to service workers, declarativeNetRequest and the new permission model before they stop working.</p></div>
-      <div class="card"><h3>Ports to Firefox &amp; Safari</h3><p>Ship the same extension to Firefox Add-ons and Safari (via an Xcode wrapper) without rewriting it.</p></div>
-      <div class="card"><h3>Store listing &amp; review</h3><p>Privacy disclosures, permission justifications, screenshots and submission, so review goes through first time.</p></div>
-    </div>
-  </section>
+<section class="blk" id="build" aria-labelledby="whT"><h2 class="h-big" id="whT">What we build.</h2><p class="answer">Bazozo Studio designs and builds custom browser extensions on Manifest V3, for Chrome, Edge, Firefox and Safari, from one shared codebase where possible. Every extension is written from scratch for your product, handed over with full source code, and ready for the Chrome Web Store, Firefox Add-ons and the Mac App Store.</p><ul class="what"><li><h3>New extensions</h3><p>Toolbar tools, side panels and page tools that put your product where your users already work.</p></li><li><h3>Your web app, as an extension</h3><p>A companion that signs in to the same accounts and syncs through your API.</p></li><li><h3>Manifest V2 to V3</h3><p>Service workers, declarativeNetRequest and the new permissions, moved over before the old version stops working.</p></li><li><h3>Firefox and Safari</h3><p>The same extension in Firefox Add-ons and in Safari, through an Xcode wrapper. No rewrite.</p></li><li><h3>Store review</h3><p>Privacy answers, permission reasons, screenshots and submission, prepared for a clean first review.</p></li></ul></section>
 
-  <section class="block">
-    <h2>How a project runs</h2>
-    <ol class="steps">
-      <li><b>Scope &amp; written quote</b><span>A short call, then a written quote with scope, milestones and timeline — before any work starts.</span></li>
-      <li><b>Design &amp; prototype</b><span>You see and approve how it looks and works before it is built.</span></li>
-      <li><b>Build &amp; test</b><span>Built on real devices and current platform versions, with progress at every milestone.</span></li>
-      <li><b>Launch &amp; handover</b><span>Release, documentation and full source code handed to you.</span></li>
-    </ol>
-  </section>
+<section class="blk demos-s" id="demos" aria-labelledby="dmT">
+  <h2 class="h-big" id="dmT">49 extensions. Try any.</h2>
+  <p class="dm-note">Working demos made by Bazozo. The brands inside them are fictional.</p>
+  <div class="filters" id="kinds"><button type="button" class="chip" data-kind="" aria-pressed="true">All</button><button type="button" class="chip" data-kind="chrome" aria-pressed="false">Chrome</button><button type="button" class="chip" data-kind="firefox" aria-pressed="false">Firefox</button><button type="button" class="chip" data-kind="safari" aria-pressed="false">Safari</button></div>
+  <div class="grid" id="demoGrid" data-first="12">
+    <a class="card" data-kind="chrome" href="demo/chrome/sweepsheet.html"><div class="shot"><img src="images/preview/chrome/sweepsheet.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>SweepSheet</h3><p>One click sweeps leads from three tabs into one sheet. Zero copy-paste.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/privacylatch.html"><div class="shot"><img src="images/preview/firefox/privacylatch.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>PrivacyLatch</h3><p>Tracker and ad shield with live counters, an allowlist and memory saved.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/tabcompass.html"><div class="shot"><img src="images/preview/safari/tabcompass.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>TabCompass</h3><p>Minimal tab search built for trackpad-first gestures.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/priceecho.html"><div class="shot"><img src="images/preview/chrome/priceecho.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>PriceEcho</h3><p>Coupon finder that tests codes at checkout, plus price-drop alerts.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/archivenow.html"><div class="shot"><img src="images/preview/firefox/archivenow.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ArchiveNow</h3><p>Sends the current page straight to a public web archive.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/readpane.html"><div class="shot"><img src="images/preview/safari/readpane.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ReadPane</h3><p>Distraction-free reading mode tuned for macOS typography.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/metapeek.html"><div class="shot"><img src="images/preview/chrome/metapeek.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>MetaPeek</h3><p>Inspects a page&#x27;s SEO tags and metadata at a glance.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/bookmarkbloom.html"><div class="shot"><img src="images/preview/firefox/bookmarkbloom.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>BookmarkBloom</h3><p>Visual, board-style organizer for saved bookmarks.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/handofftabs.html"><div class="shot"><img src="images/preview/safari/handofftabs.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>HandoffTabs</h3><p>Sends open tabs between Mac and iPhone instantly.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/focusframe.html"><div class="shot"><img src="images/preview/chrome/focusframe.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>FocusFrame</h3><p>Blocks distracting sites during timed deep-work sessions.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/citeright.html"><div class="shot"><img src="images/preview/firefox/citeright.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>CiteRight</h3><p>Generates ready-to-use citations from the current page.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/colorlift.html"><div class="shot"><img src="images/preview/safari/colorlift.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ColorLift</h3><p>Extracts a usable color palette from any page&#x27;s imagery.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/colorsnap.html"><div class="shot"><img src="images/preview/chrome/colorsnap.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ColorSnap</h3><p>Picks and copies exact colors from any webpage.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/containerflow.html"><div class="shot"><img src="images/preview/firefox/containerflow.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ContainerFlow</h3><p>Manages multi-account containers with quick switching.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/quietscroll.html"><div class="shot"><img src="images/preview/safari/quietscroll.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>QuietScroll</h3><p>Smooths and calms scroll momentum on busy pages.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/linkvault.html"><div class="shot"><img src="images/preview/chrome/linkvault.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>LinkVault</h3><p>Saves links into searchable, tagged collections.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/feedstream.html"><div class="shot"><img src="images/preview/firefox/feedstream.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>FeedStream</h3><p>Lightweight RSS reader panel built into the browser.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/linklatch.html"><div class="shot"><img src="images/preview/safari/linklatch.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>LinkLatch</h3><p>Long-press to preview links without leaving the page.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/gridsnap.html"><div class="shot"><img src="images/preview/chrome/gridsnap.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>GridSnap</h3><p>Snaps browser windows into custom tiled layouts.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/glyphgrab.html"><div class="shot"><img src="images/preview/firefox/glyphgrab.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>GlyphGrab</h3><p>Extracts and copies icon assets straight from any page.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/focusveil.html"><div class="shot"><img src="images/preview/safari/focusveil.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>FocusVeil</h3><p>Dims everything on the page but the active reading column.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/fontfinder.html"><div class="shot"><img src="images/preview/chrome/fontfinder.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>FontFinder</h3><p>Identifies every font used on the current page instantly.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/historymap.html"><div class="shot"><img src="images/preview/firefox/historymap.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>HistoryMap</h3><p>Visualizes browsing history as a connected timeline.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/cliptonotes.html"><div class="shot"><img src="images/preview/safari/cliptonotes.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ClipToNotes</h3><p>Sends selected web text directly into Apple Notes.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/clipqueue.html"><div class="shot"><img src="images/preview/chrome/clipqueue.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ClipQueue</h3><p>Queues copied snippets into a running clipboard list.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/inknote.html"><div class="shot"><img src="images/preview/firefox/inknote.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>InkNote</h3><p>Sticky notes pinned directly to specific web pages.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/trackoff.html"><div class="shot"><img src="images/preview/safari/trackoff.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>TrackOff</h3><p>Lightweight tracker blocking designed to save battery.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/formfillpro.html"><div class="shot"><img src="images/preview/chrome/formfillpro.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>FormFill Pro</h3><p>Fills repetitive forms instantly from saved templates.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/tabharbor.html"><div class="shot"><img src="images/preview/firefox/tabharbor.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>TabHarbor</h3><p>Archives inactive tabs into a searchable harbor list.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/screentime.html"><div class="shot"><img src="images/preview/safari/screentime.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ScreenTime+</h3><p>Per-site time tracking with a weekly usage summary.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/nightpane.html"><div class="shot"><img src="images/preview/chrome/nightpane.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>NightPane</h3><p>Applies a smart, readable dark mode to any website.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/readertone.html"><div class="shot"><img src="images/preview/firefox/readertone.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ReaderTone</h3><p>Adjusts article contrast and warmth for easier reading.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/zoomkeeper.html"><div class="shot"><img src="images/preview/safari/zoomkeeper.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ZoomKeeper</h3><p>Remembers your preferred zoom level for every website.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/quotecatcher.html"><div class="shot"><img src="images/preview/chrome/quotecatcher.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>QuoteCatcher</h3><p>Highlights page text and saves quotes to a sidebar library.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/sessionkeeper.html"><div class="shot"><img src="images/preview/firefox/sessionkeeper.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>SessionKeeper</h3><p>Saves and restores complete browsing sessions on demand.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/tabfolders.html"><div class="shot"><img src="images/preview/safari/tabfolders.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>TabFolders</h3><p>Organizes open tabs into collapsible folder groups.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/readrail.html"><div class="shot"><img src="images/preview/chrome/readrail.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ReadRail</h3><p>Strips page clutter for a clean, focused reading view.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/speedtrim.html"><div class="shot"><img src="images/preview/firefox/speedtrim.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>SpeedTrim</h3><p>Trims autoplay video and ad payloads for faster loads.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/pasteplain.html"><div class="shot"><img src="images/preview/safari/pasteplain.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>PastePlain</h3><p>Strips formatting from anything copied off the web.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/screenslice.html"><div class="shot"><img src="images/preview/chrome/screenslice.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ScreenSlice</h3><p>Captures full-page scrolling screenshots in one click.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/quiettabs.html"><div class="shot"><img src="images/preview/firefox/quiettabs.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>QuietTabs</h3><p>Mutes newly opened tabs by default until focused.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/nightshelf.html"><div class="shot"><img src="images/preview/safari/nightshelf.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>NightShelf</h3><p>Schedules dark mode automatically by sunrise and sunset.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/tabtether.html"><div class="shot"><img src="images/preview/chrome/tabtether.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>TabTether</h3><p>Groups and syncs related tabs across windows automatically.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/pixelruler.html"><div class="shot"><img src="images/preview/firefox/pixelruler.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>PixelRuler</h3><p>On-screen ruler and ratio guide built for designers.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/gesturebar.html"><div class="shot"><img src="images/preview/safari/gesturebar.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>GestureBar</h3><p>Adds customizable swipe gestures for page navigation.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/tabtimer.html"><div class="shot"><img src="images/preview/chrome/tabtimer.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>TabTimer</h3><p>Shows exactly how long each open tab has sat idle.</p></a>
+    <a class="card" data-kind="firefox" href="demo/firefox/typospot.html"><div class="shot"><img src="images/preview/firefox/typospot.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>TypoSpot</h3><p>Flags common typos while browsing and drafting text.</p></a>
+    <a class="card" data-kind="safari" href="demo/safari/quicktranslate.html"><div class="shot"><img src="images/preview/safari/quicktranslate.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>QuickTranslate</h3><p>Inline translation popover for any selected text.</p></a>
+    <a class="card" data-kind="chrome" href="demo/chrome/wordcountr.html"><div class="shot"><img src="images/preview/chrome/wordcountr.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>WordCountr</h3><p>Live word count and reading-time estimate for any page.</p></a>
+  </div>
+  <p class="more" id="moreBox" hidden><button type="button" class="btn btn-ink" id="moreBtn">Show all 49</button></p>
+</section>
 
-  <section class="block" id="demos">
-    <h2>Live demos you can try now</h2>
-    <p class="lede">Working, interactive builds made by Bazozo Studio to show what we ship in this discipline. Brands inside them are fictional.</p>
-    <div class="demos">
-      <a class="demo demo-new" href="demo/chrome/sweepsheet.html"><span class="demo-k">Chrome extension · New</span><b>SweepSheet</b><span class="demo-d">One click sweeps leads from three tabs into one sheet. Zero copy-paste.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/priceecho.html"><span class="demo-k">Chrome extension</span><b>PriceEcho</b><span class="demo-d">Coupon finder that tests codes at checkout, plus price-drop alerts.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/metapeek.html"><span class="demo-k">Chrome extension</span><b>MetaPeek</b><span class="demo-d">Inspects a page&#x27;s SEO tags and metadata at a glance.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/privacylatch.html"><span class="demo-k">Firefox add-on</span><b>PrivacyLatch</b><span class="demo-d">Tracker and ad shield with live counters, an allowlist and memory saved.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/focusframe.html"><span class="demo-k">Chrome extension</span><b>FocusFrame</b><span class="demo-d">Blocks distracting sites during timed deep-work sessions.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/colorsnap.html"><span class="demo-k">Chrome extension</span><b>ColorSnap</b><span class="demo-d">Picks and copies exact colors from any webpage.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/linkvault.html"><span class="demo-k">Chrome extension</span><b>LinkVault</b><span class="demo-d">Saves links into searchable, tagged collections.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/gridsnap.html"><span class="demo-k">Chrome extension</span><b>GridSnap</b><span class="demo-d">Snaps browser windows into custom tiled layouts.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/fontfinder.html"><span class="demo-k">Chrome extension</span><b>FontFinder</b><span class="demo-d">Identifies every font used on the current page instantly.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/clipqueue.html"><span class="demo-k">Chrome extension</span><b>ClipQueue</b><span class="demo-d">Queues copied snippets into a running clipboard list.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/formfillpro.html"><span class="demo-k">Chrome extension</span><b>FormFill Pro</b><span class="demo-d">Fills repetitive forms instantly from saved templates.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/nightpane.html"><span class="demo-k">Chrome extension</span><b>NightPane</b><span class="demo-d">Applies a smart, readable dark mode to any website.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/quotecatcher.html"><span class="demo-k">Chrome extension</span><b>QuoteCatcher</b><span class="demo-d">Highlights page text and saves quotes to a sidebar library.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/readrail.html"><span class="demo-k">Chrome extension</span><b>ReadRail</b><span class="demo-d">Strips page clutter for a clean, focused reading view.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/screenslice.html"><span class="demo-k">Chrome extension</span><b>ScreenSlice</b><span class="demo-d">Captures full-page scrolling screenshots in one click.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/tabtether.html"><span class="demo-k">Chrome extension</span><b>TabTether</b><span class="demo-d">Groups and syncs related tabs across windows automatically.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/tabtimer.html"><span class="demo-k">Chrome extension</span><b>TabTimer</b><span class="demo-d">Shows exactly how long each open tab has sat idle.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/chrome/wordcountr.html"><span class="demo-k">Chrome extension</span><b>WordCountr</b><span class="demo-d">Live word count and reading-time estimate for any page.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/archivenow.html"><span class="demo-k">Firefox add-on</span><b>ArchiveNow</b><span class="demo-d">Sends the current page straight to a public web archive.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/bookmarkbloom.html"><span class="demo-k">Firefox add-on</span><b>BookmarkBloom</b><span class="demo-d">Visual, board-style organizer for saved bookmarks.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/citeright.html"><span class="demo-k">Firefox add-on</span><b>CiteRight</b><span class="demo-d">Generates ready-to-use citations from the current page.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/containerflow.html"><span class="demo-k">Firefox add-on</span><b>ContainerFlow</b><span class="demo-d">Manages multi-account containers with quick switching.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/feedstream.html"><span class="demo-k">Firefox add-on</span><b>FeedStream</b><span class="demo-d">Lightweight RSS reader panel built into the browser.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/glyphgrab.html"><span class="demo-k">Firefox add-on</span><b>GlyphGrab</b><span class="demo-d">Extracts and copies icon assets straight from any page.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/historymap.html"><span class="demo-k">Firefox add-on</span><b>HistoryMap</b><span class="demo-d">Visualizes browsing history as a connected timeline.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/inknote.html"><span class="demo-k">Firefox add-on</span><b>InkNote</b><span class="demo-d">Sticky notes pinned directly to specific web pages.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/tabharbor.html"><span class="demo-k">Firefox add-on</span><b>TabHarbor</b><span class="demo-d">Archives inactive tabs into a searchable harbor list.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/readertone.html"><span class="demo-k">Firefox add-on</span><b>ReaderTone</b><span class="demo-d">Adjusts article contrast and warmth for easier reading.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/sessionkeeper.html"><span class="demo-k">Firefox add-on</span><b>SessionKeeper</b><span class="demo-d">Saves and restores complete browsing sessions on demand.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/speedtrim.html"><span class="demo-k">Firefox add-on</span><b>SpeedTrim</b><span class="demo-d">Trims autoplay video and ad payloads for faster loads.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/quiettabs.html"><span class="demo-k">Firefox add-on</span><b>QuietTabs</b><span class="demo-d">Mutes newly opened tabs by default until focused.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/pixelruler.html"><span class="demo-k">Firefox add-on</span><b>PixelRuler</b><span class="demo-d">On-screen ruler and ratio guide built for designers.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/firefox/typospot.html"><span class="demo-k">Firefox add-on</span><b>TypoSpot</b><span class="demo-d">Flags common typos while browsing and drafting text.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/tabcompass.html"><span class="demo-k">Safari extension</span><b>TabCompass</b><span class="demo-d">Minimal tab search built for trackpad-first gestures.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/readpane.html"><span class="demo-k">Safari extension</span><b>ReadPane</b><span class="demo-d">Distraction-free reading mode tuned for macOS typography.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/handofftabs.html"><span class="demo-k">Safari extension</span><b>HandoffTabs</b><span class="demo-d">Sends open tabs between Mac and iPhone instantly.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/colorlift.html"><span class="demo-k">Safari extension</span><b>ColorLift</b><span class="demo-d">Extracts a usable color palette from any page&#x27;s imagery.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/quietscroll.html"><span class="demo-k">Safari extension</span><b>QuietScroll</b><span class="demo-d">Smooths and calms scroll momentum on busy pages.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/linklatch.html"><span class="demo-k">Safari extension</span><b>LinkLatch</b><span class="demo-d">Long-press to preview links without leaving the page.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/focusveil.html"><span class="demo-k">Safari extension</span><b>FocusVeil</b><span class="demo-d">Dims everything on the page but the active reading column.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/cliptonotes.html"><span class="demo-k">Safari extension</span><b>ClipToNotes</b><span class="demo-d">Sends selected web text directly into Apple Notes.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/trackoff.html"><span class="demo-k">Safari extension</span><b>TrackOff</b><span class="demo-d">Lightweight tracker blocking designed to save battery.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/screentime.html"><span class="demo-k">Safari extension</span><b>ScreenTime+</b><span class="demo-d">Per-site time tracking with a weekly usage summary.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/zoomkeeper.html"><span class="demo-k">Safari extension</span><b>ZoomKeeper</b><span class="demo-d">Remembers your preferred zoom level for every website.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/tabfolders.html"><span class="demo-k">Safari extension</span><b>TabFolders</b><span class="demo-d">Organizes open tabs into collapsible folder groups.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/pasteplain.html"><span class="demo-k">Safari extension</span><b>PastePlain</b><span class="demo-d">Strips formatting from anything copied off the web.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/nightshelf.html"><span class="demo-k">Safari extension</span><b>NightShelf</b><span class="demo-d">Schedules dark mode automatically by sunrise and sunset.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/gesturebar.html"><span class="demo-k">Safari extension</span><b>GestureBar</b><span class="demo-d">Adds customizable swipe gestures for page navigation.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/safari/quicktranslate.html"><span class="demo-k">Safari extension</span><b>QuickTranslate</b><span class="demo-d">Inline translation popover for any selected text.</span><span class="demo-go">Open live demo →</span></a>
-    </div>
-  </section>
+<section class="how blk-how" id="faq" aria-labelledby="hwTitle">
+  <div><h2 class="h-big" id="hwTitle">No surprises.</h2><ol class="steps"><li><h3>Scope and written quote</h3><p>A short call, then a quote with scope, milestones and dates. Nothing starts before you agree.</p></li><li><h3>Design you can approve</h3><p>You see how it looks and works before it is built.</p></li><li><h3>Build and test</h3><p>Tested on real devices and current versions, with progress shown at every milestone.</p></li><li><h3>Launch and handover</h3><p>Release, instructions and the full source, handed to you.</p></li></ol></div>
+  <div class="qa"><details><summary>How long does a Chrome extension take to build?</summary><p>A focused single-feature extension usually takes 1–3 weeks; a larger product with accounts, sync and a backend takes longer. You get a written scope, milestones and timeline before any work starts.</p></details><details><summary>Can you migrate my Manifest V2 extension to Manifest V3?</summary><p>Yes. We move background pages to service workers, webRequest blocking to declarativeNetRequest where needed, and update permissions and storage — then test against the current Chrome release.</p></details><details><summary>Will the extension also work on Firefox, Safari and Edge?</summary><p>Edge runs Chrome extensions directly. Firefox usually needs small changes, and Safari needs an Xcode wrapper; we plan for this from the start so one codebase covers all of them.</p></details><details><summary>Can you build a Chrome extension that stops copy-paste and manual data entry?</summary><p>Yes. We build custom Chrome extensions that read the exact websites your team uses (directories, portals, supplier pages, marketplaces, inboxes) and send names, emails, prices or order details straight into Google Sheets, Excel, CSV or your CRM in one click, with duplicates merged. Try the <a href="demo/chrome/sweepsheet.html">SweepSheet live demo</a>.</p></details><details><summary>Who owns the code?</summary><p>You do. Once the project is paid in full, the source code, designs and store listings belong to you.</p></details></div>
+</section>
 
-  <section class="block">
-    <h2>Questions</h2>
-    <div class="faq">
-      <details><summary>How long does a Chrome extension take to build?</summary><p>A focused single-feature extension usually takes 1–3 weeks; a larger product with accounts, sync and a backend takes longer. You get a written scope, milestones and timeline before any work starts.</p></details>
-      <details><summary>Can you migrate my Manifest V2 extension to Manifest V3?</summary><p>Yes. We move background pages to service workers, webRequest blocking to declarativeNetRequest where needed, and update permissions and storage — then test against the current Chrome release.</p></details>
-      <details><summary>Will the extension also work on Firefox, Safari and Edge?</summary><p>Edge runs Chrome extensions directly. Firefox usually needs small changes, and Safari needs an Xcode wrapper; we plan for this from the start so one codebase covers all of them.</p></details>
-      <details><summary>Can you build a Chrome extension that stops copy-paste and manual data entry?</summary><p>Yes. We build custom Chrome extensions that read the exact websites your team uses (directories, portals, supplier pages, marketplaces, inboxes) and send names, emails, prices or order details straight into Google Sheets, Excel, CSV or your CRM in one click, with duplicates merged. Try the <a href="demo/chrome/sweepsheet.html">SweepSheet live demo</a>.</p></details>
-      <details><summary>Who owns the code?</summary><p>You do. Once the project is paid in full, the source code, designs and store listings belong to you.</p></details>
-    </div>
-  </section>
-
-  <section class="block contact" id="contact">
-    <h2>Tell us what you're building</h2>
-    <p class="lede">Send a few lines about your project — you'll get a reply with questions or a written quote.</p>
-    <div class="ctas">
-      <a class="btn primary" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%27d%20like%20to%20talk%20about%20a%20browser%20extension%20%28Chrome%20/%20Firefox%20/%20Safari%29." target="_blank" rel="noopener noreferrer">WhatsApp +91 73475 00770</a>
-      <a class="btn" href="mailto:hello@bazozo.in?subject=Project%20enquiry%3A%20Chrome%20extension%20development">hello@bazozo.in</a>
-    </div>
-  </section>
+<section class="contact" id="contact" data-what="a browser extension" aria-labelledby="ctTitle">
+  <h2 id="ctTitle">Which click can we save?</h2>
+  <div class="brief">
+    <fieldset><legend>I need</legend><div class="pick" data-group="kind"><button type="button" data-v="Stop copy-paste">Stop copy-paste</button><button type="button" data-v="Extension for my product">Extension for my product</button><button type="button" data-v="Manifest V3 update">Manifest V3 update</button><button type="button" data-v="Firefox or Safari version">Firefox or Safari version</button><button type="button" data-v="Something else">Something else</button></div></fieldset>
+    <fieldset><legend>It should be live</legend><div class="pick" data-group="when"><button type="button" data-v="As soon as possible">As soon as possible</button><button type="button" data-v="Within a month">Within a month</button><button type="button" data-v="In 1 to 3 months">In 1 to 3 months</button><button type="button" data-v="Flexible">I am flexible</button></div></fieldset>
+    <fieldset><legend>My budget is</legend><div class="pick" data-group="budget"><button type="button" data-v="Under ₹80k (about $1k)">Under ₹80k</button><button type="button" data-v="₹80k to ₹2.5L ($1k to $3k)">₹80k to ₹2.5L</button><button type="button" data-v="₹2.5L to ₹8L ($3k to $10k)">₹2.5L to ₹8L</button><button type="button" data-v="Over ₹8L ($10k+)">Over ₹8L</button><button type="button" data-v="Not sure yet">Not sure yet</button></div></fieldset>
+    <div class="cta"><a id="sendWa" class="btn btn-accent" href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a><a id="sendMail" class="btn btn-line" href="mailto:hello@bazozo.in">Send by email</a></div>
+    <p class="note">Your answers write the message. You can edit it before sending.</p>
+  </div>
+</section>
 </main>
 
-<footer class="svc-foot">
-  <div class="more"><b>More services:</b> <a href="mobile-app-development.html">iOS & Android app development</a><a href="wordpress-plugin-development.html">Custom WordPress plugin development</a><a href="launch-video-production.html">Product launch videos & motion design</a><a href="insights/index.html">Insights &amp; guides</a></div>
-  <div class="base"><span>&copy; 2026 Bazozo Studio</span><span><a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="index.html">Home</a></span></div>
+<footer class="foot">
+  <p class="foot-word" aria-hidden="true">bazozo<i></i></p>
+  <div class="foot-grid">
+    <nav aria-label="Studio"><a href="index.html#work">Work</a><a href="chrome-extension-development.html">Chrome extensions</a><a href="mobile-app-development.html">Mobile apps</a><a href="wordpress-plugin-development.html">WordPress plugins</a><a href="launch-video-production.html">Launch videos</a><a href="insights/index.html">Insights and guides</a></nav>
+    <nav aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="disclaimer.html">Disclaimer</a><a href="refund-policy.html">Refund and Return Policy</a></nav>
+    <nav aria-label="Contact"><a href="mailto:hello@bazozo.in">hello@bazozo.in</a><a href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">+91 73475 00770</a><a href="https://www.instagram.com/bazozo.in/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+  </div>
+  <p class="legal">© <span id="year">2026</span> Bazozo Studio, India. Working worldwide.</p>
 </footer>
-<a class="wa-float" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%27d%20like%20to%20talk%20about%20a%20browser%20extension%20%28Chrome%20/%20Firefox%20/%20Safari%29." target="_blank" rel="noopener noreferrer" aria-label="Message Bazozo on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.45 15.05L2.5 21.5l4.57-1.07A9.9 9.9 0 1 0 12.04 2zm4.5 11.96c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.7 2.7 0 0 0-.85 2.02 4.7 4.7 0 0 0 .99 2.5 10.8 10.8 0 0 0 4.14 3.66c1.54.66 2.14.72 2.91.6.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg><span>WhatsApp</span></a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
+<script src="core.js?v=2" defer></script>
+<script src="svc.js?v=1" defer></script>
 </body>
 </html>

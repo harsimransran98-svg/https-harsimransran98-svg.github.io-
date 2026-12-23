@@ -8,7 +8,7 @@
 <title>How to Port a Chrome Extension to Firefox and Safari — Bazozo</title>
 <meta name="description" content="Port a Chrome extension to Firefox and Safari without a rewrite: shared code, per-browser manifests, the browser.* API, Safari&#x27;s Xcode wrapper and store review.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#1D46C4">
 <link rel="canonical" href="https://bazozo.in/insights/port-chrome-extension-to-firefox-safari.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta property="og:type" content="article">
@@ -20,9 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../service.css">
-<script src="../theme.js"></script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../film.css?v=5">
+<link rel="stylesheet" href="../doc.css?v=1">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -107,53 +109,58 @@
 }
 </script>
 </head>
-<body>
-<header class="svc-nav">
-  <a class="brand" href="../index.html" aria-label="Bazozo home">bazozo<span>.</span></a>
-  <nav aria-label="Primary"><a href="../index.html#work">Work</a><a href="../index.html#services">Services</a><a href="index.html">Insights</a></nav>
-  <a class="cta" href="../index.html#contact">Start a project <i aria-hidden="true">&rarr;</i></a>
-  <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light / dark mode"><span aria-hidden="true">◐</span></button>
+<body class="doc guide-p" data-root="../" data-over="1" style="--stage:#1D46C4;--stage-ink:#fff">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a href="../index.html" class="logo" aria-label="Bazozo home">bazozo<i aria-hidden="true"></i></a>
+  <nav class="nav-links" aria-label="Main"><a href="../index.html#services">Services</a><a href="../index.html#work">Work</a><a href="index.html">Insights</a><a href="../index.html#faq">Questions</a></nav>
+  <a href="../index.html#contact" class="btn btn-ink btn-s">Start a project</a>
+  <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<div class="menu" id="menu" hidden><nav aria-label="Mobile"><a href="../index.html#services">Services</a><a href="../index.html#work">Work</a><a href="index.html">Insights</a><a href="../index.html#faq">Questions</a><a href="../index.html#contact">Start a project</a></nav></div>
 
-<main class="article">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bazozo</a> <span aria-hidden="true">/</span> <a href="index.html">Insights</a></nav>
-  <article>
-    <header class="hero">
-      <p class="kicker">Insights · Updated November 2026</p>
-      <h1>How to Port a Chrome Extension to Firefox and Safari</h1>
-      <div class="answer-box"><b>Short answer</b><p>You can usually port a Chrome extension to Firefox and Safari without rewriting it: keep one shared codebase, generate a slightly different manifest for each browser at build time, use the promise-based <code>browser.*</code> API (or a polyfill), and wrap the Safari version in a small Xcode app with Apple's converter. The work is mostly in background-script differences, unsupported APIs and each store's review rules.</p></div>
-    </header>
-    <section><h2>Start from one shared codebase</h2>
+<div class="read" id="read" aria-hidden="true"></div>
+<main id="main">
+<section class="band stage pic tabs3" id="band"><img src="../images/film/sweep/f013.webp" alt="" width="1600" height="900" fetchpriority="high"><div><a class="up" href="index.html">All guides</a><h1><span>How to Port a Chrome Extension to Firefox and Safari</span></h1><p class="when">Updated November 2026</p></div></section>
+<section class="sum" aria-labelledby="sumT"><h2 id="sumT">The short answer</h2><p>You can usually port a Chrome extension to Firefox and Safari without rewriting it: keep one shared codebase, generate a slightly different manifest for each browser at build time, use the promise-based <code>browser.*</code> API (or a polyfill), and wrap the Safari version in a small Xcode app with Apple's converter. The work is mostly in background-script differences, unsupported APIs and each store's review rules.</p></section>
+<div class="cols"><nav class="toc" aria-label="On this page"><ol><li><a href="#s1">Start from one shared codebase</a></li><li><a href="#s2">Firefox</a></li><li><a href="#s3">Safari</a></li><li><a href="#s4">Edge and other Chromium browsers</a></li><li><a href="#s5">A build setup that scales</a></li><li><a href="#faq">Questions</a></li></ol></nav>
+<article class="text">
+    <section id="s1"><h2>Start from one shared codebase</h2>
       <p>Keep popup, options page, content scripts and business logic shared. Put browser differences behind a thin wrapper, and produce one build per browser from the same source. Most extensions end up 90% or more shared.</p>
     </section>
-    <section><h2>Firefox</h2>
+    <section id="s2"><h2>Firefox</h2>
       <ul><li>Add <code>browser_specific_settings.gecko.id</code> to the manifest — Firefox Add-ons needs a stable extension ID.</li><li>Firefox runs Manifest V3 background code as an event page (<code>"background": {"scripts": [...]}</code>) rather than a service worker, so generate a Firefox-specific background entry.</li><li>Firefox supports the promise-based <code>browser.*</code> namespace; Mozilla's <code>webextension-polyfill</code> lets the same code run on Chrome.</li><li>Submit to addons.mozilla.org; source code may be requested for review if you use a bundler or minifier.</li></ul>
     </section>
-    <section><h2>Safari</h2>
+    <section id="s3"><h2>Safari</h2>
       <ul><li>Safari Web Extensions are distributed inside a macOS / iOS app. Apple's <code>xcrun safari-web-extension-converter</code> turns your extension folder into an Xcode project.</li><li>You need an Apple Developer account, and the app goes through App Store review.</li><li>Check each API you use against Safari's support — most common ones (storage, tabs, scripting, declarativeNetRequest) work, but some Chrome-only APIs do not.</li><li>Test on both macOS Safari and iOS Safari if you ship to iPhone and iPad.</li></ul>
     </section>
-    <section><h2>Edge and other Chromium browsers</h2>
+    <section id="s4"><h2>Edge and other Chromium browsers</h2>
       <p>Edge, Brave, Opera and Arc run Chrome extensions directly. Edge has its own Add-ons store, which accepts the Chrome build with minor listing changes.</p>
     </section>
-    <section><h2>A build setup that scales</h2>
+    <section id="s5"><h2>A build setup that scales</h2>
       <p>Use one build step that outputs <code>dist/chrome</code>, <code>dist/firefox</code> and <code>dist/safari</code>, each with its own manifest. Run the same automated checks on all three so a fix in shared code reaches every browser at once.</p>
     </section>
-    <section class="faq"><h2>Questions</h2>
-      <details><summary>Do I need to rewrite my extension for Safari?</summary><p>Usually not. The converter wraps your existing web extension in an app; the work is adapting unsupported APIs and testing on Safari.</p></details>
-      <details><summary>Can one person maintain extensions for three browsers?</summary><p>Yes, if the code is shared and each browser build comes from the same source — maintenance then means one change, three builds.</p></details>
-      <details><summary>Which store is hardest to get approved?</summary><p>Each has different rules: Chrome focuses on permissions and data use, Firefox may review source code, and Apple reviews the whole app. Clear permission justifications help with all three.</p></details>
-    </section>
-    <aside class="article-cta">
-      <b>Need this done for you?</b>
-      <p>Bazozo Studio handles chrome extension development end to end — with a written quote before any work starts.</p>
-      <div class="ctas"><a class="btn primary" href="../chrome-extension-development.html">Chrome extension development →</a><a class="btn" href="../index.html#contact">Start a project</a></div>
-    </aside>
-  </article>
+    
+    <section id="faq" class="qa"><h2>Questions</h2><details><summary>Do I need to rewrite my extension for Safari?</summary><p>Usually not. The converter wraps your existing web extension in an app; the work is adapting unsupported APIs and testing on Safari.</p></details><details><summary>Can one person maintain extensions for three browsers?</summary><p>Yes, if the code is shared and each browser build comes from the same source — maintenance then means one change, three builds.</p></details><details><summary>Which store is hardest to get approved?</summary><p>Each has different rules: Chrome focuses on permissions and data use, Firefox may review source code, and Apple reviews the whole app. Clear permission justifications help with all three.</p></details></section></article></div>
+<a class="guide next site3" href="woocommerce-slow-on-mobile.html" style="--stage:#FF5A1F;--stage-ink:#17130D"><img src="../images/film/piece/f056.webp" alt="" width="1600" height="900" loading="lazy"><div><h2>Slow store? Start here</h2><span>Next guide</span></div></a>
+<section class="contact ask" aria-labelledby="askT"><h2 id="askT">Rather not do it yourself?</h2><p>We can do this for you. You get a written quote before any work starts.</p>
+  <div class="cta"><a class="btn btn-accent" href="../chrome-extension-development.html">See the service</a><a class="btn btn-line" href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div></section>
 </main>
-<footer class="svc-foot">
-  <div class="more"><b>Services:</b> <a href="../chrome-extension-development.html">Chrome extensions</a><a href="../mobile-app-development.html">Mobile apps</a><a href="../wordpress-plugin-development.html">WordPress plugins</a><a href="../launch-video-production.html">Launch videos</a></div>
-  <div class="base"><span>&copy; 2026 Bazozo Studio</span><span><a href="../privacy-policy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../index.html">Home</a></span></div>
+
+<footer class="foot">
+  <p class="foot-word" aria-hidden="true">bazozo<i></i></p>
+  <div class="foot-grid">
+    <nav aria-label="Studio"><a href="../index.html#work">Work</a><a href="../chrome-extension-development.html">Chrome extensions</a><a href="../mobile-app-development.html">Mobile apps</a><a href="../wordpress-plugin-development.html">WordPress plugins</a><a href="../launch-video-production.html">Launch videos</a><a href="index.html">Insights and guides</a></nav>
+    <nav aria-label="Legal"><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><a href="../disclaimer.html">Disclaimer</a><a href="../refund-policy.html">Refund and Return Policy</a></nav>
+    <nav aria-label="Contact"><a href="mailto:hello@bazozo.in">hello@bazozo.in</a><a href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">+91 73475 00770</a><a href="https://www.instagram.com/bazozo.in/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+  </div>
+  <p class="legal">© <span id="year">2026</span> Bazozo Studio, India. Working worldwide.</p>
 </footer>
-<a class="wa-float" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Message Bazozo on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.45 15.05L2.5 21.5l4.57-1.07A9.9 9.9 0 1 0 12.04 2zm4.5 11.96c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.7 2.7 0 0 0-.85 2.02 4.7 4.7 0 0 0 .99 2.5 10.8 10.8 0 0 0 4.14 3.66c1.54.66 2.14.72 2.91.6.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg><span>WhatsApp</span></a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
+<script src="../core.js?v=2" defer></script>
+<script src="../doc.js?v=1" defer></script>
 </body>
 </html>

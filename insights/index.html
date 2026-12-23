@@ -8,7 +8,7 @@
 <title>Insights — Practical Guides from Bazozo Studio</title>
 <meta name="description" content="Practical, answer-first guides on browser extensions, Manifest V3, WooCommerce speed and building digital products — from the Bazozo Studio team.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#EEF0F4">
 <link rel="canonical" href="https://bazozo.in/insights/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta property="og:type" content="website">
@@ -20,9 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../service.css">
-<script src="../theme.js"></script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../film.css?v=5">
+<link rel="stylesheet" href="../doc.css?v=1">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -52,33 +54,41 @@
 }
 </script>
 </head>
-<body>
-<header class="svc-nav">
-  <a class="brand" href="../index.html" aria-label="Bazozo home">bazozo<span>.</span></a>
-  <nav aria-label="Primary"><a href="../index.html#work">Work</a><a href="../index.html#services">Services</a><a href="index.html">Insights</a></nav>
-  <a class="cta" href="../index.html#contact">Start a project <i aria-hidden="true">&rarr;</i></a>
-  <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light / dark mode"><span aria-hidden="true">◐</span></button>
+<body class="doc insights" data-root="../" data-over="0" style="--stage:#EEF0F4;--stage-ink:#111216">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a href="../index.html" class="logo" aria-label="Bazozo home">bazozo<i aria-hidden="true"></i></a>
+  <nav class="nav-links" aria-label="Main"><a href="../index.html#services">Services</a><a href="../index.html#work">Work</a><a href="index.html">Insights</a><a href="../index.html#faq">Questions</a></nav>
+  <a href="../index.html#contact" class="btn btn-ink btn-s">Start a project</a>
+  <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<div class="menu" id="menu" hidden><nav aria-label="Mobile"><a href="../index.html#services">Services</a><a href="../index.html#work">Work</a><a href="index.html">Insights</a><a href="../index.html#faq">Questions</a><a href="../index.html#contact">Start a project</a></nav></div>
 
-<main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Bazozo</a> <span aria-hidden="true">/</span> <span>Insights</span></nav>
-  <section class="hero">
-    <p class="kicker">Insights</p>
-    <h1>Practical guides from the studio</h1>
-    <p class="answer">Short, answer-first guides to the questions clients ask us most — written by the team that builds the work.</p>
-  </section>
-  <section class="block">
-    <div class="demos">
-      <a class="demo" href="chrome-extension-manifest-v3-migration.html"><span class="demo-k">Guide</span><b>How to Migrate a Chrome Extension from Manifest V2 to V3</b><span class="demo-d">A practical Manifest V2 → V3 migration checklist: service workers, declarativeNetRequest, chrome.scripting, host permissions and the remote-code ban.</span><span class="demo-go">Read the guide →</span></a>
-      <a class="demo" href="port-chrome-extension-to-firefox-safari.html"><span class="demo-k">Guide</span><b>How to Port a Chrome Extension to Firefox and Safari</b><span class="demo-d">Port a Chrome extension to Firefox and Safari without a rewrite: shared code, per-browser manifests, the browser.* API, Safari&#x27;s Xcode wrapper and store review.</span><span class="demo-go">Read the guide →</span></a>
-      <a class="demo" href="woocommerce-slow-on-mobile.html"><span class="demo-k">Guide</span><b>Why WooCommerce Stores Are Slow on Mobile (and How to Fix It)</b><span class="demo-d">The usual reasons WooCommerce stores load slowly on phones — plugins, page builders, images, cart fragments, hosting — and how to fix them for better Core Web Vitals.</span><span class="demo-go">Read the guide →</span></a>
-    </div>
-  </section>
+<main id="main">
+<section class="in-hero"><h1><small>Practical guides from the studio</small> <span>Fix it yourself.</span> <span>Or ask us.</span></h1><p>Short guides to the questions clients ask us most, written by the team that builds the work.</p></section>
+<section class="guides" aria-label="Guides">
+  <a class="guide layers" href="chrome-extension-manifest-v3-migration.html" style="--stage:#CFE0DA;--stage-ink:#111216"><img src="../images/film/apart/f060.webp" alt="" width="1600" height="900" fetchpriority="high"><div><h2>Manifest V2 to V3</h2><p>A practical Manifest V2 → V3 migration checklist: service workers, declarativeNetRequest, chrome.scripting, host permissions and the remote-code ban.</p><span>Read, 3 min</span></div></a>
+  <a class="guide tabs3" href="port-chrome-extension-to-firefox-safari.html" style="--stage:#1D46C4;--stage-ink:#fff"><img src="../images/film/sweep/f013.webp" alt="" width="1600" height="900" loading="lazy"><div><h2>Chrome to Firefox and Safari</h2><p>Port a Chrome extension to Firefox and Safari without a rewrite: shared code, per-browser manifests, the browser.* API, Safari&#x27;s Xcode wrapper and store review.</p><span>Read, 2 min</span></div></a>
+  <a class="guide site3" href="woocommerce-slow-on-mobile.html" style="--stage:#FF5A1F;--stage-ink:#17130D"><img src="../images/film/piece/f056.webp" alt="" width="1600" height="900" loading="lazy"><div><h2>Slow store? Start here</h2><p>Plugins, page builders, images, cart requests and hosting: the usual causes, and how to fix each one.</p><span>Read, 3 min</span></div></a>
+</section>
+<section class="contact ask" aria-labelledby="askT"><h2 id="askT">Ask us one.</h2><p>Tell us what is slow, broken or taking too long.</p>
+  <div class="cta"><a class="btn btn-accent" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%20have%20a%20question%20about%20" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a><a class="btn btn-line" href="mailto:hello@bazozo.in">hello@bazozo.in</a></div></section>
 </main>
-<footer class="svc-foot">
-  <div class="more"><b>Services:</b> <a href="../chrome-extension-development.html">Chrome extensions</a><a href="../mobile-app-development.html">Mobile apps</a><a href="../wordpress-plugin-development.html">WordPress plugins</a><a href="../launch-video-production.html">Launch videos</a></div>
-  <div class="base"><span>&copy; 2026 Bazozo Studio</span><span><a href="../privacy-policy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../index.html">Home</a></span></div>
+
+<footer class="foot">
+  <p class="foot-word" aria-hidden="true">bazozo<i></i></p>
+  <div class="foot-grid">
+    <nav aria-label="Studio"><a href="../index.html#work">Work</a><a href="../chrome-extension-development.html">Chrome extensions</a><a href="../mobile-app-development.html">Mobile apps</a><a href="../wordpress-plugin-development.html">WordPress plugins</a><a href="../launch-video-production.html">Launch videos</a><a href="index.html">Insights and guides</a></nav>
+    <nav aria-label="Legal"><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><a href="../disclaimer.html">Disclaimer</a><a href="../refund-policy.html">Refund and Return Policy</a></nav>
+    <nav aria-label="Contact"><a href="mailto:hello@bazozo.in">hello@bazozo.in</a><a href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">+91 73475 00770</a><a href="https://www.instagram.com/bazozo.in/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+  </div>
+  <p class="legal">© <span id="year">2026</span> Bazozo Studio, India. Working worldwide.</p>
 </footer>
-<a class="wa-float" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Message Bazozo on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.45 15.05L2.5 21.5l4.57-1.07A9.9 9.9 0 1 0 12.04 2zm4.5 11.96c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.7 2.7 0 0 0-.85 2.02 4.7 4.7 0 0 0 .99 2.5 10.8 10.8 0 0 0 4.14 3.66c1.54.66 2.14.72 2.91.6.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg><span>WhatsApp</span></a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
+<script src="../core.js?v=2" defer></script>
+<script src="../doc.js?v=1" defer></script>
 </body>
 </html>

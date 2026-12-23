@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>iOS &amp; Android App Development — Bazozo Studio</title>
 <meta name="description" content="Custom iOS and Android app and mobile game development: native-feeling apps, offline-first utilities and casual games. 64 live interactive demos to try.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#CFE0DA">
 <link rel="canonical" href="https://bazozo.in/mobile-app-development.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
@@ -20,9 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="service.css">
-<script src="theme.js"></script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="preload" as="image" href="images/film/lineup/f001.webp" media="(min-aspect-ratio: 85/100)">
+<link rel="preload" as="image" href="images/film/lineup-m/f001.webp" media="(max-aspect-ratio: 85/100)">
+<link rel="stylesheet" href="film.css?v=5">
+<link rel="stylesheet" href="svc.css?v=1">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -34,7 +38,7 @@
    "name": "iOS & Android App Development — Bazozo Studio",
    "description": "Custom iOS and Android app and mobile game development: native-feeling apps, offline-first utilities and casual games. 64 live interactive demos to try.",
    "inLanguage": "en",
-   "dateModified": "2026-11-19",
+   "dateModified": "2026-12-23",
    "isPartOf": {
     "@id": "https://bazozo.in/#website"
    }
@@ -116,147 +120,146 @@
 }
 </script>
 </head>
-<body>
-<header class="svc-nav">
-  <a class="brand" href="index.html" aria-label="Bazozo home">bazozo<span>.</span></a>
-  <nav aria-label="Primary"><a href="index.html#work">Work</a><a href="index.html#services">Services</a><a href="index.html#faq">FAQ</a></nav>
-  <a class="cta" href="#contact">Start a project <i aria-hidden="true">&rarr;</i></a>
-  <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light / dark mode"><span aria-hidden="true">◐</span></button>
+<body class="svc" data-film="lineup" data-over="0" style="--stage:#CFE0DA;--stage-ink:#111216">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a href="index.html" class="logo" aria-label="Bazozo home">bazozo<i aria-hidden="true"></i></a>
+  <nav class="nav-links" aria-label="Main"><a href="#build">What we build</a><a href="#demos">Live demos</a><a href="#faq">Questions</a><a href="index.html">Home</a></nav>
+  <a href="#contact" class="btn btn-ink btn-s">Start a project</a>
+  <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<div class="menu" id="menu" hidden><nav aria-label="Mobile"><a href="#build">What we build</a><a href="#demos">Live demos</a><a href="#faq">Questions</a><a href="index.html">Home</a><a href="#contact">Start a project</a></nav></div>
 
-<main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Bazozo</a> <span aria-hidden="true">/</span> <span>iOS & Android app development</span></nav>
-  <section class="hero">
-    <p class="kicker">Bazozo Studio · India · Remote worldwide</p>
-    <h1>iOS &amp; Android app development</h1>
-    <p class="answer">Bazozo Studio designs and builds mobile apps and casual games for iOS and Android — from first wireframe to App Store and Google Play release. Apps are built for real phones first: fast to open, usable offline where it matters, and handed over with full source code.</p>
-    <div class="ctas">
-      <a class="btn primary" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%27d%20like%20to%20talk%20about%20an%20iOS%20/%20Android%20app." target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
-      <a class="btn" href="#demos">See 64 live demos &darr;</a>
+<main id="main">
+<section class="track hero stage" id="hero" aria-labelledby="heroTitle">
+  <div class="pin">
+    <canvas class="film" id="film" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1 id="heroTitle"><small>iOS and Android app development</small> <span>Your business,</span> <span>in every pocket.</span></h1>
+      <p>Apps and casual games for iPhone and Android, from first sketch to store release.</p>
+      <div class="cta"><a href="#contact" class="btn btn-main">Start a project</a><a href="#demos" class="btn btn-alt">See 64 live demos</a></div>
     </div>
-    <ul class="facts">
-      <li><b>64</b><span>live interactive demos</span></li>
-      <li><b>1</b><span>written quote before work starts</span></li>
-      <li><b>100%</b><span>code ownership on final payment</span></li>
-    </ul>
-  </section>
+    <p class="hint" aria-hidden="true">Scroll</p>
+    <div class="film-cap top" id="cap"><h2>Seven apps. Open any.</h2><p>Every screen here is a working demo you can use right now.</p></div>
+    <ul class="names" aria-label="Apps in the film"><li><a href="demo/ios/tidewatch.html">Tidewatch</a></li><li><a href="demo/android/notebeam.html">NoteBeam</a></li><li><a href="demo/ios/readloop.html">Readloop</a></li><li><a href="demo/android/pantryping.html">Pantry Ping</a></li><li><a href="demo/ios/pocketledger.html">Pocket Ledger</a></li><li><a href="demo/ios/skyframe.html">Skyframe</a></li><li><a href="demo/android/pulsecheck.html">PulseCheck</a></li></ul>
+  </div>
+</section>
 
-  <section class="block">
-    <h2>What we build</h2>
-    <div class="grid">
-      <div class="card"><h3>Utility &amp; productivity apps</h3><p>Trackers, planners, scanners and tools with clean onboarding and offline-first storage.</p></div>
-      <div class="card"><h3>Companion apps for your business</h3><p>Booking, loyalty, ordering or account apps that connect to your existing website and systems.</p></div>
-      <div class="card"><h3>Casual &amp; hyper-casual games</h3><p>Arcade, puzzle and idle games with tuned difficulty, ads or in-app purchases.</p></div>
-      <div class="card"><h3>Design &amp; prototyping</h3><p>Clickable prototypes you can test with users before a line of production code is written.</p></div>
-      <div class="card"><h3>Store release</h3><p>App Store and Google Play listings, screenshots, privacy labels and submission.</p></div>
-    </div>
-  </section>
 
-  <section class="block">
-    <h2>How a project runs</h2>
-    <ol class="steps">
-      <li><b>Scope &amp; written quote</b><span>A short call, then a written quote with scope, milestones and timeline — before any work starts.</span></li>
-      <li><b>Design &amp; prototype</b><span>You see and approve how it looks and works before it is built.</span></li>
-      <li><b>Build &amp; test</b><span>Built on real devices and current platform versions, with progress at every milestone.</span></li>
-      <li><b>Launch &amp; handover</b><span>Release, documentation and full source code handed to you.</span></li>
-    </ol>
-  </section>
 
-  <section class="block" id="demos">
-    <h2>Live demos you can try now</h2>
-    <p class="lede">Working, interactive builds made by Bazozo Studio to show what we ship in this discipline. Brands inside them are fictional.</p>
-    <div class="demos">
-      <a class="demo" href="demo/android/pantryping.html"><span class="demo-k">Android app</span><b>Pantry Ping</b><span class="demo-d">Grocery delivery: item customiser, live cart and rider tracking map.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/notebeam.html"><span class="demo-k">Android app</span><b>NoteBeam</b><span class="demo-d">AI voice notes that turn into tasks on a kanban board.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/pulsecheck.html"><span class="demo-k">Android app</span><b>PulseCheck</b><span class="demo-d">Workout tracker with activity rings, rep logger and heart-rate stats.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/pocketledger.html"><span class="demo-k">iOS app</span><b>Pocket Ledger</b><span class="demo-d">Fintech wallet: flip the titanium card, swipe transactions, send money.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/readloop.html"><span class="demo-k">iOS app</span><b>Readloop</b><span class="demo-d">Audio stories for travellers: swipe cards, mini player, synced lyrics.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/neondrift.html"><span class="demo-k">Android game</span><b>Neon Drift</b><span class="demo-d">Arcade racer dodging traffic through a neon-lit city.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/blockcascade.html"><span class="demo-k">Android game</span><b>Block Cascade</b><span class="demo-d">Falling-block puzzle with combo chain scoring.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/pixelraiders.html"><span class="demo-k">Android game</span><b>Pixel Raiders</b><span class="demo-d">Retro top-down dungeon crawler with permadeath runs.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/tinykingdoms.html"><span class="demo-k">Android game</span><b>Tiny Kingdoms</b><span class="demo-d">Idle city-builder with offline progress rewards.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/reflexrings.html"><span class="demo-k">Android game</span><b>Reflex Rings</b><span class="demo-d">Fast-paced tap-timing arcade challenge.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/orbitsmash.html"><span class="demo-k">Android game</span><b>Orbit Smash</b><span class="demo-d">Physics-based planet-smashing puzzle game.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/worddrift.html"><span class="demo-k">Android game</span><b>Word Drift</b><span class="demo-d">Falling-letter word puzzle against the clock.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/shadowrunner.html"><span class="demo-k">Android game</span><b>Shadow Runner</b><span class="demo-d">Endless runner through a constantly shifting shadow world.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/colonytap.html"><span class="demo-k">Android game</span><b>Colony Tap</b><span class="demo-d">Idle ant-colony builder with layered resource chains.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/puzzleforge.html"><span class="demo-k">Android game</span><b>Puzzle Forge</b><span class="demo-d">Match-3 puzzler with a blacksmithing crafting twist.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/skyboundracers.html"><span class="demo-k">Android game</span><b>Skybound Racers</b><span class="demo-d">Airborne obstacle racer with drift-boost mechanics.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/memoryvault.html"><span class="demo-k">Android game</span><b>Memory Vault</b><span class="demo-d">Card-matching puzzle with escalating difficulty tiers.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/taplegends.html"><span class="demo-k">Android game</span><b>Tap Legends</b><span class="demo-d">Idle RPG battler driven by tap-to-attack combat.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/gravitymaze.html"><span class="demo-k">Android game</span><b>Gravity Maze</b><span class="demo-d">Tilt-based ball-rolling maze puzzler.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/rushhourriot.html"><span class="demo-k">Android game</span><b>Rush Hour Riot</b><span class="demo-d">Traffic-jam sliding puzzle game across 80 levels.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/androidgames/farmsteadfrenzy.html"><span class="demo-k">Android game</span><b>Farmstead Frenzy</b><span class="demo-d">Time-management farming arcade game.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/driftline.html"><span class="demo-k">iOS game</span><b>Driftline</b><span class="demo-d">Minimalist one-tap endless runner.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/cascadeblocks.html"><span class="demo-k">iOS game</span><b>Cascade Blocks</b><span class="demo-d">Satisfying falling-block puzzle built for quick sessions.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/lumenmaze.html"><span class="demo-k">iOS game</span><b>Lumen Maze</b><span class="demo-d">Light-guided maze puzzler with 100 handcrafted levels.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/starforgeidle.html"><span class="demo-k">iOS game</span><b>Starforge Idle</b><span class="demo-d">Idle spaceship-building incremental game.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/tapduel.html"><span class="demo-k">iOS game</span><b>Tap Duel</b><span class="demo-d">Local two-player reflex tapping showdown.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/glyphmatch.html"><span class="demo-k">iOS game</span><b>Glyph Match</b><span class="demo-d">Symbol-matching puzzle with rotating daily challenges.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/wavelength.html"><span class="demo-k">iOS game</span><b>Wavelength</b><span class="demo-d">Rhythm-tap game synced to original tracks.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/orbitrunner.html"><span class="demo-k">iOS game</span><b>Orbit Runner</b><span class="demo-d">Gravity-based endless orbit-jumping arcade game.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/petaldrift.html"><span class="demo-k">iOS game</span><b>Petal Drift</b><span class="demo-d">Calm, meditative falling-petal puzzle game.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/vaultbreaker.html"><span class="demo-k">iOS game</span><b>Vault Breaker</b><span class="demo-d">Safe-cracking puzzle game with rotating dial mechanics.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/skylinejumpers.html"><span class="demo-k">iOS game</span><b>Skyline Jumpers</b><span class="demo-d">Rooftop-hopping endless runner.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/chromasnap.html"><span class="demo-k">iOS game</span><b>Chroma Snap</b><span class="demo-d">Color-matching reflex arcade game.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/puzzleloop.html"><span class="demo-k">iOS game</span><b>Puzzle Loop</b><span class="demo-d">Pipe-connecting logic puzzle across 150 levels.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/nightfalldash.html"><span class="demo-k">iOS game</span><b>Nightfall Dash</b><span class="demo-d">Dark-themed obstacle dash with score multipliers.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/memorypeaks.html"><span class="demo-k">iOS game</span><b>Memory Peaks</b><span class="demo-d">Mountain-themed card memory challenge.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/iosgames/idleaquarium.html"><span class="demo-k">iOS game</span><b>Idle Aquarium</b><span class="demo-d">Relaxing incremental fish-tank builder.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/ledgerly.html"><span class="demo-k">Android app</span><b>Ledgerly</b><span class="demo-d">Personal budgeting app with envelope-style categories.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/trailmarker.html"><span class="demo-k">Android app</span><b>TrailMarker</b><span class="demo-d">Offline hiking maps with GPS breadcrumb trails.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/focusjar.html"><span class="demo-k">Android app</span><b>FocusJar</b><span class="demo-d">Pomodoro timer with a visual jar-filling progress cue.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/ridelog.html"><span class="demo-k">Android app</span><b>RideLog</b><span class="demo-d">Motorcycle trip logger with route and fuel-use stats.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/quietalarm.html"><span class="demo-k">Android app</span><b>QuietAlarm</b><span class="demo-d">Gradual-wake alarm clock with sleep-cycle tracking.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/habitgrid.html"><span class="demo-k">Android app</span><b>HabitGrid</b><span class="demo-d">Habit tracker built around a yearly grid heatmap.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/coinkeeper.html"><span class="demo-k">Android app</span><b>CoinKeeper</b><span class="demo-d">Simple expense splitter for shared households.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/gardenlog.html"><span class="demo-k">Android app</span><b>GardenLog</b><span class="demo-d">Plant care reminders with growth photo timelines.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/shiftboard.html"><span class="demo-k">Android app</span><b>ShiftBoard</b><span class="demo-d">Shift-worker scheduling with overtime calculations.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/commutesense.html"><span class="demo-k">Android app</span><b>CommuteSense</b><span class="demo-d">Predicts commute delays from live transit data.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/recipebox.html"><span class="demo-k">Android app</span><b>RecipeBox</b><span class="demo-d">Offline recipe manager with pantry-based suggestions.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/scanstack.html"><span class="demo-k">Android app</span><b>ScanStack</b><span class="demo-d">Document scanner with automatic edge detection.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/android/weightwatch.html"><span class="demo-k">Android app</span><b>WeightWatch</b><span class="demo-d">Minimal weight and body-metric tracking log.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/driftlist.html"><span class="demo-k">iOS app</span><b>Driftlist</b><span class="demo-d">Widget-first to-do app built for the iOS home screen.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/nightframe.html"><span class="demo-k">iOS app</span><b>Nightframe</b><span class="demo-d">Manual camera app with film-inspired presets.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/steadyroute.html"><span class="demo-k">iOS app</span><b>Steadyroute</b><span class="demo-d">Running app with pace coaching and live splits.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/inkwell.html"><span class="demo-k">iOS app</span><b>Inkwell</b><span class="demo-d">Distraction-free journaling app with daily prompts.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/focusdial.html"><span class="demo-k">iOS app</span><b>FocusDial</b><span class="demo-d">Screen time coach that nudges gently, not harshly.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/skyframe.html"><span class="demo-k">iOS app</span><b>Skyframe</b><span class="demo-d">Weather app with hyperlocal radar animation.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/homesort.html"><span class="demo-k">iOS app</span><b>HomeSort</b><span class="demo-d">Room-by-room home inventory and warranty tracker.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/quiettimer.html"><span class="demo-k">iOS app</span><b>QuietTimer</b><span class="demo-d">Minimal interval timer for workouts and meditation.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/storyboardlite.html"><span class="demo-k">iOS app</span><b>Storyboard Lite</b><span class="demo-d">Simple shot-list and storyboard app for filmmakers.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/tidewatch.html"><span class="demo-k">iOS app</span><b>Tidewatch</b><span class="demo-d">Surf and tide forecast app for coastal spots.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/pulseform.html"><span class="demo-k">iOS app</span><b>Pulseform</b><span class="demo-d">Heart-rate zone trainer synced with Apple Watch.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/notekeep.html"><span class="demo-k">iOS app</span><b>Notekeep</b><span class="demo-d">Handwriting-to-text notes with Apple Pencil support.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/fuelog.html"><span class="demo-k">iOS app</span><b>Fuelog</b><span class="demo-d">Car fuel-efficiency and maintenance tracker.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/ios/petframe.html"><span class="demo-k">iOS app</span><b>Petframe</b><span class="demo-d">Pet health, vaccine, and vet-visit tracker.</span><span class="demo-go">Open live demo →</span></a>
-    </div>
-  </section>
+<section class="blk stackw" id="build" aria-labelledby="whT"><h2 class="h-big" id="whT">What we build.</h2><p class="answer">Bazozo Studio designs and builds mobile apps and casual games for iOS and Android, from first wireframe to App Store and Google Play release. Apps are built for real phones first: fast to open, usable offline where it matters, and handed over with full source code.</p>
+  <div class="stack">
+    <article style="--c:#4B3FE4;--k:#fff"><div><h3>Everyday tools</h3><p>Trackers, planners and scanners that open fast and still work with no signal.</p></div><img src="images/film/scr/a-notebeam.webp" alt="NoteBeam, a voice notes and tasks app" width="440" height="962" loading="lazy"></article>
+    <article style="--c:#FF5A1F;--k:#17130d"><div><h3>An app for your business</h3><p>Booking, ordering, loyalty or customer accounts, connected to the website and systems you already have.</p></div><img src="images/film/scr/a-pantryping.webp" alt="Pantry Ping, a grocery ordering app" width="440" height="962" loading="lazy"></article>
+    <article style="--c:#111216;--k:#fff"><div><h3>Payments and money</h3><p>Cards, balances and transfers, with the security planned on day one.</p></div><img src="images/film/scr/a-pocketledger.webp" alt="Pocket Ledger, a wallet app" width="440" height="960" loading="lazy"></article>
+    <article style="--c:#5B1E5E;--k:#fff"><div><h3>Prototypes first</h3><p>A version you can tap through and test with real users before any production code is written.</p></div><img src="images/film/scr/a-readloop.webp" alt="Readloop, an audio stories app" width="440" height="960" loading="lazy"></article>
+    <article style="--c:#FFFFFF;--k:#111216"><div><h3>Casual games and store release</h3><p>Arcade, puzzle and idle games. For every app we prepare the App Store and Google Play listing, screenshots and privacy labels.</p></div><img src="images/film/scr/a-skyframe.webp" alt="Skyframe, a weather app" width="440" height="960" loading="lazy"></article>
+  </div></section>
 
-  <section class="block">
-    <h2>Questions</h2>
-    <div class="faq">
-      <details><summary>Do you build native or cross-platform apps?</summary><p>It depends on the app. Many projects use one cross-platform codebase for iOS and Android; apps that need deep device features may be built natively. We recommend an approach in the written quote.</p></details>
-      <details><summary>How long does an app take?</summary><p>A focused first version usually takes 4–10 weeks depending on scope. The quote lists every milestone and its date before work starts.</p></details>
-      <details><summary>Can you publish the app to the App Store and Google Play?</summary><p>Yes — we prepare the listings, screenshots and privacy details and handle submission under your developer accounts.</p></details>
-      <details><summary>Who owns the app?</summary><p>You do. Once the project is paid in full, the source code and designs are yours.</p></details>
-    </div>
-  </section>
+<section class="blk demos-s" id="demos" aria-labelledby="dmT">
+  <h2 class="h-big" id="dmT">64 apps and games.</h2>
+  <p class="dm-note">Working demos made by Bazozo. The brands inside them are fictional.</p>
+  <div class="filters" id="kinds"><button type="button" class="chip" data-kind="" aria-pressed="true">All</button><button type="button" class="chip" data-kind="android" aria-pressed="false">Android apps</button><button type="button" class="chip" data-kind="ios" aria-pressed="false">iPhone apps</button><button type="button" class="chip" data-kind="androidgames" aria-pressed="false">Android games</button><button type="button" class="chip" data-kind="iosgames" aria-pressed="false">iPhone games</button></div>
+  <div class="grid" id="demoGrid" data-first="12">
+    <a class="card" data-kind="android" href="demo/android/pantryping.html"><div class="shot"><img src="images/preview/android/pantryping.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Pantry Ping</h3><p>Grocery delivery: item customiser, live cart and rider tracking map.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/pocketledger.html"><div class="shot"><img src="images/preview/ios/pocketledger.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Pocket Ledger</h3><p>Fintech wallet: flip the titanium card, swipe transactions, send money.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/neondrift.html"><div class="shot"><img src="images/preview/androidgames/neondrift.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Neon Drift</h3><p>Arcade racer dodging traffic through a neon-lit city.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/driftline.html"><div class="shot"><img src="images/preview/iosgames/driftline.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Driftline</h3><p>Minimalist one-tap endless runner.</p></a>
+    <a class="card" data-kind="android" href="demo/android/notebeam.html"><div class="shot"><img src="images/preview/android/notebeam.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>NoteBeam</h3><p>AI voice notes that turn into tasks on a kanban board.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/readloop.html"><div class="shot"><img src="images/preview/ios/readloop.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Readloop</h3><p>Audio stories for travellers: swipe cards, mini player, synced lyrics.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/blockcascade.html"><div class="shot"><img src="images/preview/androidgames/blockcascade.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Block Cascade</h3><p>Falling-block puzzle with combo chain scoring.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/cascadeblocks.html"><div class="shot"><img src="images/preview/iosgames/cascadeblocks.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Cascade Blocks</h3><p>Satisfying falling-block puzzle built for quick sessions.</p></a>
+    <a class="card" data-kind="android" href="demo/android/pulsecheck.html"><div class="shot"><img src="images/preview/android/pulsecheck.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>PulseCheck</h3><p>Workout tracker with activity rings, rep logger and heart-rate stats.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/driftlist.html"><div class="shot"><img src="images/preview/ios/driftlist.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Driftlist</h3><p>Widget-first to-do app built for the iOS home screen.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/pixelraiders.html"><div class="shot"><img src="images/preview/androidgames/pixelraiders.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Pixel Raiders</h3><p>Retro top-down dungeon crawler with permadeath runs.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/lumenmaze.html"><div class="shot"><img src="images/preview/iosgames/lumenmaze.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Lumen Maze</h3><p>Light-guided maze puzzler with 100 handcrafted levels.</p></a>
+    <a class="card" data-kind="android" href="demo/android/ledgerly.html"><div class="shot"><img src="images/preview/android/ledgerly.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Ledgerly</h3><p>Personal budgeting app with envelope-style categories.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/nightframe.html"><div class="shot"><img src="images/preview/ios/nightframe.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Nightframe</h3><p>Manual camera app with film-inspired presets.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/tinykingdoms.html"><div class="shot"><img src="images/preview/androidgames/tinykingdoms.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Tiny Kingdoms</h3><p>Idle city-builder with offline progress rewards.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/starforgeidle.html"><div class="shot"><img src="images/preview/iosgames/starforgeidle.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Starforge Idle</h3><p>Idle spaceship-building incremental game.</p></a>
+    <a class="card" data-kind="android" href="demo/android/trailmarker.html"><div class="shot"><img src="images/preview/android/trailmarker.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>TrailMarker</h3><p>Offline hiking maps with GPS breadcrumb trails.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/steadyroute.html"><div class="shot"><img src="images/preview/ios/steadyroute.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Steadyroute</h3><p>Running app with pace coaching and live splits.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/reflexrings.html"><div class="shot"><img src="images/preview/androidgames/reflexrings.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Reflex Rings</h3><p>Fast-paced tap-timing arcade challenge.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/tapduel.html"><div class="shot"><img src="images/preview/iosgames/tapduel.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Tap Duel</h3><p>Local two-player reflex tapping showdown.</p></a>
+    <a class="card" data-kind="android" href="demo/android/focusjar.html"><div class="shot"><img src="images/preview/android/focusjar.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>FocusJar</h3><p>Pomodoro timer with a visual jar-filling progress cue.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/inkwell.html"><div class="shot"><img src="images/preview/ios/inkwell.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Inkwell</h3><p>Distraction-free journaling app with daily prompts.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/orbitsmash.html"><div class="shot"><img src="images/preview/androidgames/orbitsmash.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Orbit Smash</h3><p>Physics-based planet-smashing puzzle game.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/glyphmatch.html"><div class="shot"><img src="images/preview/iosgames/glyphmatch.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Glyph Match</h3><p>Symbol-matching puzzle with rotating daily challenges.</p></a>
+    <a class="card" data-kind="android" href="demo/android/ridelog.html"><div class="shot"><img src="images/preview/android/ridelog.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>RideLog</h3><p>Motorcycle trip logger with route and fuel-use stats.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/focusdial.html"><div class="shot"><img src="images/preview/ios/focusdial.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>FocusDial</h3><p>Screen time coach that nudges gently, not harshly.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/worddrift.html"><div class="shot"><img src="images/preview/androidgames/worddrift.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Word Drift</h3><p>Falling-letter word puzzle against the clock.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/wavelength.html"><div class="shot"><img src="images/preview/iosgames/wavelength.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Wavelength</h3><p>Rhythm-tap game synced to original tracks.</p></a>
+    <a class="card" data-kind="android" href="demo/android/quietalarm.html"><div class="shot"><img src="images/preview/android/quietalarm.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>QuietAlarm</h3><p>Gradual-wake alarm clock with sleep-cycle tracking.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/skyframe.html"><div class="shot"><img src="images/preview/ios/skyframe.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Skyframe</h3><p>Weather app with hyperlocal radar animation.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/shadowrunner.html"><div class="shot"><img src="images/preview/androidgames/shadowrunner.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Shadow Runner</h3><p>Endless runner through a constantly shifting shadow world.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/orbitrunner.html"><div class="shot"><img src="images/preview/iosgames/orbitrunner.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Orbit Runner</h3><p>Gravity-based endless orbit-jumping arcade game.</p></a>
+    <a class="card" data-kind="android" href="demo/android/habitgrid.html"><div class="shot"><img src="images/preview/android/habitgrid.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>HabitGrid</h3><p>Habit tracker built around a yearly grid heatmap.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/homesort.html"><div class="shot"><img src="images/preview/ios/homesort.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>HomeSort</h3><p>Room-by-room home inventory and warranty tracker.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/colonytap.html"><div class="shot"><img src="images/preview/androidgames/colonytap.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Colony Tap</h3><p>Idle ant-colony builder with layered resource chains.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/petaldrift.html"><div class="shot"><img src="images/preview/iosgames/petaldrift.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Petal Drift</h3><p>Calm, meditative falling-petal puzzle game.</p></a>
+    <a class="card" data-kind="android" href="demo/android/coinkeeper.html"><div class="shot"><img src="images/preview/android/coinkeeper.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>CoinKeeper</h3><p>Simple expense splitter for shared households.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/quiettimer.html"><div class="shot"><img src="images/preview/ios/quiettimer.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>QuietTimer</h3><p>Minimal interval timer for workouts and meditation.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/puzzleforge.html"><div class="shot"><img src="images/preview/androidgames/puzzleforge.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Puzzle Forge</h3><p>Match-3 puzzler with a blacksmithing crafting twist.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/vaultbreaker.html"><div class="shot"><img src="images/preview/iosgames/vaultbreaker.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Vault Breaker</h3><p>Safe-cracking puzzle game with rotating dial mechanics.</p></a>
+    <a class="card" data-kind="android" href="demo/android/gardenlog.html"><div class="shot"><img src="images/preview/android/gardenlog.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>GardenLog</h3><p>Plant care reminders with growth photo timelines.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/storyboardlite.html"><div class="shot"><img src="images/preview/ios/storyboardlite.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Storyboard Lite</h3><p>Simple shot-list and storyboard app for filmmakers.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/skyboundracers.html"><div class="shot"><img src="images/preview/androidgames/skyboundracers.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Skybound Racers</h3><p>Airborne obstacle racer with drift-boost mechanics.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/skylinejumpers.html"><div class="shot"><img src="images/preview/iosgames/skylinejumpers.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Skyline Jumpers</h3><p>Rooftop-hopping endless runner.</p></a>
+    <a class="card" data-kind="android" href="demo/android/shiftboard.html"><div class="shot"><img src="images/preview/android/shiftboard.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ShiftBoard</h3><p>Shift-worker scheduling with overtime calculations.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/tidewatch.html"><div class="shot"><img src="images/preview/ios/tidewatch.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Tidewatch</h3><p>Surf and tide forecast app for coastal spots.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/memoryvault.html"><div class="shot"><img src="images/preview/androidgames/memoryvault.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Memory Vault</h3><p>Card-matching puzzle with escalating difficulty tiers.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/chromasnap.html"><div class="shot"><img src="images/preview/iosgames/chromasnap.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Chroma Snap</h3><p>Color-matching reflex arcade game.</p></a>
+    <a class="card" data-kind="android" href="demo/android/commutesense.html"><div class="shot"><img src="images/preview/android/commutesense.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>CommuteSense</h3><p>Predicts commute delays from live transit data.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/pulseform.html"><div class="shot"><img src="images/preview/ios/pulseform.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Pulseform</h3><p>Heart-rate zone trainer synced with Apple Watch.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/taplegends.html"><div class="shot"><img src="images/preview/androidgames/taplegends.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Tap Legends</h3><p>Idle RPG battler driven by tap-to-attack combat.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/puzzleloop.html"><div class="shot"><img src="images/preview/iosgames/puzzleloop.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Puzzle Loop</h3><p>Pipe-connecting logic puzzle across 150 levels.</p></a>
+    <a class="card" data-kind="android" href="demo/android/recipebox.html"><div class="shot"><img src="images/preview/android/recipebox.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>RecipeBox</h3><p>Offline recipe manager with pantry-based suggestions.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/notekeep.html"><div class="shot"><img src="images/preview/ios/notekeep.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Notekeep</h3><p>Handwriting-to-text notes with Apple Pencil support.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/gravitymaze.html"><div class="shot"><img src="images/preview/androidgames/gravitymaze.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Gravity Maze</h3><p>Tilt-based ball-rolling maze puzzler.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/nightfalldash.html"><div class="shot"><img src="images/preview/iosgames/nightfalldash.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Nightfall Dash</h3><p>Dark-themed obstacle dash with score multipliers.</p></a>
+    <a class="card" data-kind="android" href="demo/android/scanstack.html"><div class="shot"><img src="images/preview/android/scanstack.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ScanStack</h3><p>Document scanner with automatic edge detection.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/fuelog.html"><div class="shot"><img src="images/preview/ios/fuelog.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Fuelog</h3><p>Car fuel-efficiency and maintenance tracker.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/rushhourriot.html"><div class="shot"><img src="images/preview/androidgames/rushhourriot.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Rush Hour Riot</h3><p>Traffic-jam sliding puzzle game across 80 levels.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/memorypeaks.html"><div class="shot"><img src="images/preview/iosgames/memorypeaks.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Memory Peaks</h3><p>Mountain-themed card memory challenge.</p></a>
+    <a class="card" data-kind="android" href="demo/android/weightwatch.html"><div class="shot"><img src="images/preview/android/weightwatch.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>WeightWatch</h3><p>Minimal weight and body-metric tracking log.</p></a>
+    <a class="card" data-kind="ios" href="demo/ios/petframe.html"><div class="shot"><img src="images/preview/ios/petframe.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Petframe</h3><p>Pet health, vaccine, and vet-visit tracker.</p></a>
+    <a class="card" data-kind="androidgames" href="demo/androidgames/farmsteadfrenzy.html"><div class="shot"><img src="images/preview/androidgames/farmsteadfrenzy.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Farmstead Frenzy</h3><p>Time-management farming arcade game.</p></a>
+    <a class="card" data-kind="iosgames" href="demo/iosgames/idleaquarium.html"><div class="shot"><img src="images/preview/iosgames/idleaquarium.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>Idle Aquarium</h3><p>Relaxing incremental fish-tank builder.</p></a>
+  </div>
+  <p class="more" id="moreBox" hidden><button type="button" class="btn btn-ink" id="moreBtn">Show all 64</button></p>
+</section>
 
-  <section class="block contact" id="contact">
-    <h2>Tell us what you're building</h2>
-    <p class="lede">Send a few lines about your project — you'll get a reply with questions or a written quote.</p>
-    <div class="ctas">
-      <a class="btn primary" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%27d%20like%20to%20talk%20about%20an%20iOS%20/%20Android%20app." target="_blank" rel="noopener noreferrer">WhatsApp +91 73475 00770</a>
-      <a class="btn" href="mailto:hello@bazozo.in?subject=Project%20enquiry%3A%20iOS%20%26%20Android%20app%20development">hello@bazozo.in</a>
-    </div>
-  </section>
+<section class="how blk-how" id="faq" aria-labelledby="hwTitle">
+  <div><h2 class="h-big" id="hwTitle">No surprises.</h2><ol class="steps"><li><h3>Scope and written quote</h3><p>A short call, then a quote with scope, milestones and dates. Nothing starts before you agree.</p></li><li><h3>Design you can approve</h3><p>You see how it looks and works before it is built.</p></li><li><h3>Build and test</h3><p>Tested on real devices and current versions, with progress shown at every milestone.</p></li><li><h3>Launch and handover</h3><p>Release, instructions and the full source, handed to you.</p></li></ol></div>
+  <div class="qa"><details><summary>Do you build native or cross-platform apps?</summary><p>It depends on the app. Many projects use one cross-platform codebase for iOS and Android; apps that need deep device features may be built natively. We recommend an approach in the written quote.</p></details><details><summary>How long does an app take?</summary><p>A focused first version usually takes 4–10 weeks depending on scope. The quote lists every milestone and its date before work starts.</p></details><details><summary>Can you publish the app to the App Store and Google Play?</summary><p>Yes — we prepare the listings, screenshots and privacy details and handle submission under your developer accounts.</p></details><details><summary>Who owns the app?</summary><p>You do. Once the project is paid in full, the source code and designs are yours.</p></details></div>
+</section>
+
+<section class="contact" id="contact" data-what="a mobile app" aria-labelledby="ctTitle">
+  <h2 id="ctTitle">What should it do?</h2>
+  <div class="brief">
+    <fieldset><legend>I need</legend><div class="pick" data-group="kind"><button type="button" data-v="Take bookings">Take bookings</button><button type="button" data-v="Take orders">Take orders</button><button type="button" data-v="Customer accounts">Customer accounts</button><button type="button" data-v="A game">A game</button><button type="button" data-v="Something else">Something else</button></div></fieldset>
+    <fieldset><legend>It should be live</legend><div class="pick" data-group="when"><button type="button" data-v="As soon as possible">As soon as possible</button><button type="button" data-v="Within a month">Within a month</button><button type="button" data-v="In 1 to 3 months">In 1 to 3 months</button><button type="button" data-v="Flexible">I am flexible</button></div></fieldset>
+    <fieldset><legend>My budget is</legend><div class="pick" data-group="budget"><button type="button" data-v="Under ₹80k (about $1k)">Under ₹80k</button><button type="button" data-v="₹80k to ₹2.5L ($1k to $3k)">₹80k to ₹2.5L</button><button type="button" data-v="₹2.5L to ₹8L ($3k to $10k)">₹2.5L to ₹8L</button><button type="button" data-v="Over ₹8L ($10k+)">Over ₹8L</button><button type="button" data-v="Not sure yet">Not sure yet</button></div></fieldset>
+    <div class="cta"><a id="sendWa" class="btn btn-accent" href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a><a id="sendMail" class="btn btn-line" href="mailto:hello@bazozo.in">Send by email</a></div>
+    <p class="note">Your answers write the message. You can edit it before sending.</p>
+  </div>
+</section>
 </main>
 
-<footer class="svc-foot">
-  <div class="more"><b>More services:</b> <a href="chrome-extension-development.html">Chrome extension development</a><a href="wordpress-plugin-development.html">Custom WordPress plugin development</a><a href="launch-video-production.html">Product launch videos & motion design</a><a href="insights/index.html">Insights &amp; guides</a></div>
-  <div class="base"><span>&copy; 2026 Bazozo Studio</span><span><a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="index.html">Home</a></span></div>
+<footer class="foot">
+  <p class="foot-word" aria-hidden="true">bazozo<i></i></p>
+  <div class="foot-grid">
+    <nav aria-label="Studio"><a href="index.html#work">Work</a><a href="chrome-extension-development.html">Chrome extensions</a><a href="mobile-app-development.html">Mobile apps</a><a href="wordpress-plugin-development.html">WordPress plugins</a><a href="launch-video-production.html">Launch videos</a><a href="insights/index.html">Insights and guides</a></nav>
+    <nav aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="disclaimer.html">Disclaimer</a><a href="refund-policy.html">Refund and Return Policy</a></nav>
+    <nav aria-label="Contact"><a href="mailto:hello@bazozo.in">hello@bazozo.in</a><a href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">+91 73475 00770</a><a href="https://www.instagram.com/bazozo.in/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+  </div>
+  <p class="legal">© <span id="year">2026</span> Bazozo Studio, India. Working worldwide.</p>
 </footer>
-<a class="wa-float" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%27d%20like%20to%20talk%20about%20an%20iOS%20/%20Android%20app." target="_blank" rel="noopener noreferrer" aria-label="Message Bazozo on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.45 15.05L2.5 21.5l4.57-1.07A9.9 9.9 0 1 0 12.04 2zm4.5 11.96c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.7 2.7 0 0 0-.85 2.02 4.7 4.7 0 0 0 .99 2.5 10.8 10.8 0 0 0 4.14 3.66c1.54.66 2.14.72 2.91.6.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg><span>WhatsApp</span></a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
+<script src="core.js?v=2" defer></script>
+<script src="svc.js?v=1" defer></script>
 </body>
 </html>

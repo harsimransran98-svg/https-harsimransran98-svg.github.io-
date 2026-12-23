@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Product Launch Video &amp; Motion Design — Bazozo Studio</title>
 <meta name="description" content="Product launch videos, brand films and motion graphics for SaaS, apps and brands: scripting, editing, colour grading and animation. 17 live examples.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#0B0C0F">
 <link rel="canonical" href="https://bazozo.in/launch-video-production.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
@@ -20,9 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="service.css">
-<script src="theme.js"></script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="preload" as="image" href="images/film/reel/f001.webp" media="(min-aspect-ratio: 85/100)">
+<link rel="preload" as="image" href="images/film/reel-m/f001.webp" media="(max-aspect-ratio: 85/100)">
+<link rel="stylesheet" href="film.css?v=5">
+<link rel="stylesheet" href="svc.css?v=1">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -34,7 +38,7 @@
    "name": "Product Launch Video & Motion Design — Bazozo Studio",
    "description": "Product launch videos, brand films and motion graphics for SaaS, apps and brands: scripting, editing, colour grading and animation. 17 live examples.",
    "inLanguage": "en",
-   "dateModified": "2026-11-19",
+   "dateModified": "2026-12-23",
    "isPartOf": {
     "@id": "https://bazozo.in/#website"
    }
@@ -116,100 +120,95 @@
 }
 </script>
 </head>
-<body>
-<header class="svc-nav">
-  <a class="brand" href="index.html" aria-label="Bazozo home">bazozo<span>.</span></a>
-  <nav aria-label="Primary"><a href="index.html#work">Work</a><a href="index.html#services">Services</a><a href="index.html#faq">FAQ</a></nav>
-  <a class="cta" href="#contact">Start a project <i aria-hidden="true">&rarr;</i></a>
-  <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light / dark mode"><span aria-hidden="true">◐</span></button>
+<body class="svc night" data-film="reel" data-over="1" style="--stage:#0B0C0F;--stage-ink:#fff">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a href="index.html" class="logo" aria-label="Bazozo home">bazozo<i aria-hidden="true"></i></a>
+  <nav class="nav-links" aria-label="Main"><a href="#build">What we make</a><a href="#demos">Films</a><a href="#faq">Questions</a><a href="index.html">Home</a></nav>
+  <a href="#contact" class="btn btn-ink btn-s">Start a project</a>
+  <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<div class="menu" id="menu" hidden><nav aria-label="Mobile"><a href="#build">What we make</a><a href="#demos">Films</a><a href="#faq">Questions</a><a href="index.html">Home</a><a href="#contact">Start a project</a></nav></div>
 
-<main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Bazozo</a> <span aria-hidden="true">/</span> <span>Product launch videos & motion design</span></nav>
-  <section class="hero">
-    <p class="kicker">Bazozo Studio · India · Remote worldwide</p>
-    <h1>Product launch videos &amp; motion design</h1>
-    <p class="answer">Bazozo Studio makes product launch videos, brand films and motion graphics for SaaS products, apps and brands — scripted, edited, colour-graded and animated in-house. The same team builds websites and apps, so launch films match the product they promote.</p>
-    <div class="ctas">
-      <a class="btn primary" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%27d%20like%20to%20talk%20about%20a%20launch%20video%20/%20motion%20design." target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
-      <a class="btn" href="#demos">See 17 live demos &darr;</a>
+<main id="main">
+<section class="track hero stage" id="hero" aria-labelledby="heroTitle">
+  <div class="pin">
+    <canvas class="film" id="film" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1 id="heroTitle"><small>Product launch videos and motion design</small> <span>Make them</span> <span>stop scrolling.</span></h1>
+      <p>Launch films, brand films and motion graphics, written, edited and graded by one team.</p>
+      <div class="cta"><a href="#contact" class="btn btn-main">Start a project</a><a href="#demos" class="btn btn-alt">See 17 films</a></div>
     </div>
-    <ul class="facts">
-      <li><b>17</b><span>live interactive demos</span></li>
-      <li><b>1</b><span>written quote before work starts</span></li>
-      <li><b>100%</b><span>code ownership on final payment</span></li>
-    </ul>
-  </section>
+    <p class="hint" aria-hidden="true">Scroll</p>
+    <video class="film" id="endVid" muted playsinline loop preload="none" data-film="images/film/reel/van.mp4" aria-hidden="true" tabindex="-1"></video>
+    <div class="film-cap" id="cap"><h2>Then it moves.</h2><p>One frame has to earn the next one. That is how we cut.</p><a class="btn btn-white" href="demo/video/statichours.html">Watch Static Hours</a></div>
+  </div>
+</section>
 
-  <section class="block">
-    <h2>What we build</h2>
-    <div class="grid">
-      <div class="card"><h3>Product launch films</h3><p>Short films for launch day, Product Hunt, landing pages and app store previews.</p></div>
-      <div class="card"><h3>Motion graphics &amp; UI animation</h3><p>Animated product walkthroughs and kinetic typography that explain features fast.</p></div>
-      <div class="card"><h3>Social cuts</h3><p>Vertical and square edits for Instagram, TikTok, YouTube Shorts and LinkedIn.</p></div>
-      <div class="card"><h3>Editing &amp; colour grading</h3><p>Story edits, sound design and colour grading for footage you already have.</p></div>
-      <div class="card"><h3>Scroll &amp; web motion</h3><p>Video and motion built into your website, so the launch page moves like the film.</p></div>
-    </div>
-  </section>
+<section class="blk cuts" id="cuts" aria-labelledby="cuT">
+  <div class="cuts-h"><h2 class="h-big" id="cuT">One film. Every screen.</h2><div class="tap" id="cutTap"><button type="button" data-r="wide">Website</button><button type="button" data-r="square">Feed</button><button type="button" data-r="tall">Reels</button></div></div>
+  <div class="cut-stage"><div class="cut" data-r="wide" id="cut"><video muted playsinline loop preload="none" data-src="images/film/reel/van.mp4" poster="images/film/reel/van.webp" aria-label="The same film shown wide, square and tall"></video></div></div></section>
 
-  <section class="block">
-    <h2>How a project runs</h2>
-    <ol class="steps">
-      <li><b>Scope &amp; written quote</b><span>A short call, then a written quote with scope, milestones and timeline — before any work starts.</span></li>
-      <li><b>Design &amp; prototype</b><span>You see and approve how it looks and works before it is built.</span></li>
-      <li><b>Build &amp; test</b><span>Built on real devices and current platform versions, with progress at every milestone.</span></li>
-      <li><b>Launch &amp; handover</b><span>Release, documentation and full source code handed to you.</span></li>
-    </ol>
-  </section>
+<section class="blk" id="build" aria-labelledby="whT"><h2 class="h-big" id="whT">What we make.</h2><p class="answer">Bazozo Studio makes product launch videos, brand films and motion graphics for SaaS products, apps and brands, scripted, edited, colour-graded and animated in-house. The same team builds websites and apps, so launch films match the product they promote.</p>
+  <ul class="strip" tabindex="0" aria-label="What we make"><li><img src="images/preview/video/overdrive.webp" alt="" width="720" height="405" loading="lazy"><h3>Launch films</h3><p>Short films for launch day, landing pages, Product Hunt and app store previews.</p></li><li><img src="images/preview/video/founders.webp" alt="" width="720" height="405" loading="lazy"><h3>Motion graphics</h3><p>Product walkthroughs and moving type that explain a feature fast.</p></li><li><img src="images/preview/video/productdrop.webp" alt="" width="720" height="405" loading="lazy"><h3>Social cuts</h3><p>Tall and square versions for Instagram, TikTok, Shorts and LinkedIn.</p></li><li><img src="images/preview/video/runway.webp" alt="" width="720" height="405" loading="lazy"><h3>Editing and grading</h3><p>Story, sound and colour for footage you already have.</p></li><li><img src="images/preview/video/concretebloom.webp" alt="" width="720" height="405" loading="lazy"><h3>Film on your website</h3><p>A launch page that moves the way the film does. This page is one.</p></li></ul></section>
 
-  <section class="block" id="demos">
-    <h2>Live demos you can try now</h2>
-    <p class="lede">Working, interactive builds made by Bazozo Studio to show what we ship in this discipline. Brands inside them are fictional.</p>
-    <div class="demos">
-      <a class="demo" href="demo/video/founders.html"><span class="demo-k">Brand film</span><b>&quot;Founders&quot;</b><span class="demo-d">SaaS launch film: 14 revenue tabs orbit in isometric 3D, slot-machine counters roll and a red slash cuts $1,284 to $412.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/signal.html"><span class="demo-k">Brand film</span><b>&quot;Signal&quot;</b><span class="demo-d">AI DevTools launch film: terminal typewriter, a SKILLS glitch flash and one orange key wired to 5,000+ APIs.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/productdrop.html"><span class="demo-k">Brand film</span><b>&quot;Product Drop&quot;</b><span class="demo-d">Sneaker drop film: Katana whip-pans, stretch-slam type, diagonal footage slices and a live colourway switcher.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/skylinereel.html"><span class="demo-k">Brand film</span><b>&quot;Skyline Reel&quot;</b><span class="demo-d">Luxury property reel: FPV flythrough of aerial footage with tracked gold callouts, ROI chart and occupancy ring.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/firstlight.html"><span class="demo-k">Brand film</span><b>&quot;First Light&quot;</b><span class="demo-d">Resort trail film: a 3D topographic map draws a glowing route through five stops with Polaroid footage.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/overdrive.html"><span class="demo-k">Brand film</span><b>&quot;Overdrive&quot;</b><span class="demo-d">Hypercar trailer: 0.4 s match cuts, a 9,000 RPM tachometer, nitrous tunnel zoom and synthesised engine sound.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/homecooked.html"><span class="demo-k">Brand film</span><b>&quot;Home Cooked&quot;</b><span class="demo-d">Cloud-kitchen film: serif split over a sizzling pan, a chef’s-table dolly, nutrient rings per serving and an 18-minute tracker.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/afterparty.html"><span class="demo-k">Brand film</span><b>&quot;Afterparty&quot;</b><span class="demo-d">Gym and event film cut at 128 BPM: strobe zooms, brutalist split screens, a live heart-rate waveform and ZERO EXCUSES pills.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/quiethands.html"><span class="demo-k">Brand film</span><b>&quot;Quiet Hands&quot;</b><span class="demo-d">Light wellness film on a breathing dolly: macro artisan footage, glass cards, a +94% outcome donut and an appointment walkthrough.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/runway.html"><span class="demo-k">Brand film</span><b>&quot;Runway&quot;</b><span class="demo-d">Fashion lookbook film: 80 ms flashbulb cuts, a 9:16 triptych, swinging fabric hang tags and a bleach-bypass grade toggle.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/nightline.html"><span class="demo-k">Brand film</span><b>&quot;Nightline&quot;</b><span class="demo-d">Web3 and quant film: a comet orb flies a 3D candlestick curve over a LiDAR grid, volume decodes and a swap settles in 0 ms.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/thestandup.html"><span class="demo-k">Brand film</span><b>&quot;The Standup&quot;</b><span class="demo-d">Agency explainer on a paper form: the 16-hour pipeline crossed out in red marker, a whip to Prompt-Code-Render and karaoke captions.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/concretebloom.html"><span class="demo-k">Brand film</span><b>&quot;Concrete Bloom&quot;</b><span class="demo-d">Architecture film shot like a CAD session: a plan draws itself, the view cube snaps to iso and front, and the wireframe becomes real facade footage.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/fieldnotes.html"><span class="demo-k">Brand film</span><b>&quot;Field Notes&quot;</b><span class="demo-d">EdTech trailer: a kinetic dictionary syllable split, a camera riding a live Bézier from idea to skill, a spectrogram and course counters.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/payload.html"><span class="demo-k">Brand film</span><b>&quot;Payload&quot;</b><span class="demo-d">Esports film inside a tactical HUD: high-G shake, scope-masked footage, a bracket that draws to a champion, rival radars and a kill feed.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/statichours.html"><span class="demo-k">Brand film</span><b>&quot;Static Hours&quot;</b><span class="demo-d">16mm memory film with gate weave, dust and scratches: clickable memory nodes pan the camera across camcorder frames with whispered subtitles.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/video/lowtide.html"><span class="demo-k">Brand film</span><b>&quot;Low Tide&quot;</b><span class="demo-d">Clean-tech and maritime film in 2.39:1: an anamorphic glide over slow ocean footage, live tide and thermal curves and spatial ocean sound.</span><span class="demo-go">Open live demo →</span></a>
-    </div>
-  </section>
+<section class="blk demos-s" id="demos" aria-labelledby="dmT">
+  <h2 class="h-big" id="dmT">17 films. Press play.</h2>
+  <p class="dm-note">Working demos made by Bazozo. The brands inside them are fictional.</p>
+  
+  <div class="grid films" id="demoGrid" data-first="17">
+    <a class="card" data-kind="video" href="demo/video/founders.html"><div class="shot"><img src="images/preview/video/founders.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Founders&quot;</h3><p>SaaS launch film: 14 revenue tabs orbit in isometric 3D, slot-machine counters roll and a red slash cuts $1,284 to $412.</p></a>
+    <a class="card" data-kind="video" href="demo/video/signal.html"><div class="shot"><img src="images/preview/video/signal.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Signal&quot;</h3><p>AI DevTools launch film: terminal typewriter, a SKILLS glitch flash and one orange key wired to 5,000+ APIs.</p></a>
+    <a class="card" data-kind="video" href="demo/video/productdrop.html"><div class="shot"><img src="images/preview/video/productdrop.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Product Drop&quot;</h3><p>Sneaker drop film: Katana whip-pans, stretch-slam type, diagonal footage slices and a live colourway switcher.</p></a>
+    <a class="card" data-kind="video" href="demo/video/skylinereel.html"><div class="shot"><img src="images/preview/video/skylinereel.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Skyline Reel&quot;</h3><p>Luxury property reel: FPV flythrough of aerial footage with tracked gold callouts, ROI chart and occupancy ring.</p></a>
+    <a class="card" data-kind="video" href="demo/video/firstlight.html"><div class="shot"><img src="images/preview/video/firstlight.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;First Light&quot;</h3><p>Resort trail film: a 3D topographic map draws a glowing route through five stops with Polaroid footage.</p></a>
+    <a class="card" data-kind="video" href="demo/video/overdrive.html"><div class="shot"><img src="images/preview/video/overdrive.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Overdrive&quot;</h3><p>Hypercar trailer: 0.4 s match cuts, a 9,000 RPM tachometer, nitrous tunnel zoom and synthesised engine sound.</p></a>
+    <a class="card" data-kind="video" href="demo/video/homecooked.html"><div class="shot"><img src="images/preview/video/homecooked.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Home Cooked&quot;</h3><p>Cloud-kitchen film: serif split over a sizzling pan, a chef’s-table dolly, nutrient rings per serving and an 18-minute tracker.</p></a>
+    <a class="card" data-kind="video" href="demo/video/afterparty.html"><div class="shot"><img src="images/preview/video/afterparty.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Afterparty&quot;</h3><p>Gym and event film cut at 128 BPM: strobe zooms, brutalist split screens, a live heart-rate waveform and ZERO EXCUSES pills.</p></a>
+    <a class="card" data-kind="video" href="demo/video/quiethands.html"><div class="shot"><img src="images/preview/video/quiethands.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Quiet Hands&quot;</h3><p>Light wellness film on a breathing dolly: macro artisan footage, glass cards, a +94% outcome donut and an appointment walkthrough.</p></a>
+    <a class="card" data-kind="video" href="demo/video/runway.html"><div class="shot"><img src="images/preview/video/runway.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Runway&quot;</h3><p>Fashion lookbook film: 80 ms flashbulb cuts, a 9:16 triptych, swinging fabric hang tags and a bleach-bypass grade toggle.</p></a>
+    <a class="card" data-kind="video" href="demo/video/nightline.html"><div class="shot"><img src="images/preview/video/nightline.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Nightline&quot;</h3><p>Web3 and quant film: a comet orb flies a 3D candlestick curve over a LiDAR grid, volume decodes and a swap settles in 0 ms.</p></a>
+    <a class="card" data-kind="video" href="demo/video/thestandup.html"><div class="shot"><img src="images/preview/video/thestandup.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;The Standup&quot;</h3><p>Agency explainer on a paper form: the 16-hour pipeline crossed out in red marker, a whip to Prompt-Code-Render and karaoke captions.</p></a>
+    <a class="card" data-kind="video" href="demo/video/concretebloom.html"><div class="shot"><img src="images/preview/video/concretebloom.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Concrete Bloom&quot;</h3><p>Architecture film shot like a CAD session: a plan draws itself, the view cube snaps to iso and front, and the wireframe becomes real facade footage.</p></a>
+    <a class="card" data-kind="video" href="demo/video/fieldnotes.html"><div class="shot"><img src="images/preview/video/fieldnotes.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Field Notes&quot;</h3><p>EdTech trailer: a kinetic dictionary syllable split, a camera riding a live Bézier from idea to skill, a spectrogram and course counters.</p></a>
+    <a class="card" data-kind="video" href="demo/video/payload.html"><div class="shot"><img src="images/preview/video/payload.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Payload&quot;</h3><p>Esports film inside a tactical HUD: high-G shake, scope-masked footage, a bracket that draws to a champion, rival radars and a kill feed.</p></a>
+    <a class="card" data-kind="video" href="demo/video/statichours.html"><div class="shot"><img src="images/preview/video/statichours.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Static Hours&quot;</h3><p>16mm memory film with gate weave, dust and scratches: clickable memory nodes pan the camera across camcorder frames with whispered subtitles.</p></a>
+    <a class="card" data-kind="video" href="demo/video/lowtide.html"><div class="shot"><img src="images/preview/video/lowtide.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div><h3>&quot;Low Tide&quot;</h3><p>Clean-tech and maritime film in 2.39:1: an anamorphic glide over slow ocean footage, live tide and thermal curves and spatial ocean sound.</p></a>
+  </div>
+  <p class="more" id="moreBox" hidden><button type="button" class="btn btn-ink" id="moreBtn">Show all 17</button></p>
+</section>
 
-  <section class="block">
-    <h2>Questions</h2>
-    <div class="faq">
-      <details><summary>What do you need from us to make a launch video?</summary><p>Access to the product (or screenshots), your key message and any brand assets. We write the script and storyboard for your approval before production starts.</p></details>
-      <details><summary>How long does a launch video take?</summary><p>Usually 1–3 weeks from approved script, depending on length and how much animation it needs.</p></details>
-      <details><summary>Can you deliver versions for social media?</summary><p>Yes — vertical, square and widescreen cuts can be included in the scope.</p></details>
-      <details><summary>Who owns the final video?</summary><p>You do. Once the project is paid in full, the final files are yours.</p></details>
-    </div>
-  </section>
+<section class="how blk-how" id="faq" aria-labelledby="hwTitle">
+  <div><h2 class="h-big" id="hwTitle">No surprises.</h2><ol class="steps"><li><h3>Script and written quote</h3><p>Your key message, a script and a storyboard, with dates and price.</p></li><li><h3>Look and sound</h3><p>You approve style frames and music before we animate.</p></li><li><h3>Edit and grade</h3><p>A full cut to watch and comment on.</p></li><li><h3>Every version</h3><p>Wide, square and tall files, handed to you.</p></li></ol></div>
+  <div class="qa"><details><summary>What do you need from us to make a launch video?</summary><p>Access to the product (or screenshots), your key message and any brand assets. We write the script and storyboard for your approval before production starts.</p></details><details><summary>How long does a launch video take?</summary><p>Usually 1–3 weeks from approved script, depending on length and how much animation it needs.</p></details><details><summary>Can you deliver versions for social media?</summary><p>Yes — vertical, square and widescreen cuts can be included in the scope.</p></details><details><summary>Who owns the final video?</summary><p>You do. Once the project is paid in full, the final files are yours.</p></details></div>
+</section>
 
-  <section class="block contact" id="contact">
-    <h2>Tell us what you're building</h2>
-    <p class="lede">Send a few lines about your project — you'll get a reply with questions or a written quote.</p>
-    <div class="ctas">
-      <a class="btn primary" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%27d%20like%20to%20talk%20about%20a%20launch%20video%20/%20motion%20design." target="_blank" rel="noopener noreferrer">WhatsApp +91 73475 00770</a>
-      <a class="btn" href="mailto:hello@bazozo.in?subject=Project%20enquiry%3A%20Product%20launch%20videos%20%26%20motion%20design">hello@bazozo.in</a>
-    </div>
-  </section>
+<section class="contact" id="contact" data-what="a launch film" aria-labelledby="ctTitle">
+  <h2 id="ctTitle">What are you launching?</h2>
+  <div class="brief">
+    <fieldset><legend>It is for</legend><div class="pick" data-group="kind"><button type="button" data-v="A software product">A software product</button><button type="button" data-v="An app">An app</button><button type="button" data-v="A property or place">A property or place</button><button type="button" data-v="A physical product">A physical product</button><button type="button" data-v="An event">An event</button><button type="button" data-v="Something else">Something else</button></div></fieldset>
+    <fieldset><legend>It should be live</legend><div class="pick" data-group="when"><button type="button" data-v="As soon as possible">As soon as possible</button><button type="button" data-v="Within a month">Within a month</button><button type="button" data-v="In 1 to 3 months">In 1 to 3 months</button><button type="button" data-v="Flexible">I am flexible</button></div></fieldset>
+    <fieldset><legend>My budget is</legend><div class="pick" data-group="budget"><button type="button" data-v="Under ₹80k (about $1k)">Under ₹80k</button><button type="button" data-v="₹80k to ₹2.5L ($1k to $3k)">₹80k to ₹2.5L</button><button type="button" data-v="₹2.5L to ₹8L ($3k to $10k)">₹2.5L to ₹8L</button><button type="button" data-v="Over ₹8L ($10k+)">Over ₹8L</button><button type="button" data-v="Not sure yet">Not sure yet</button></div></fieldset>
+    <div class="cta"><a id="sendWa" class="btn btn-accent" href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a><a id="sendMail" class="btn btn-line" href="mailto:hello@bazozo.in">Send by email</a></div>
+    <p class="note">Your answers write the message. You can edit it before sending.</p>
+  </div>
+</section>
 </main>
 
-<footer class="svc-foot">
-  <div class="more"><b>More services:</b> <a href="chrome-extension-development.html">Chrome extension development</a><a href="mobile-app-development.html">iOS & Android app development</a><a href="wordpress-plugin-development.html">Custom WordPress plugin development</a><a href="insights/index.html">Insights &amp; guides</a></div>
-  <div class="base"><span>&copy; 2026 Bazozo Studio</span><span><a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="index.html">Home</a></span></div>
+<footer class="foot">
+  <p class="foot-word" aria-hidden="true">bazozo<i></i></p>
+  <div class="foot-grid">
+    <nav aria-label="Studio"><a href="index.html#work">Work</a><a href="chrome-extension-development.html">Chrome extensions</a><a href="mobile-app-development.html">Mobile apps</a><a href="wordpress-plugin-development.html">WordPress plugins</a><a href="launch-video-production.html">Launch videos</a><a href="insights/index.html">Insights and guides</a></nav>
+    <nav aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="disclaimer.html">Disclaimer</a><a href="refund-policy.html">Refund and Return Policy</a></nav>
+    <nav aria-label="Contact"><a href="mailto:hello@bazozo.in">hello@bazozo.in</a><a href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">+91 73475 00770</a><a href="https://www.instagram.com/bazozo.in/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+  </div>
+  <p class="legal">© <span id="year">2026</span> Bazozo Studio, India. Working worldwide.</p>
 </footer>
-<a class="wa-float" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%27d%20like%20to%20talk%20about%20a%20launch%20video%20/%20motion%20design." target="_blank" rel="noopener noreferrer" aria-label="Message Bazozo on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.45 15.05L2.5 21.5l4.57-1.07A9.9 9.9 0 1 0 12.04 2zm4.5 11.96c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.7 2.7 0 0 0-.85 2.02 4.7 4.7 0 0 0 .99 2.5 10.8 10.8 0 0 0 4.14 3.66c1.54.66 2.14.72 2.91.6.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg><span>WhatsApp</span></a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
+<script src="core.js?v=2" defer></script>
+<script src="svc.js?v=1" defer></script>
 </body>
 </html>

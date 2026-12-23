@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Custom WordPress Plugin Development — Bazozo Studio</title>
 <meta name="description" content="Custom WordPress and WooCommerce plugin development: booking, forms, memberships, speed and SEO tools, built for the current WordPress release. 16 live demos.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#FF5A1F">
 <link rel="canonical" href="https://bazozo.in/wordpress-plugin-development.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
@@ -20,9 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="service.css">
-<script src="theme.js"></script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="preload" as="image" href="images/film/piece/f001.webp" media="(min-aspect-ratio: 85/100)">
+<link rel="preload" as="image" href="images/film/piece-m/f001.webp" media="(max-aspect-ratio: 85/100)">
+<link rel="stylesheet" href="film.css?v=5">
+<link rel="stylesheet" href="svc.css?v=1">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -34,7 +38,7 @@
    "name": "Custom WordPress Plugin Development — Bazozo Studio",
    "description": "Custom WordPress and WooCommerce plugin development: booking, forms, memberships, speed and SEO tools, built for the current WordPress release. 16 live demos.",
    "inLanguage": "en",
-   "dateModified": "2026-11-19",
+   "dateModified": "2026-12-23",
    "isPartOf": {
     "@id": "https://bazozo.in/#website"
    }
@@ -116,99 +120,97 @@
 }
 </script>
 </head>
-<body>
-<header class="svc-nav">
-  <a class="brand" href="index.html" aria-label="Bazozo home">bazozo<span>.</span></a>
-  <nav aria-label="Primary"><a href="index.html#work">Work</a><a href="index.html#services">Services</a><a href="index.html#faq">FAQ</a></nav>
-  <a class="cta" href="#contact">Start a project <i aria-hidden="true">&rarr;</i></a>
-  <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light / dark mode"><span aria-hidden="true">◐</span></button>
+<body class="svc" data-film="piece" data-over="0" style="--stage:#FF5A1F;--stage-ink:#17130D">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a href="index.html" class="logo" aria-label="Bazozo home">bazozo<i aria-hidden="true"></i></a>
+  <nav class="nav-links" aria-label="Main"><a href="#build">What we build</a><a href="#demos">Live demos</a><a href="#faq">Questions</a><a href="index.html">Home</a></nav>
+  <a href="#contact" class="btn btn-ink btn-s">Start a project</a>
+  <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<div class="menu" id="menu" hidden><nav aria-label="Mobile"><a href="#build">What we build</a><a href="#demos">Live demos</a><a href="#faq">Questions</a><a href="index.html">Home</a><a href="#contact">Start a project</a></nav></div>
 
-<main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Bazozo</a> <span aria-hidden="true">/</span> <span>Custom WordPress plugin development</span></nav>
-  <section class="hero">
-    <p class="kicker">Bazozo Studio · India · Remote worldwide</p>
-    <h1>Custom WordPress plugin development</h1>
-    <p class="answer">Bazozo Studio builds custom WordPress and WooCommerce plugins — dashboard tools that look like they belong in WordPress, follow its coding standards, and keep working as WordPress updates. Every plugin is written for your exact workflow and handed over with full source code.</p>
-    <div class="ctas">
-      <a class="btn primary" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%27d%20like%20to%20talk%20about%20a%20WordPress%20/%20WooCommerce%20plugin." target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
-      <a class="btn" href="#demos">See 16 live demos &darr;</a>
+<main id="main">
+<section class="track hero stage" id="hero" aria-labelledby="heroTitle">
+  <div class="pin">
+    <canvas class="film" id="film" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1 id="heroTitle"><small>Custom WordPress plugin development</small> <span>Your site is</span> <span>missing a piece.</span></h1>
+      <p>We build the WordPress or WooCommerce plugin that fits your exact way of working.</p>
+      <div class="cta"><a href="#contact" class="btn btn-main">Start a project</a><a href="#demos" class="btn btn-alt">See 16 live demos</a></div>
     </div>
-    <ul class="facts">
-      <li><b>16</b><span>live interactive demos</span></li>
-      <li><b>1</b><span>written quote before work starts</span></li>
-      <li><b>100%</b><span>code ownership on final payment</span></li>
-    </ul>
-  </section>
+    <p class="hint" aria-hidden="true">Scroll</p>
+    <div class="film-cap side" id="cap"><h2>It clicks in. <br>It looks like yours.</h2><p>Bookings, payments or member areas, in your own design and run from your own dashboard.</p><a class="btn btn-ink" href="demo/wordpress/bookingdesk.html">Try BookingDesk</a></div>
+  </div>
+</section>
 
-  <section class="block">
-    <h2>What we build</h2>
-    <div class="grid">
-      <div class="card"><h3>Custom plugins for your site</h3><p>Booking, forms, memberships, galleries, directories and integrations built around how your business actually works.</p></div>
-      <div class="card"><h3>WooCommerce extensions</h3><p>Checkout, product, shipping and payment customisations without slowing the store down.</p></div>
-      <div class="card"><h3>Speed &amp; SEO tools</h3><p>Caching, asset clean-up, redirects and structured data handled inside the dashboard.</p></div>
-      <div class="card"><h3>Rescue &amp; update old plugins</h3><p>Bring an abandoned or outdated plugin up to date with the current WordPress and PHP versions.</p></div>
-      <div class="card"><h3>WordPress.org release</h3><p>Readme, assets, review requirements and SVN release if you want to publish it.</p></div>
-    </div>
-  </section>
+<section class="blk switch" id="pieces" aria-labelledby="swT">
+  <h2 class="h-big" id="swT">Switch it on.</h2>
+  <div class="sw-grid">
+    <div class="tog" role="group" aria-label="Plugins for the sample site"><button type="button" aria-pressed="true" data-t="book"><span>Table booking</span><i></i></button><button type="button" aria-pressed="false" data-t="rev"><span>Guest reviews</span><i></i></button><button type="button" aria-pressed="false" data-t="gift"><span>Gift cards</span><i></i></button><button type="button" aria-pressed="false" data-t="mem"><span>Members only page</span><i></i></button><p>A sample site. Each switch is one plugin.</p></div>
+    <div class="mock" aria-hidden="true"><div class="mk-top"><b>Salt &amp; Cedar</b><span data-p="mem">Sign in</span></div>
+      <div class="mk-hero"><p>Dinner by the harbour</p><div class="mk-book on" data-p="book"><b>Friday, 2 guests</b><span>18:15</span><span class="sel">19:45</span><span>21:00</span></div></div>
+      <div class="mk-row"><div>Tasting menu<small>Seven courses</small></div><div data-p="rev">A guest wrote<small>“The dessert alone.” Sample text</small></div><div data-p="gift">Gift card<small>₹2,500, sent by email</small></div><div data-p="mem">Cellar club<small>Members see this first</small></div></div></div>
+  </div></section>
 
-  <section class="block">
-    <h2>How a project runs</h2>
-    <ol class="steps">
-      <li><b>Scope &amp; written quote</b><span>A short call, then a written quote with scope, milestones and timeline — before any work starts.</span></li>
-      <li><b>Design &amp; prototype</b><span>You see and approve how it looks and works before it is built.</span></li>
-      <li><b>Build &amp; test</b><span>Built on real devices and current platform versions, with progress at every milestone.</span></li>
-      <li><b>Launch &amp; handover</b><span>Release, documentation and full source code handed to you.</span></li>
-    </ol>
-  </section>
+<section class="blk" id="build" aria-labelledby="whT"><h2 class="h-big" id="whT">What we build.</h2><p class="answer">Bazozo Studio builds custom WordPress and WooCommerce plugins, dashboard tools that look like they belong in WordPress, follow its coding standards, and keep working as WordPress updates. Every plugin is written for your exact workflow and handed over with full source code.</p><ul class="what tiles"><li><h3>Plugins for your site</h3><p>Booking, forms, memberships, galleries, directories and links to your other systems.</p></li><li><h3>WooCommerce extensions</h3><p>Checkout, product, shipping and payment changes that keep the store quick.</p></li><li><h3>Speed and SEO</h3><p>Caching, clean-up, redirects and structured data, handled inside the dashboard.</p></li><li><h3>Plugin rescue</h3><p>An old or abandoned plugin, brought up to date with current WordPress and PHP.</p></li><li><h3>WordPress.org release</h3><p>Readme, assets, review rules and release, if you want to publish it.</p></li></ul></section>
 
-  <section class="block" id="demos">
-    <h2>Live demos you can try now</h2>
-    <p class="lede">Working, interactive builds made by Bazozo Studio to show what we ship in this discipline. Brands inside them are fictional.</p>
-    <div class="demos">
-      <a class="demo" href="demo/wordpress/galleryloom.html"><span class="demo-k">WordPress plugin</span><b>GalleryLoom</b><span class="demo-d">Block theme and Gutenberg block suite with a live style customizer.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/speedtrimwp.html"><span class="demo-k">WordPress plugin</span><b>SpeedTrim WP</b><span class="demo-d">WooCommerce speed and checkout booster: Core Web Vitals from 48 to 99.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/cacherunner.html"><span class="demo-k">WordPress plugin</span><b>CacheRunner</b><span class="demo-d">Full-page and object caching for faster load times.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/bookingdesk.html"><span class="demo-k">WordPress plugin</span><b>BookingDesk</b><span class="demo-d">Appointment and resource booking calendar system.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/mailbridge.html"><span class="demo-k">WordPress plugin</span><b>MailBridge</b><span class="demo-d">Connects WordPress forms to major email platforms.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/membershipgate.html"><span class="demo-k">WordPress plugin</span><b>MembershipGate</b><span class="demo-d">Paywalled content with tiered membership access.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/backupvault.html"><span class="demo-k">WordPress plugin</span><b>BackupVault</b><span class="demo-d">Scheduled, incremental site backups to cloud storage.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/commentguard.html"><span class="demo-k">WordPress plugin</span><b>CommentGuard</b><span class="demo-d">Spam filtering with a clean comment moderation queue.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/multilangbridge.html"><span class="demo-k">WordPress plugin</span><b>MultiLang Bridge</b><span class="demo-d">Page-level translation and language switching.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/swiftformbuilder.html"><span class="demo-k">WordPress plugin</span><b>SwiftForm Builder</b><span class="demo-d">Drag-and-drop form builder with conditional logic.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/reviewstack.html"><span class="demo-k">WordPress plugin</span><b>ReviewStack</b><span class="demo-d">Collects and displays structured, filterable product reviews.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/seopilot.html"><span class="demo-k">WordPress plugin</span><b>SeoPilot</b><span class="demo-d">On-page SEO scoring with clear, actionable fixes.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/popupcraft.html"><span class="demo-k">WordPress plugin</span><b>PopupCraft</b><span class="demo-d">Timed and scroll-triggered popups and promo banners.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/tableforge.html"><span class="demo-k">WordPress plugin</span><b>TableForge</b><span class="demo-d">Sortable, filterable data tables from CSV or Sheets.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/shopsync.html"><span class="demo-k">WordPress plugin</span><b>ShopSync</b><span class="demo-d">Syncs WooCommerce inventory across marketplaces.</span><span class="demo-go">Open live demo →</span></a>
-      <a class="demo" href="demo/wordpress/redirectmap.html"><span class="demo-k">WordPress plugin</span><b>RedirectMap</b><span class="demo-d">Bulk 404 detection and redirect management dashboard.</span><span class="demo-go">Open live demo →</span></a>
-    </div>
-  </section>
+<section class="blk demos-s" id="demos" aria-labelledby="dmT">
+  <h2 class="h-big" id="dmT">16 plugins. Open the dashboards.</h2>
+  <p class="dm-note">Working demos made by Bazozo. The brands inside them are fictional.</p>
+  
+  <div class="grid" id="demoGrid" data-first="16">
+    <a class="card" data-kind="wordpress" href="demo/wordpress/galleryloom.html"><div class="shot"><img src="images/preview/wordpress/galleryloom.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>GalleryLoom</h3><p>Block theme and Gutenberg block suite with a live style customizer.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/speedtrimwp.html"><div class="shot"><img src="images/preview/wordpress/speedtrimwp.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>SpeedTrim WP</h3><p>WooCommerce speed and checkout booster: Core Web Vitals from 48 to 99.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/cacherunner.html"><div class="shot"><img src="images/preview/wordpress/cacherunner.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>CacheRunner</h3><p>Full-page and object caching for faster load times.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/bookingdesk.html"><div class="shot"><img src="images/preview/wordpress/bookingdesk.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>BookingDesk</h3><p>Appointment and resource booking calendar system.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/mailbridge.html"><div class="shot"><img src="images/preview/wordpress/mailbridge.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>MailBridge</h3><p>Connects WordPress forms to major email platforms.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/membershipgate.html"><div class="shot"><img src="images/preview/wordpress/membershipgate.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>MembershipGate</h3><p>Paywalled content with tiered membership access.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/backupvault.html"><div class="shot"><img src="images/preview/wordpress/backupvault.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>BackupVault</h3><p>Scheduled, incremental site backups to cloud storage.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/commentguard.html"><div class="shot"><img src="images/preview/wordpress/commentguard.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>CommentGuard</h3><p>Spam filtering with a clean comment moderation queue.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/multilangbridge.html"><div class="shot"><img src="images/preview/wordpress/multilangbridge.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>MultiLang Bridge</h3><p>Page-level translation and language switching.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/swiftformbuilder.html"><div class="shot"><img src="images/preview/wordpress/swiftformbuilder.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>SwiftForm Builder</h3><p>Drag-and-drop form builder with conditional logic.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/reviewstack.html"><div class="shot"><img src="images/preview/wordpress/reviewstack.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ReviewStack</h3><p>Collects and displays structured, filterable product reviews.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/seopilot.html"><div class="shot"><img src="images/preview/wordpress/seopilot.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>SeoPilot</h3><p>On-page SEO scoring with clear, actionable fixes.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/popupcraft.html"><div class="shot"><img src="images/preview/wordpress/popupcraft.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>PopupCraft</h3><p>Timed and scroll-triggered popups and promo banners.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/tableforge.html"><div class="shot"><img src="images/preview/wordpress/tableforge.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>TableForge</h3><p>Sortable, filterable data tables from CSV or Sheets.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/shopsync.html"><div class="shot"><img src="images/preview/wordpress/shopsync.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>ShopSync</h3><p>Syncs WooCommerce inventory across marketplaces.</p></a>
+    <a class="card" data-kind="wordpress" href="demo/wordpress/redirectmap.html"><div class="shot"><img src="images/preview/wordpress/redirectmap.webp" alt="" width="640" height="1000" loading="lazy" decoding="async"></div><h3>RedirectMap</h3><p>Bulk 404 detection and redirect management dashboard.</p></a>
+  </div>
+  <p class="more" id="moreBox" hidden><button type="button" class="btn btn-ink" id="moreBtn">Show all 16</button></p>
+</section>
 
-  <section class="block">
-    <h2>Questions</h2>
-    <div class="faq">
-      <details><summary>Can you update a plugin that stopped working with new WordPress versions?</summary><p>Yes. We audit it, update deprecated functions for current WordPress and PHP, fix security issues and test it before handing it back.</p></details>
-      <details><summary>Will a custom plugin slow my site down?</summary><p>It shouldn’t. Plugins are built to load only what they need on the pages that need it, and we test page speed before and after.</p></details>
-      <details><summary>Can you build WooCommerce customisations?</summary><p>Yes — checkout fields, product options, shipping and payment rules, and integrations with your other systems.</p></details>
-      <details><summary>Who owns the plugin code?</summary><p>You do. Once the project is paid in full, the code is yours to use, change or publish.</p></details>
-    </div>
-  </section>
+<section class="how blk-how" id="faq" aria-labelledby="hwTitle">
+  <div><h2 class="h-big" id="hwTitle">No surprises.</h2><ol class="steps"><li><h3>Scope and written quote</h3><p>A short call, then a quote with scope, milestones and dates. Nothing starts before you agree.</p></li><li><h3>Design you can approve</h3><p>You see how it looks and works before it is built.</p></li><li><h3>Build and test</h3><p>Tested on real devices and current versions, with progress shown at every milestone.</p></li><li><h3>Launch and handover</h3><p>Release, instructions and the full source, handed to you.</p></li></ol></div>
+  <div class="qa"><details><summary>Can you update a plugin that stopped working with new WordPress versions?</summary><p>Yes. We audit it, update deprecated functions for current WordPress and PHP, fix security issues and test it before handing it back.</p></details><details><summary>Will a custom plugin slow my site down?</summary><p>It shouldn’t. Plugins are built to load only what they need on the pages that need it, and we test page speed before and after.</p></details><details><summary>Can you build WooCommerce customisations?</summary><p>Yes — checkout fields, product options, shipping and payment rules, and integrations with your other systems.</p></details><details><summary>Who owns the plugin code?</summary><p>You do. Once the project is paid in full, the code is yours to use, change or publish.</p></details></div>
+</section>
 
-  <section class="block contact" id="contact">
-    <h2>Tell us what you're building</h2>
-    <p class="lede">Send a few lines about your project — you'll get a reply with questions or a written quote.</p>
-    <div class="ctas">
-      <a class="btn primary" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%27d%20like%20to%20talk%20about%20a%20WordPress%20/%20WooCommerce%20plugin." target="_blank" rel="noopener noreferrer">WhatsApp +91 73475 00770</a>
-      <a class="btn" href="mailto:hello@bazozo.in?subject=Project%20enquiry%3A%20Custom%20WordPress%20plugin%20development">hello@bazozo.in</a>
-    </div>
-  </section>
+<section class="contact" id="contact" data-what="a WordPress plugin" aria-labelledby="ctTitle">
+  <h2 id="ctTitle">What is missing?</h2>
+  <div class="brief">
+    <fieldset><legend>I need</legend><div class="pick" data-group="kind"><button type="button" data-v="Bookings">Bookings</button><button type="button" data-v="WooCommerce change">WooCommerce change</button><button type="button" data-v="Members or paywall">Members or paywall</button><button type="button" data-v="Fix an old plugin">Fix an old plugin</button><button type="button" data-v="Make my site faster">Make my site faster</button><button type="button" data-v="Something else">Something else</button></div></fieldset>
+    <fieldset><legend>It should be live</legend><div class="pick" data-group="when"><button type="button" data-v="As soon as possible">As soon as possible</button><button type="button" data-v="Within a month">Within a month</button><button type="button" data-v="In 1 to 3 months">In 1 to 3 months</button><button type="button" data-v="Flexible">I am flexible</button></div></fieldset>
+    <fieldset><legend>My budget is</legend><div class="pick" data-group="budget"><button type="button" data-v="Under ₹80k (about $1k)">Under ₹80k</button><button type="button" data-v="₹80k to ₹2.5L ($1k to $3k)">₹80k to ₹2.5L</button><button type="button" data-v="₹2.5L to ₹8L ($3k to $10k)">₹2.5L to ₹8L</button><button type="button" data-v="Over ₹8L ($10k+)">Over ₹8L</button><button type="button" data-v="Not sure yet">Not sure yet</button></div></fieldset>
+    <div class="cta"><a id="sendWa" class="btn btn-accent" href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a><a id="sendMail" class="btn btn-line" href="mailto:hello@bazozo.in">Send by email</a></div>
+    <p class="note">Your answers write the message. You can edit it before sending.</p>
+  </div>
+</section>
 </main>
 
-<footer class="svc-foot">
-  <div class="more"><b>More services:</b> <a href="chrome-extension-development.html">Chrome extension development</a><a href="mobile-app-development.html">iOS & Android app development</a><a href="launch-video-production.html">Product launch videos & motion design</a><a href="insights/index.html">Insights &amp; guides</a></div>
-  <div class="base"><span>&copy; 2026 Bazozo Studio</span><span><a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="index.html">Home</a></span></div>
+<footer class="foot">
+  <p class="foot-word" aria-hidden="true">bazozo<i></i></p>
+  <div class="foot-grid">
+    <nav aria-label="Studio"><a href="index.html#work">Work</a><a href="chrome-extension-development.html">Chrome extensions</a><a href="mobile-app-development.html">Mobile apps</a><a href="wordpress-plugin-development.html">WordPress plugins</a><a href="launch-video-production.html">Launch videos</a><a href="insights/index.html">Insights and guides</a></nav>
+    <nav aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="disclaimer.html">Disclaimer</a><a href="refund-policy.html">Refund and Return Policy</a></nav>
+    <nav aria-label="Contact"><a href="mailto:hello@bazozo.in">hello@bazozo.in</a><a href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">+91 73475 00770</a><a href="https://www.instagram.com/bazozo.in/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+  </div>
+  <p class="legal">© <span id="year">2026</span> Bazozo Studio, India. Working worldwide.</p>
 </footer>
-<a class="wa-float" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%27d%20like%20to%20talk%20about%20a%20WordPress%20/%20WooCommerce%20plugin." target="_blank" rel="noopener noreferrer" aria-label="Message Bazozo on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.45 15.05L2.5 21.5l4.57-1.07A9.9 9.9 0 1 0 12.04 2zm4.5 11.96c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.7 2.7 0 0 0-.85 2.02 4.7 4.7 0 0 0 .99 2.5 10.8 10.8 0 0 0 4.14 3.66c1.54.66 2.14.72 2.91.6.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg><span>WhatsApp</span></a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
+<script src="core.js?v=2" defer></script>
+<script src="svc.js?v=1" defer></script>
 </body>
 </html>
