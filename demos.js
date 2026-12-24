@@ -56,8 +56,10 @@ function shapeHTML(shape, project, meta){
 function wireShape(shape){
   const root = document.getElementById('demoBody');
   root.querySelectorAll('[data-switch]').forEach(sw => {
+    const state = () => sw.setAttribute('aria-checked', String(sw.classList.contains('on')));
+    sw.setAttribute('role', 'switch'); sw.setAttribute('aria-label', sw.previousElementSibling?.textContent || 'Switch'); state();
     sw.addEventListener('click', () => {
-      sw.classList.toggle('on');
+      sw.classList.toggle('on'); state();
       const status = root.querySelector('[data-status]');
       if(status){
         const total = root.querySelectorAll('[data-switch]').length;

@@ -82,7 +82,8 @@
     else { Object.assign(E, { x1, y1, x2, y2 }); drawCurve(); }
   }));
   $('#copyBtn').addEventListener('click', async e => {
-    try { await navigator.clipboard.writeText($('#bez').textContent); e.currentTarget.textContent = 'Copied'; } catch (_) { e.currentTarget.textContent = 'Blocked'; }
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText($('#bez').textContent); b.textContent = 'Copied'; } catch (_) { b.textContent = 'Blocked'; }
     setTimeout(() => { $('#copyBtn').textContent = 'Copy'; }, 1200);
   });
   const durIn = $('#dur');

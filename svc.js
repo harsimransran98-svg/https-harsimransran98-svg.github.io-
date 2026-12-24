@@ -11,9 +11,13 @@ film.load(.2);
 let pts = null; if (names.length && !portrait()) fetch(`images/film/${page}/pts.json`).then(r => r.json()).then(j => { pts = j; draw(last); }).catch(() => {});
 /* start and end of the film and of the caption, as shares of the scroll */
 const T = { sweep: [.05, .82, .7], lineup: [.05, .8, .62], piece: [.05, .84, .72], reel: [.04, .78, .84], tower: [.04, .84, .74] }[page]; let last = 0;
+/* phones: share of the frame where the object starts (opening) and ends (closing), and its top at the end */
+const ED = { sweep: [.566, .533, .06], lineup: [.623, .741, .234], piece: [.509, .588, .253], tower: [.634, .633, .151] }[page]; let gap = [0, 0];
+const room = () => { gap = ED && portrait() ? [clamp(copy.offsetTop + copy.offsetHeight + 16 - film.y(ED[0]), 0, 130), clamp(film.y(ED[1]) + 16 - cap.offsetTop, 0, Math.max(0, film.y(ED[2]) - 14))] : [0, 0]; draw(last); };
 function draw(p) {
   last = p; const k = seg(p, .05, .13), c = seg(p, T[2], T[2] + .08);
   if (!still) { show(copy, 1 - k, -60 * k, 14 * k); hint.style.opacity = 1 - seg(p, .01, .04); }
+  film.shift(gap[0] * (1 - io(seg(p, .05, .22))) - (still ? 0 : gap[1] * io(seg(p, T[2] - .14, T[2] + .04))));
   film.at(seg(p, T[0], T[1])); if (page === 'lineup') film.c.style.transform = portrait() ? 'none' : `scale(${lerp(.85, 1, io(seg(p, .05, .25))).toFixed(4)})`; if (!still) show(cap, c, 46 * (1 - out(c)), 10 * (1 - c));
   if (vid) film.c.style.opacity = lerp(.4, 1, k).toFixed(2);
   if (vid) { const on = p >= T[1] + .005; if (on && !vid.src) vid.src = vid.dataset.film; if (on) vid.play().catch(() => {}); else { vid.pause(); if (vid.src) vid.currentTime = 0; } vid.style.opacity = on && vid.readyState >= 2 ? 1 : 0; pin.style.setProperty('--shade', c.toFixed(2)); }
@@ -21,6 +25,7 @@ function draw(p) {
   over.hero = dark && p < 1 ? 1 : 0;
 }
 vid?.addEventListener('loadeddata', () => draw(last));
+room(); addEventListener('resize', room); document.fonts?.ready.then(room);
 if (still) { draw(0); over.hero = dark ? 1 : 0; }
 else ScrollTrigger.create({ trigger: '#hero', start: 'top top', end: 'bottom bottom', onUpdate: t => { draw(t.progress); navState(); }, onRefresh: t => { draw(t.progress); navState(); }, onLeave: () => { over.hero = 0; navState(); } });
 if (still) addEventListener('scroll', () => { over.hero = dark && scrollY < innerHeight * .8 ? 1 : 0; navState(); }, { passive: true });

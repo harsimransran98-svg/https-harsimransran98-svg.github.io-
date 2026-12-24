@@ -111,7 +111,7 @@
       if (G) G.fromTo(segs[i], { attr: { 'stroke-width': 14 } }, { attr: { 'stroke-width': 8 }, duration: .6 }); }
     function paintMap() { segs.forEach((l, i) => { l.style.stroke = segCol(delay[i]); l.setAttribute('aria-label', M.stops[i] + ' to ' + M.stops[i + 1] + ', ' + (delay[i] < 2 ? 'on time' : Math.round(delay[i]) + ' minutes late')); }); }
     let lt = performance.now();
-    function animTrams(now) { const dt = (now - lt) / 1000; lt = now; trams.forEach(t => { const seg = Math.min(segs.length - 1, Math.floor(t.p * segs.length)), slow = 1 / (1 + delay[seg] * .25); t.p = (t.p + dt * .025 * slow) % 1;
+    function animTrams(now) { const dt = Math.max(0, now - lt) / 1000; lt = now; trams.forEach(t => { const seg = Math.min(segs.length - 1, Math.floor(t.p * segs.length)), slow = 1 / (1 + delay[seg] * .25); t.p = (t.p + dt * .025 * slow) % 1;
       const f = t.p * segs.length - seg, L = segs[seg].getTotalLength(), q = segs[seg].getPointAtLength(f * L); t.el.setAttribute('cx', q.x.toFixed(1)); t.el.setAttribute('cy', q.y.toFixed(1)); });
       if (!reduced) requestAnimationFrame(animTrams); }
 

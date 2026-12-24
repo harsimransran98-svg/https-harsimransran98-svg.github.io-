@@ -18,7 +18,7 @@ $('#year').textContent = String(new Date().getFullYear());
 let lenis = null;
 if (!still && typeof Lenis !== 'undefined') { lenis = new Lenis({ lerp: .1 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
 const burger = $('#burger'), menu = $('#menu'); let open = false;
-function setMenu(v) { if (open === v) return; open = v; burger.setAttribute('aria-expanded', String(v)); burger.setAttribute('aria-label', v ? 'Close menu' : 'Open menu'); if (v) { menu.hidden = false; menu.getBoundingClientRect(); menu.classList.add('open'); lenis?.stop(); burger.closest('.nav').classList.remove('over'); } else { menu.classList.remove('open'); lenis?.start(); setTimeout(() => { if (!open) menu.hidden = true; }, 700); navState(); } }
+function setMenu(v) { if (open === v) return; open = v; $$('main, .foot').forEach(x => { x.inert = v; }); burger.setAttribute('aria-expanded', String(v)); burger.setAttribute('aria-label', v ? 'Close menu' : 'Open menu'); if (v) { menu.hidden = false; menu.getBoundingClientRect(); menu.classList.add('open'); lenis?.stop(); burger.closest('.nav').classList.remove('over'); } else { menu.classList.remove('open'); lenis?.start(); setTimeout(() => { if (!open) menu.hidden = true; }, 700); navState(); } }
 burger.addEventListener('click', () => setMenu(!open)); addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = $(a.getAttribute('href')); if (!t) return; e.preventDefault(); setMenu(false); if (a.getAttribute('href') === '#top') { lenis ? lenis.scrollTo(0) : scrollTo(0, 0); return; } lenis ? lenis.scrollTo(t, { offset: 0, duration: 1.4 }) : t.scrollIntoView(); }));
 $$('.btn').forEach(b => b.addEventListener('pointerenter', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', e.clientX - r.left + 'px'); b.style.setProperty('--y', e.clientY - r.top + 'px'); }));
@@ -59,9 +59,14 @@ class Film {
   fit() { const r = this.c.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 1.75); this.W = this.c.clientWidth || r.width; this.H = this.c.clientHeight || r.height; this.c.width = Math.round(this.W * k); this.c.height = Math.round(this.H * k); this.last = -1; this.draw(); }
   at(p) { const i = Math.round(clamp(p) * (this.d.n - 1)); if (i !== this.want || this.last < 0) { this.want = i; this.draw(); this.pump(); } }
   draw() { let i = -1, gap = Infinity; this.bm.forEach((_, j) => { const g = Math.abs(j - this.want); if (g < gap) { i = j; gap = g; } }); if (i < 0 || i === this.last) return; this.last = i; const im = this.bm.get(i), w = this.c.width, h = this.c.height, s = Math.max(w / im.width, h / im.height), iw = im.width * s, ih = im.height * s; this.x.clearRect(0, 0, w, h); this.x.imageSmoothingQuality = 'high'; this.x.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih); this.onframe?.(); }
+  /* phones: where a height in the 9:16 frame lands on screen, and a small move up or down so the picture clears the text */
+  y(f) { const ih = Math.max(this.H, this.W * 16 / 9); return this.c.offsetTop + (this.H - ih) / 2 + f * ih; }
+  shift(y) { this.c.style.translate = Math.abs(y) > .4 ? `0 ${y.toFixed(1)}px` : ''; }
   /* a point given in frame fractions, in css pixels */
   pt(fx, fy) { const im = this.bm.get(this.last); if (!im) return null; const s = Math.max(this.W / im.width, this.H / im.height), iw = im.width * s, ih = im.height * s; return [this.c.offsetLeft + (this.W - iw) / 2 + fx * iw, this.c.offsetTop + (this.H - ih) / 2 + fy * ih]; }
 }
+/* project search: whole word for short words first (car, not card), then the start of words */
+const finder = (q, texts) => { const ws = q.toLowerCase().split(/\s+/).filter(Boolean).map(w => w.length > 3 ? w.replace(/s$/, '') : w); let hit = []; for (const exact of [true, false]) { const r = ws.map(w => new RegExp('(^|[^a-z0-9])' + w.replace(/[^a-z0-9]/g, m => (/[\w\s]/.test(m) ? '' : '\\') + m) + (exact && w.length < 4 ? 's?([^a-z0-9]|$)' : ''))); hit = texts.map(t => r.every(x => x.test(t))); if (hit.some(Boolean)) break; } return hit; };
 const near = (el, fn, m = '150% 0px') => { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el); };
 const show = (el, o, y = 0, blur = 0) => { el.style.opacity = o.toFixed(3); el.style.visibility = o < .01 ? 'hidden' : 'visible'; el.style.transform = y ? `translate3d(0,${y.toFixed(1)}px,0)` : 'none'; el.style.filter = blur > .1 ? `blur(${blur.toFixed(1)}px)` : 'none'; };
 if (!still) {
@@ -95,5 +100,5 @@ $$('.pick').forEach(g => $$('button', g).forEach(b => { b.setAttribute('aria-pre
 })();
 if ($('#sendWa')) write();
 $('#teardown')?.addEventListener('submit', e => { e.preventDefault(); const raw = $('#tdUrl').value.trim(); let u = null; try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw); if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(u.hostname)) u = null; } catch { u = null; } $('#tdErr').hidden = !!u; if (u) window.open('https://wa.me/917347500770?text=' + encodeURIComponent(`Hi Bazozo, I'd like the free website review for ${u.hostname}.`), '_blank', 'noopener'); });
-return { $, $$, mk, clamp, seg, lerp, io, out, reduce, fine, hasG, still, lenis, over, navState, portrait, Film, moved, near, show };
+return { $, $$, mk, clamp, seg, lerp, io, out, reduce, fine, hasG, still, lenis, over, navState, portrait, Film, moved, near, finder, show };
 })();

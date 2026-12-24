@@ -2,7 +2,7 @@
    The ?topic= value is cleaned and only ever set with textContent, never innerHTML. */
 (() => {
 'use strict';
-const { $, $$, clamp, reduce, hasG, still, over, navState, Film } = BZ;
+const { $, $$, clamp, reduce, hasG, still, over, navState, Film, finder } = BZ;
 const dark = document.body.dataset.over === '1', top = $('.stage, .wall-hero');
 
 /* nav colour over the coloured opening, and the reading bar */
@@ -40,9 +40,9 @@ if ($('.wall')) {
   const cols = $$('.wall i'), sp = [22, -16, 26, -20], hero = $('.wall-hero'), bar2 = $('.lib-bar');
   const draw = t => cols.forEach((c, i) => { const h = c.offsetWidth * 1700 / 460, y = (t * sp[i] + scrollY * (i % 2 ? -.3 : .3)) % h; c.style.setProperty('--y', `${(y > 0 ? y - h : y).toFixed(1)}px`); });
   draw(9); if (!still && hasG) gsap.ticker.add(t => { if (scrollY < hero.offsetHeight) draw(t + 9); });
-  const lib = $('.lib'), none = $('#none'), tabsA = $$('.lib-tabs a'), S = $$('.lib section').map(s => ({ s, n: $('[data-n]', s), li: $$('li', s).map(l => ({ l, t: (l.textContent + ' ' + $('h2', s).textContent).toLowerCase() })) }));
+  const lib = $('.lib'), none = $('#none'), tabsA = $$('.lib-tabs a'), S = $$('.lib section').map(s => ({ s, n: $('[data-n]', s), li: $$('li', s).map(l => ({ l, t: ($$('b, .ds', l).map(x => x.textContent).join(' ') + ' ' + $('h2', s).textContent + ' ' + (l.dataset.k || '')).toLowerCase() })) }));
   const total = S.map(x => x.li.length), smooth = !still;
-  $('#find').addEventListener('input', e => { const q = e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(w => { const b = w.length > 3 ? w.replace(/s$/, '') : w, x = b.replace(/[^a-z0-9]/g, m => '\\' + m); return new RegExp('(^|[^a-z0-9])' + x + (w.length > 3 && b.length < 4 ? 's?([^a-z0-9]|$)' : '')); }); let all = 0; S.forEach((x, i) => { let k = 0; x.li.forEach(o => { const ok = q.every(w => w.test(o.t)); o.l.hidden = !ok; k += ok; }); x.s.hidden = !k; x.n.textContent = k; tabsA[i].hidden = !k; all += k; }); lib.classList.toggle('found', !!q.length); none.hidden = all > 0; none.textContent = all ? '' : 'Nothing with those words yet. Ask us and we will build it.'; if (scrollY > hero.offsetHeight) scrollTo({ top: hero.offsetHeight, behavior: 'instant' }); mark2(); });
+  $('#find').addEventListener('input', e => { const q = e.target.value.trim(), hit = q ? finder(q, S.flatMap(x => x.li.map(o => o.t))) : null; let all = 0, z = 0; S.forEach((x, i) => { let k = 0; x.li.forEach(o => { const ok = hit ? hit[z++] : true; o.l.hidden = !ok; k += ok; }); x.s.hidden = !k; x.n.textContent = k; tabsA[i].hidden = !k; all += k; }); lib.classList.toggle('found', !!q.length); none.hidden = all > 0; none.textContent = all ? '' : 'Nothing with those words yet. Ask us and we will build it.'; if (scrollY > hero.offsetHeight) scrollTo({ top: hero.offsetHeight, behavior: 'instant' }); mark2(); });
   let on = -1; const mark2 = () => { bar2.style.setProperty('--stuck', scrollY > hero.offsetHeight - 60 ? 1 : 0); let k = -1; S.forEach((x, i) => { if (!x.s.hidden && x.s.getBoundingClientRect().top < innerHeight * .4) k = i; }); if (k === on) return; on = k; tabsA.forEach((a, i) => { a.classList.toggle('on', i === k); i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); if (k >= 0) { const a = tabsA[k], p = a.parentNode; p.scrollTo({ left: a.offsetLeft - p.offsetLeft - 60, behavior: smooth ? 'smooth' : 'auto' }); } };
   addEventListener('scroll', mark2, { passive: true }); mark2();
   if (matchMedia('(hover:hover)').matches && !still) $$('.pv:not(.fit)').forEach(v => { const im = $('img', v); if (!im) return; const a = v.closest('a'); a.addEventListener('pointerenter', () => { const d = Math.max(0, im.clientHeight - v.clientHeight); im.style.transition = `transform ${clamp(d / 170, 1.5, 9)}s linear`; im.style.transform = `translateY(${-d}px)`; }); a.addEventListener('pointerleave', () => { im.style.transition = ''; im.style.transform = ''; }); });
