@@ -10,7 +10,7 @@ const film = new Film($('#film'), [{ dir: page, n: 56 }, { dir: `${page}-m`, n: 
 film.load(.2);
 let pts = null; if (names.length && !portrait()) fetch(`images/film/${page}/pts.json`).then(r => r.json()).then(j => { pts = j; draw(last); }).catch(() => {});
 /* start and end of the film and of the caption, as shares of the scroll */
-const T = { sweep: [.05, .82, .7], lineup: [.05, .8, .62], piece: [.05, .84, .72], reel: [.04, .78, .84] }[page]; let last = 0;
+const T = { sweep: [.05, .82, .7], lineup: [.05, .8, .62], piece: [.05, .84, .72], reel: [.04, .78, .84], tower: [.04, .84, .74] }[page]; let last = 0;
 function draw(p) {
   last = p; const k = seg(p, .05, .13), c = seg(p, T[2], T[2] + .08);
   if (!still) { show(copy, 1 - k, -60 * k, 14 * k); hint.style.opacity = 1 - seg(p, .01, .04); }
@@ -36,6 +36,19 @@ if (wa) {
 }
 /* WordPress: each switch adds one block to the sample site */
 $$('.tog button').forEach(b => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); $$(`.mock [data-p="${b.dataset.t}"]`).forEach(n => n.classList.toggle('on', on)); }));
+/* websites: a sample building where every window is a flat */
+const units = $('#units');
+if (units) {
+  const F = [], no = $('#flNo'), meta = $('#flMeta'), hold = $('#flHold'), beds = [2, 3, 4, 3, 2, 3], size = { 2: 1180, 3: 1640, 4: 2310 }, face = ['east', 'corner', 'sea', 'sea', 'corner', 'west']; let sel = null, want = 0;
+  for (let f = 14; f > 7; f--) for (let i = 0; i < 6; i++) F.push({ n: f * 100 + i + 1, b: beds[i], a: size[beds[i]] + (f - 8) * 5, v: face[i], s: (f * 5 + i * 3) % 7 < 3 ? 'sold' : 'free' });
+  const pick = u => { sel = u; F.forEach(x => x.el.setAttribute('aria-pressed', String(x === u))); no.textContent = u.n; meta.textContent = `${u.b} bedrooms, ${u.a.toLocaleString('en-IN')} sq ft, ${u.v} ${u.v === 'corner' ? 'flat' : 'facing'}. ${u.s === 'held' ? 'Held for you for 48 hours.' : 'Available.'}`; hold.textContent = u.s === 'held' ? 'Let it go' : 'Hold this flat'; };
+  const paint = u => { u.el.dataset.s = u.s; u.el.disabled = u.s === 'sold'; u.el.classList.toggle('dim', !!want && u.b !== want); u.el.setAttribute('aria-label', `Flat ${u.n}, ${u.b} bedrooms, ${u.s === 'sold' ? 'sold' : u.s === 'held' ? 'held' : 'available'}`); };
+  F.forEach(u => { u.el = mk('button', null, u.n); u.el.type = 'button'; u.el.addEventListener('click', () => pick(u)); units.append(u.el); paint(u); });
+  hold.addEventListener('click', () => { sel.s = sel.s === 'held' ? 'free' : 'held'; paint(sel); pick(sel); });
+  choose($('#beds'), b => { want = +b.dataset.b; F.forEach(paint); if (want && sel.b !== want) pick(F.find(u => u.b === want && u.s !== 'sold')); });
+  pick(F.find(u => u.s === 'free' && u.b === 3));
+  if (!still) gsap.from(F.map(u => u.el), { scaleY: 0, transformOrigin: '50% 100%', duration: .5, stagger: { each: .018, from: 'end' }, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: units, start: 'top 82%' } });
+}
 /* films: one cut, three shapes */
 const cutTap = $('#cutTap'); if (cutTap) choose(cutTap, b => { $('#cut').dataset.r = b.dataset.r; });
 /* apps: the card underneath shrinks as the next one covers it */

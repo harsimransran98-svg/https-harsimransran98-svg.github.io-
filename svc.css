@@ -61,3 +61,13 @@ h1 small{ display:block; margin-bottom:clamp(12px, 1.8svh, 20px); font-size:clam
 [data-film="piece"] .nav:not(.solid):not(.over) .logo i{ background:#fff; }
 .night .btn-white, .night .nav.over .btn-ink{ color:#111216; }
 .reads{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px; margin-top:28px; } .reads a{ padding:8px 0; font-weight:500; }
+
+/* websites: a building of flats you can pick from */
+.fl-grid{ display:grid; grid-template-columns:1.35fr 1fr; gap:clamp(28px, 5vw, 90px); align-items:start; }
+.fl-tower{ border-radius:28px 28px 0 0; background:#17130D; padding:clamp(16px, 2vw, 30px); box-shadow:0 60px 80px -50px rgba(23,19,13,.7); } .fl-sky{ color:#fff; font-weight:600; font-size:clamp(20px, 2vw, 30px); letter-spacing:-.04em; margin-bottom:18px; }
+.fl-units{ display:grid; grid-template-columns:repeat(6, 1fr); gap:clamp(5px, .7vw, 10px); } .fl-units button{ min-width:0; min-height:clamp(44px, 4.6vw, 66px); padding:0; border:0; border-radius:8px; background:var(--stage); color:#17130D; font-weight:600; font-size:clamp(13px, 1.1vw, 17px); cursor:pointer; transition:background-color .25s, color .25s, opacity .3s, transform .35s var(--ease); }
+.fl-units button:hover:not(:disabled){ transform:scale(1.06); } .fl-units button:disabled{ background:#2b2620; color:#8b8375; cursor:default; } .fl-units button[data-s="held"]{ background:#1D46C4; color:#fff; } .fl-units button[aria-pressed="true"]{ background:#fff; color:#17130D; } .fl-units button[data-s="held"][aria-pressed="true"]{ background:#1D46C4; color:#fff; box-shadow:0 0 0 3px #fff; } .fl-units .dim{ opacity:.28; }
+.fl-no{ font-weight:600; font-size:clamp(80px, 11vw, 180px); letter-spacing:-.07em; line-height:.9; font-variant-numeric:tabular-nums; } .fl-card{ margin-top:clamp(24px, 2.6vw, 38px); } .fl-meta{ min-height:3em; margin:16px 0 20px; max-width:30ch; font-size:clamp(18px, 1.5vw, 22px); line-height:1.4; } .fl-note{ margin-top:26px; max-width:44ch; font-size:16px; color:var(--soft); }
+.wides article{ grid-template-columns:.8fr 1.2fr; } .wides h3{ font-size:clamp(36px, 4.8vw, 76px); } .wides a{ display:inline-block; margin-top:22px; padding:8px 0; font-weight:500; } .stack img.wide{ align-self:center; justify-self:end; margin:0 calc(-1 * clamp(26px, 6vw, 100px)) 0 0; width:100%; border:0; border-radius:18px 0 0 18px; }
+.every{ padding-top:0; }
+@media (max-width:760px){ .fl-grid{ grid-template-columns:1fr; } .fl-tower{ border-radius:22px; padding:14px; } .fl-units button{ min-height:46px; } .wides article{ grid-template-columns:1fr; height:auto; min-height:62svh; padding-bottom:0; } .stack img.wide{ width:calc(100% + 24px); margin:26px -24px 0 0; align-self:end; border-radius:14px 0 0 0; } }
