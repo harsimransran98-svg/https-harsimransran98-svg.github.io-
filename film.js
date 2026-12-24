@@ -6,8 +6,8 @@ Object.assign(over, { hero: 0, swatch: 0 });
 const total = projects.length; $$('[data-total]').forEach(n => { n.textContent = String(total); });
 
 /* ---------- frame films ---------- */
-const fOpen = new Film($('#filmOpen'), [{ dir: 'burst', n: 84 }, { dir: 'burst-m', n: 56 }]);
-const fDusk = new Film($('#filmDusk'), [{ dir: 'dusk', n: 48 }, { dir: 'dusk-m', n: 25 }]);
+const fOpen = new Film($('#filmOpen'), [{ dir: 'burst2', n: 84 }, { dir: 'burst2-m', n: 56 }]);
+const fDusk = new Film($('#filmDusk'), [{ dir: 'dusk2', n: 48 }, { dir: 'dusk2-m', n: 25 }]);
 const fApart = new Film($('#filmApart'), [{ dir: 'apart', n: 60 }, { dir: 'apart-m', n: 44 }]);
 fOpen.load(.36);
 let pts = {}; ['apart', 'apart-m'].forEach(d => near($('#apart'), () => fetch(`images/film/${d}/pts.json`).then(r => r.json()).then(j => { pts[d] = j; draws.apart?.(lastP.apart || 0); }).catch(() => {})));
@@ -70,7 +70,7 @@ if (!still) {
 (() => { const d = $('#introDlg'), v = $('#introVid'); $('#introOpen').addEventListener('click', () => { if (!d.showModal) { location.href = v.getAttribute('src'); return; } d.showModal(); lenis?.stop(); v.play().catch(() => {}); }); $('#introClose').addEventListener('click', () => d.close()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.addEventListener('close', () => { v.pause(); lenis?.start(); }); })();
 
 /* ---------- work grid ---------- */
-const grid = $('#grid'), fl = $('#filters'), more = $('#more'), PV = '20261121', filmsW = new Set(['theskyline', 'thecollection']); let active = 'all', query = '', shown = 12;
+const grid = $('#grid'), fl = $('#filters'), more = $('#more'), PV = '20261224', filmsW = new Set(['theskyline', 'thecollection']); let active = 'all', query = '', shown = 12;
 const name = c => c.key === 'video' ? 'Film and motion' : c.key === 'all' ? 'Everything' : c.label, key = p => p.cat === 'web' ? slugFor(p) : `${p.cat}/${slugFor(p)}`, href = p => p.url || (p.cat === 'web' ? `work/${slugFor(p)}.html` : `demo/${p.cat}/${slugFor(p)}.html`);
 function card(p) {
   const a = mk('a', 'card'), s = mk('div', 'shot'); a.href = href(p); a.target = '_blank'; a.rel = 'noopener noreferrer'; const k = key(p);

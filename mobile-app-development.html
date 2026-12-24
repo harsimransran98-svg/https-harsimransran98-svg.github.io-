@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
 <link rel="preload" as="image" href="images/film/lineup/f001.webp" media="(min-aspect-ratio: 85/100)">
 <link rel="preload" as="image" href="images/film/lineup-m/f001.webp" media="(max-aspect-ratio: 85/100)">
-<link rel="stylesheet" href="film.css?v=6">
+<link rel="stylesheet" href="film.css?v=7">
 <link rel="stylesheet" href="svc.css?v=3">
 <script type="application/ld+json">
 {
@@ -238,12 +238,19 @@
 
 <section class="contact" id="contact" data-what="a mobile app" aria-labelledby="ctTitle">
   <h2 id="ctTitle">What should it do?</h2>
-  <div class="brief">
+  <div class="brief"><div class="brief-q">
     <fieldset><legend>I need</legend><div class="pick" data-group="kind"><button type="button" data-v="Take bookings">Take bookings</button><button type="button" data-v="Take orders">Take orders</button><button type="button" data-v="Customer accounts">Customer accounts</button><button type="button" data-v="A game">A game</button><button type="button" data-v="Something else">Something else</button></div></fieldset>
     <fieldset><legend>It should be live</legend><div class="pick" data-group="when"><button type="button" data-v="As soon as possible">As soon as possible</button><button type="button" data-v="Within a month">Within a month</button><button type="button" data-v="In 1 to 3 months">In 1 to 3 months</button><button type="button" data-v="Flexible">I am flexible</button></div></fieldset>
-    <fieldset><legend>My budget is</legend><div class="pick" data-group="budget"><button type="button" data-v="Under ₹80k (about $1k)">Under ₹80k</button><button type="button" data-v="₹80k to ₹2.5L ($1k to $3k)">₹80k to ₹2.5L</button><button type="button" data-v="₹2.5L to ₹8L ($3k to $10k)">₹2.5L to ₹8L</button><button type="button" data-v="Over ₹8L ($10k+)">Over ₹8L</button><button type="button" data-v="Not sure yet">Not sure yet</button></div></fieldset>
-    <div class="cta"><a id="sendWa" class="btn btn-accent" href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a><a id="sendMail" class="btn btn-line" href="mailto:hello@bazozo.in">Send by email</a></div>
-    <p class="note">Your answers write the message. You can edit it before sending.</p>
+    <fieldset class="bud"><legend>My budget is about</legend>
+      <div class="cur" role="group" aria-label="Currency"><button type="button" data-cur="USD" aria-label="US dollar" aria-pressed="false">USD</button><button type="button" data-cur="AED" aria-label="UAE dirham" aria-pressed="false">AED</button><button type="button" data-cur="SAR" aria-label="Saudi riyal" aria-pressed="false">SAR</button><button type="button" data-cur="QAR" aria-label="Qatari riyal" aria-pressed="false">QAR</button><button type="button" data-cur="GBP" aria-label="British pound" aria-pressed="false">GBP</button><button type="button" data-cur="EUR" aria-label="Euro" aria-pressed="false">EUR</button><button type="button" data-cur="CAD" aria-label="Canadian dollar" aria-pressed="false">CAD</button><button type="button" data-cur="AUD" aria-label="Australian dollar" aria-pressed="false">AUD</button><button type="button" data-cur="INR" aria-label="Indian rupee" aria-pressed="false">INR</button></div>
+      <div class="bud-n"><span id="budS" aria-hidden="true">$</span><input id="budN" type="text" inputmode="numeric" autocomplete="off" maxlength="13" value="3,000" aria-label="Budget amount"><button type="button" id="budX" aria-pressed="false">Not sure yet</button></div>
+      <input id="budR" type="range" min="0" max="9" step="1" value="3" aria-label="Slide to choose a budget">
+      <p class="bud-h">Slide, or type your own number. It only helps us suggest the right size of project.</p>
+    </fieldset>
+    <fieldset><legend>My idea</legend><textarea id="idea" rows="3" maxlength="500" placeholder="For example: a site for our new tower where buyers can pick a floor and book a visit." aria-label="Your idea in a few words"></textarea></fieldset></div>
+   <aside class="brief-m" aria-label="Your message"><p class="bm-t">Your message, writing itself</p><p class="bm-b" id="msgOut"></p>
+    <div class="cta"><a id="sendWa" class="btn btn-accent" href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a><a id="sendMail" class="btn btn-line" href="mailto:hello@bazozo.in">Send by email</a><button type="button" id="msgCopy" class="btn btn-line">Copy message</button></div>
+    <p class="note">Nothing is sent until you press send in your own app.</p></aside>
   </div>
 </section>
 </main>
@@ -261,7 +268,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
-<script src="core.js?v=3" defer></script>
+<script src="core.js?v=4" defer></script>
 <script src="svc.js?v=3" defer></script>
 </body>
 </html>

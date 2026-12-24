@@ -74,8 +74,26 @@ $$('video[data-src]').forEach(v => { if (v.closest('.grid')) return; new Interse
 $$('.qa details').forEach(d => d.addEventListener('toggle', () => hasG && ScrollTrigger.refresh()));
 
 /* ---------- contact: answers write the message ---------- */
-const picked = {}, preset = $('.contact')?.dataset.what; const write = () => { const m = [`Hi Bazozo, I'd like to talk about ${picked.what || preset || 'a project'}.`, picked.kind && `What I need: ${picked.kind}`, picked.when && `Timeline: ${picked.when}`, picked.budget && `Budget: ${picked.budget}`].filter(Boolean).join('\n'); $('#sendWa').href = 'https://wa.me/917347500770?text=' + encodeURIComponent(m); $('#sendMail').href = `mailto:hello@bazozo.in?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent(m)}`; };
-$$('.pick').forEach(g => $$('button', g).forEach(b => { b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; $$('button', g).forEach(x => x.setAttribute('aria-pressed', String(on && x === b))); picked[g.dataset.group] = on ? b.dataset.v : ''; write(); }); })); if ($('#sendWa')) write();
+const picked = {}, preset = $('.contact')?.dataset.what; let budget = null;
+const write = () => { const idea = $('#idea')?.value.trim(), m = [`Hi Bazozo, I'd like to talk about ${picked.what || preset || 'a project'}.`, picked.kind && `What I need: ${picked.kind}`, picked.when && `Timeline: ${picked.when}`, budget && `Budget: ${budget}`, idea && `My idea: ${idea}`].filter(Boolean).join('\n'); $('#sendWa').href = 'https://wa.me/917347500770?text=' + encodeURIComponent(m); $('#sendMail').href = `mailto:hello@bazozo.in?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent(m)}`; if ($('#msgOut')) $('#msgOut').textContent = m; };
+$$('.pick').forEach(g => $$('button', g).forEach(b => { b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; $$('button', g).forEach(x => x.setAttribute('aria-pressed', String(on && x === b))); picked[g.dataset.group] = on ? b.dataset.v : ''; write(); }); }));
+/* budget: any currency, by slider or typed. Steps are rounded per currency, so they are guides, not exchange rates */
+(() => {
+  const n = $('#budN'), r = $('#budR'), x = $('#budX'), box = $('.bud'); if (!n) return;
+  const C = { USD: ['$', 1], AED: ['AED', 3.67], SAR: ['SAR', 3.75], QAR: ['QAR', 3.64], GBP: ['£', .78], EUR: ['€', .9], CAD: ['C$', 1.38], AUD: ['A$', 1.5], INR: ['₹', 88] }, S = [500, 1000, 2000, 3000, 5000, 7500, 10000, 15000, 25000, 50000];
+  const nice = v => { const p = 5 * 10 ** (Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; }, steps = () => S.map(v => cur === 'USD' ? v : nice(v * C[cur][1])), num = () => +n.value.replace(/\D/g, '') || 0, fmt = v => v.toLocaleString(cur === 'INR' ? 'en-IN' : 'en-US');
+  const z = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ''; } })(); let cur = /Dubai/.test(z) ? 'AED' : /Riyadh/.test(z) ? 'SAR' : /Qatar/.test(z) ? 'QAR' : /London|Belfast/.test(z) ? 'GBP' : /^Australia/.test(z) ? 'AUD' : /Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Montreal/.test(z) ? 'CAD' : /Paris|Berlin|Madrid|Rome|Amsterdam|Dublin|Brussels|Vienna|Lisbon/.test(z) ? 'EUR' : 'USD';
+  const paint = () => { r.style.setProperty('--p', r.value / 9 * 100 + '%'); n.style.width = Math.max(3, n.value.length) + .6 + 'ch'; $('#budS').textContent = C[cur][0]; $$('.cur button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cur === cur))); };
+  const set = () => { const v = num(); x.setAttribute('aria-pressed', 'false'); box.classList.add('on'); box.classList.remove('off'); budget = v ? `about ${cur} ${fmt(v)}${+r.value === 9 && v >= steps()[9] ? ' or more' : ''}` : null; r.setAttribute('aria-valuetext', `${cur} ${fmt(v)}`); paint(); write(); };
+  const near = v => { const s = steps(); return s.reduce((b, q, i) => Math.abs(q - v) < Math.abs(s[b] - v) ? i : b, 0); };
+  r.addEventListener('input', () => { n.value = fmt(steps()[r.value]); set(); });
+  n.addEventListener('input', () => { const v = num(); n.value = v ? fmt(v) : ''; r.value = near(v); set(); });
+  $$('.cur button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.cur; n.value = fmt(steps()[r.value]); box.classList.contains('on') ? set() : paint(); }));
+  x.addEventListener('click', () => { const on = x.getAttribute('aria-pressed') !== 'true'; if (!on) { set(); return; } x.setAttribute('aria-pressed', 'true'); box.classList.add('off'); budget = 'not sure yet, please advise'; write(); });
+  $('#idea').addEventListener('input', write); n.value = fmt(steps()[3]); paint();
+  $('#msgCopy').addEventListener('click', async e => { const b = e.currentTarget; let ok = true; try { await navigator.clipboard.writeText($('#msgOut').textContent); } catch { ok = false; } b.textContent = ok ? 'Copied' : 'Select the text above to copy'; setTimeout(() => { b.textContent = 'Copy message'; }, 1800); });
+})();
+if ($('#sendWa')) write();
 $('#teardown')?.addEventListener('submit', e => { e.preventDefault(); const raw = $('#tdUrl').value.trim(); let u = null; try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw); if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(u.hostname)) u = null; } catch { u = null; } $('#tdErr').hidden = !!u; if (u) window.open('https://wa.me/917347500770?text=' + encodeURIComponent(`Hi Bazozo, I'd like the free website review for ${u.hostname}.`), '_blank', 'noopener'); });
 return { $, $$, mk, clamp, seg, lerp, io, out, reduce, fine, hasG, still, lenis, over, navState, portrait, Film, moved, near, show };
 })();
