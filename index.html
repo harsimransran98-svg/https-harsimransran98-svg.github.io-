@@ -14,6 +14,8 @@
 <meta name="theme-color" content="#7FB6FF">
 <link rel="canonical" href="https://bazozo.in/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bazozo">
@@ -37,7 +39,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
 <link rel="preload" as="image" href="images/film/burst/f001.webp" media="(min-aspect-ratio: 85/100)">
 <link rel="preload" as="image" href="images/film/burst-m/f001.webp" media="(max-aspect-ratio: 85/100)">
-<link rel="stylesheet" href="film.css?v=5">
+<link rel="stylesheet" href="film.css?v=6">
 
 
 <script type="application/ld+json">
@@ -51,7 +53,8 @@
    "alternateName": "Bazozo Studio",
    "url": "https://bazozo.in/",
    "image": "https://bazozo.in/og-image-v2.jpg",
-   "logo": "https://bazozo.in/favicon.svg",
+   "logo": "https://bazozo.in/logo-512.png",
+   "sameAs": ["https://www.instagram.com/bazozo.in/"],
    "description": "Bazozo is a product & engineering studio in India building custom websites, e-commerce, browser extensions, WordPress plugins, mobile and desktop apps, and brand video. See 228 builds.",
    "email": "hello@bazozo.in",
    "telephone": "+91-73475-00770",
@@ -654,8 +657,8 @@
       <article><h3>For stores</h3><p>So good you can almost smell it.</p><a href="work/kettleash.html" target="_blank" rel="noopener">Kettle &amp; Ash</a></article>
     </div>
     <div class="lap" aria-hidden="true">
-      <div class="lap-screen"><img src="images/film/scr/property.webp" alt="" width="1280" height="720" decoding="async"><img src="images/film/scr/motors.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="images/film/scr/table.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="images/film/scr/store.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
-      <img class="lap-body" src="images/film/laptop.webp" alt="" width="1600" height="1040" decoding="async">
+      <div class="lap-screen"><img src="images/film/scr/property.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="images/film/scr/motors.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="images/film/scr/table.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="images/film/scr/store.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
+      <img class="lap-body" src="images/film/laptop.webp" alt="" width="1600" height="1040" loading="lazy" decoding="async">
     </div>
     <ol class="chips" aria-hidden="true"><li style="--c:#E8A33D"><b>Dusk amber</b><span>#E8A33D</span></li><li style="--c:#CF2A1E"><b>Showroom red</b><span>#CF2A1E</span></li><li style="--c:#1D46C4"><b>Table cobalt</b><span>#1D46C4</span></li><li style="--c:#552C16"><b>Dark roast</b><span>#552C16</span></li></ol>
   </div>
@@ -717,7 +720,7 @@
   <p class="count" id="workCount" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>Nothing matches yet. Try another word, or <a href="#contact">ask us to build it</a>.</p>
-  <div class="more"><button type="button" class="btn btn-ghost" id="more">Show more builds</button></div>
+  <div class="more"><button type="button" class="btn btn-ghost" id="more">Show more builds</button><a class="lnk" href="projects.html">See the full list</a></div>
 </section>
 
 <!-- 7. how it works + questions -->
@@ -761,7 +764,7 @@
 <footer class="foot">
   <p class="foot-word" aria-hidden="true">bazozo<i></i></p>
   <div class="foot-grid">
-    <nav aria-label="Studio"><a href="#work">Work</a><a href="chrome-extension-development.html">Chrome extensions</a><a href="mobile-app-development.html">Mobile apps</a><a href="wordpress-plugin-development.html">WordPress plugins</a><a href="launch-video-production.html">Launch videos</a><a href="insights/index.html">Insights and guides</a></nav>
+    <nav aria-label="Studio"><a href="#work">Work</a><a href="projects.html">All projects</a><a href="chrome-extension-development.html">Chrome extensions</a><a href="mobile-app-development.html">Mobile apps</a><a href="wordpress-plugin-development.html">WordPress plugins</a><a href="launch-video-production.html">Launch videos</a><a href="insights/index.html">Insights and guides</a></nav>
     <nav aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="disclaimer.html">Disclaimer</a><a href="refund-policy.html">Refund and Return Policy</a></nav>
     <nav aria-label="Contact"><a href="mailto:hello@bazozo.in">hello@bazozo.in</a><a href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">+91 73475 00770</a><a href="https://www.instagram.com/bazozo.in/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
   </div>
@@ -774,7 +777,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
 <script src="data.js?v=20261218plot" defer></script>
-<script src="core.js?v=2" defer></script>
-<script src="film.js?v=5" defer></script>
+<script src="core.js?v=3" defer></script>
+<script src="film.js?v=6" defer></script>
 </body>
 </html>

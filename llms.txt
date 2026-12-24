@@ -26,8 +26,13 @@ Websites, Graphics/ Video Editing, Chrome extensions, Firefox Add-ons, Safari Ap
 - [How to port a Chrome extension to Firefox and Safari](https://bazozo.in/insights/port-chrome-extension-to-firefox-safari.html)
 - [Why WooCommerce stores are slow on mobile (and how to fix it)](https://bazozo.in/insights/woocommerce-slow-on-mobile.html)
 
+- [How much a custom Chrome extension costs in 2026](https://bazozo.in/insights/chrome-extension-development-cost.html)
+- [How much a custom WordPress plugin costs in 2026](https://bazozo.in/insights/custom-wordpress-plugin-cost.html)
+- [Plot management software for land developers: what it should do](https://bazozo.in/insights/plot-management-software-for-land-developers.html)
+
 ## Portfolio
-- [Full portfolio — 228 projects, each with a live site or interactive demo](https://bazozo.in/#work)
+- [Full portfolio: 228 projects, each with a live site or interactive demo](https://bazozo.in/projects.html)
+- [PlotBook: plot map and sales app for land developers (working concept build)](https://bazozo.in/work/plotbook.html)
 - [Baaz Records — live client site for an independent Punjabi music label](https://baazrecords.in/)
 - [About Bazozo](https://bazozo.in/#about)
 - [Craft & process](https://bazozo.in/#craft)
@@ -41,7 +46,7 @@ Websites, Graphics/ Video Editing, Chrome extensions, Firefox Add-ons, Safari Ap
 - [All questions and answers](https://bazozo.in/#faq)
 
 ## Policies
-- [Privacy Policy](https://bazozo.in/privacy-policy.html): no cookies, no analytics, no tracking on bazozo.in.
+- [Privacy Policy](https://bazozo.in/privacy-policy.html): no cookies and no advertising trackers on bazozo.in; Cloudflare counts visits without cookies.
 - [Terms of Service](https://bazozo.in/terms.html)
 - [Disclaimer](https://bazozo.in/disclaimer.html): client work vs concept builds, stock media, trademarks.
 - [Refund & Return Policy](https://bazozo.in/refund-policy.html)

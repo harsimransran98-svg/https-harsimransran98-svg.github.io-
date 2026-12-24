@@ -1,17 +1,17 @@
 /* Homepage: scroll-driven product film. The shared engine lives in core.js. */
 (() => {
 'use strict';
-const { $, $$, mk, clamp, seg, lerp, io, out, reduce, fine, hasG, still, lenis, over, navState, portrait, Film, near, show } = BZ;
+const { $, $$, mk, clamp, seg, lerp, io, out, reduce, fine, hasG, still, lenis, over, navState, portrait, Film, moved, near, show } = BZ;
 Object.assign(over, { hero: 0, swatch: 0 });
 const total = projects.length; $$('[data-total]').forEach(n => { n.textContent = String(total); });
 
 /* ---------- frame films ---------- */
 const fOpen = new Film($('#filmOpen'), [{ dir: 'burst', n: 84 }, { dir: 'burst-m', n: 56 }]);
-const fDusk = new Film($('#filmDusk'), [{ dir: 'dusk', n: 48 }, { dir: 'dusk', n: 48 }]);
+const fDusk = new Film($('#filmDusk'), [{ dir: 'dusk', n: 48 }, { dir: 'dusk-m', n: 25 }]);
 const fApart = new Film($('#filmApart'), [{ dir: 'apart', n: 60 }, { dir: 'apart-m', n: 44 }]);
-fOpen.load();
+fOpen.load(.36);
 let pts = {}; ['apart', 'apart-m'].forEach(d => near($('#apart'), () => fetch(`images/film/${d}/pts.json`).then(r => r.json()).then(j => { pts[d] = j; draws.apart?.(lastP.apart || 0); }).catch(() => {})));
-near($('#apart'), () => fApart.load()); addEventListener('load', () => setTimeout(() => fDusk.load(), 600));
+near($('#apart'), () => fApart.load()); moved.then(() => fDusk.load());
 
 /* ---------- scenes: each takes 0..1 scroll progress ---------- */
 const el = { copy: $('.hero-copy'), hint: $('.hint'), a: $('#lineA'), b: $('#lineB'), dusk: $('#filmDusk'), pin: $('.hero .pin') };
@@ -26,7 +26,7 @@ const draws = {
     const ai = seg(p, .55, .6), ao = seg(p, .67, .72); show(el.a, out(ai) * (1 - ao), 0, 22 * (1 - ai) + 18 * ao); if (ai > 0) el.a.style.transform = `scale(${lerp(1.25, 1, out(ai)) - .06 * ao})`;
     const b = seg(p, .75, .82); show(el.b, b, 46 * (1 - out(b)), 10 * (1 - b)); el.pin.style.setProperty('--shade', b.toFixed(2)); over.hero = p > .46 && p < 1;
   },
-  say(p) { const n = words.length; words.forEach((w, i) => { const k = seg(p, .02 + i / n * .72, .02 + i / n * .72 + .12), e = out(k); w.style.opacity = lerp(.08, 1, e).toFixed(3); w.style.filter = k < 1 ? `blur(${(9 * (1 - e)).toFixed(1)}px)` : 'none'; w.style.transform = `translate3d(${(18 * (1 - e)).toFixed(1)}px,0,0)`; }); },
+  say(p) { const n = words.length; words.forEach((w, i) => { const k = seg(p, .02 + i / n * .72, .02 + i / n * .72 + .12); if (w.k === k) return; w.k = k; const e = out(k); w.style.opacity = lerp(.08, 1, e).toFixed(3); w.style.filter = k < 1 ? `blur(${(9 * (1 - e)).toFixed(1)}px)` : 'none'; w.style.transform = `translate3d(${(18 * (1 - e)).toFixed(1)}px,0,0)`; }); },
   swatch(p) {
     const N = 4, u = p * (N - .25); over.swatch = p > 0 && p < 1 && u >= .82 ? 1 : 0;
     for (let i = 0; i < N; i++) {
@@ -45,7 +45,7 @@ const draws = {
 const scenes = { hero: ['#hero', .0], say: ['#say', 1], swatch: ['#industries', 0], apart: ['#apart', .95] };
 Object.entries(scenes).forEach(([n, [s, rest]]) => {
   const run = p => { lastP[n] = p; draws[n](p); };
-  if (still) { run(rest); if (n === 'apart') { fApart.load(); $('#apart').addEventListener('load', () => run(rest), true); } return; }
+  if (still) { run(rest); if (n === 'apart') { fApart.onframe = () => run(rest); fApart.load(); } return; }
   run(0); ScrollTrigger.create({ trigger: s, start: 'top top', end: 'bottom bottom', onUpdate: t => { run(t.progress); navState(); }, onRefresh: t => run(t.progress), onLeave: () => { if (over[n] !== undefined) over[n] = 0; navState(); } });
 });
 if (!still) {

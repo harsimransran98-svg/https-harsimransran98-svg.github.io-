@@ -60,3 +60,4 @@ h1 small{ display:block; margin-bottom:clamp(12px, 1.8svh, 20px); font-size:clam
 /* the orange dot needs another colour on the orange stage */
 [data-film="piece"] .nav:not(.solid):not(.over) .logo i{ background:#fff; }
 .night .btn-white, .night .nav.over .btn-ink{ color:#111216; }
+.reads{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px; margin-top:28px; } .reads a{ padding:8px 0; font-weight:500; }

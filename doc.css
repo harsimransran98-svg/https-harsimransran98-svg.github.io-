@@ -37,3 +37,13 @@ h1 small{ display:block; margin-bottom:18px; font-size:clamp(16px, 1.35vw, 20px)
   .guide, .guide.next{ min-height:0; align-items:flex-start; padding:28px 24px 0; border-radius:28px; flex-direction:column; } .guide div, .pic > div{ width:100%; } .guide img, .pic img{ position:relative; inset:auto; order:2; width:168%; height:auto; margin:6px 0 0 -66%; translate:0; } .guide.layers img, .pic.layers img{ margin-left:-46%; } .guide.tabs3 img, .pic.tabs3 img{ margin-left:-40%; }
   .band{ padding-top:112px; } .band h1{ font-size:clamp(46px, 14vw, 78px); } .pic{ min-height:0; flex-direction:column; align-items:flex-start; padding-bottom:10px; } .pic h1{ font-size:clamp(34px, 10vw, 54px); }
 }
+
+/* every project on one page */
+.lib-tabs{ margin:0; padding:0 calc(var(--pad) - 16px) 10px; } .lib-tabs a{ background:var(--panel); } .lib-tabs a:hover{ background:var(--text); color:#fff; }
+.lib section{ display:grid; grid-template-columns:minmax(200px, 340px) minmax(0, 1fr); gap:clamp(24px, 5vw, 90px); padding:clamp(44px, 6vw, 96px) var(--pad); scroll-margin-top:20px; } .lib section + section{ border-top:1px solid var(--line); }
+.lib-h{ position:sticky; top:92px; align-self:start; } .lib-h h2{ font-size:clamp(32px, 3.6vw, 56px); } .lib-h p{ margin:14px 0 18px; color:var(--soft); }
+.lib ul{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap:10px; } .lib li a{ display:block; height:100%; padding:20px 22px; border-radius:20px; background:var(--panel); text-decoration:none; transition:background-color .3s, color .3s, transform .5s var(--ease); } .lib li b{ display:block; font-weight:600; font-size:19px; letter-spacing:-.03em; } .lib li span{ display:block; margin-top:6px; font-size:15px; line-height:1.42; color:var(--soft); transition:color .3s; }
+.lib li a:hover{ background:var(--text); color:#fff; transform:translateY(-4px); } .lib li a:hover span{ color:rgba(255,255,255,.75); }
+@media (max-width:760px){ .lib section{ grid-template-columns:1fr; } .lib-h{ position:static; } .lib-tabs{ margin-inline:0; padding-inline:var(--pad); } }
+.lib-tabs a{ white-space:nowrap; flex:none; }
+@media (min-width:761px){ .guide.phones3 img, .pic.phones3 img{ left:36%; width:64%; } .pic.site3 img, .guide.site3 img{ translate:9% 0; } }

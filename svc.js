@@ -7,7 +7,7 @@ const page = document.body.dataset.film, dark = document.body.dataset.over === '
 
 /* ---------- hero film ---------- */
 const film = new Film($('#film'), [{ dir: page, n: 56 }, { dir: `${page}-m`, n: 40 }]), copy = $('.hero-copy'), hint = $('.hint'), cap = $('#cap'), vid = $('#endVid'), pin = $('.hero .pin'), names = $$('.names li');
-film.load();
+film.load(.2);
 let pts = null; if (names.length && !portrait()) fetch(`images/film/${page}/pts.json`).then(r => r.json()).then(j => { pts = j; draw(last); }).catch(() => {});
 /* start and end of the film and of the caption, as shares of the scroll */
 const T = { sweep: [.05, .82, .7], lineup: [.05, .8, .62], piece: [.05, .84, .72], reel: [.04, .78, .84] }[page]; let last = 0;
