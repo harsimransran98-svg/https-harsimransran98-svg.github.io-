@@ -41,7 +41,7 @@ const projects = [
 {cat:'web',title:'Wax Type Foundry',desc:'Type foundry storefront selling custom display typefaces.'},
 {cat:'web',title:'Sable & Stone',desc:'Ring designer that shows the stone, cut, metal and price live, with a film of how the ring is made.'},
 {cat:'web',title:'Driftwood Films',desc:'Documentary site with a 35mm filmstrip, storyboard toggle and commentary.'},
-{cat:'web',title:'Verano Studio',desc:'Fashion label site with a cinematic full-bleed lookbook scroll.'},
+{cat:'web',title:'Verano Studio',desc:'Three-dress fashion shop where outfits change behind mirrors and shoppers see where the hem lands on them.'},
 {cat:'web',title:'Nordlys Architecture',desc:'Nordic architecture site with an interactive floorplan & elevation explorer.'},
 {cat:'web',title:'Aether Labs',desc:'Deep-tech startup site built around a WebGL particle hero.'},
 {cat:'web',title:'Marrow Studio',desc:'Tattoo collective site with a magnified flash sheet and live price calculator.'},
