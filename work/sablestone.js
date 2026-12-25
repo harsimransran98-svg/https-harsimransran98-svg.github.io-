@@ -1,128 +1,77 @@
-/* Sable & Stone — case study page (Bazozo Studio). Menu, motion and the live demo widget.
-   All DOM is built with createElement + textContent. */
+/* Sable & Stone. Every picture of the ring is rendered beforehand; metal and stone are separate layers, so any pair can be combined. */
 (() => {
-  const $ = s => document.querySelector(s);
-  const $$ = s => [...document.querySelectorAll(s)];
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const G = window.gsap || null;
-  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const NS = 'http://www.w3.org/2000/svg';
-  const svgEl = (tag, attrs = {}) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
-  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} } };
-  let tt = null;
-  const toast = msg => { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); if (G && !reduced) G.fromTo(t, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .4, ease: 'back.out(2)' }); tt = setTimeout(() => { t.hidden = true; }, 2600); };
-  let ac = null;
-  const tone = (f = 440, d = .12, type = 'sine', v = .05) => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, ac.currentTime); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + d + .02); } catch (_) {} };
-  const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); return ac; } catch (_) { return null; } };
-  $('#year').textContent = new Date().getFullYear();
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (t, a, b) => clamp((t - a) / (b - a)), still = matchMedia('(prefers-reduced-motion:reduce)').matches, tallQ = matchMedia('(max-aspect-ratio:1/1)'), G = window.gsap, body = document.body, D = 'sablestone/';
+const ratio = () => Math.min(devicePixelRatio || 1, innerWidth > 1000 ? 1.25 : 2);
 
-  /* ---------- smooth scroll (Lenis) + ScrollTrigger ---------- */
-  let lenis = null;
-  if (G && window.ScrollTrigger) G.registerPlugin(ScrollTrigger);
-  if (window.Lenis && G && !reduced) {
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-    if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
-    G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0);
-  }
-  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); const t = id.length > 1 ? $(id) : null; if (!t && id !== '#top') return; e.preventDefault(); closeMenu(); if (lenis) lenis.scrollTo(id === '#top' ? 0 : t, { offset: -70 }); else (t || document.body).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }));
-  const nav = $('#nav'), prog = $('#prog');
-  const onScroll = () => { const h = document.documentElement, y = window.scrollY; nav.classList.toggle('scrolled', y > 40); prog.style.transform = `scaleX(${Math.min(1, y / ((h.scrollHeight - h.clientHeight) || 1))})`; };
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+/* a set of frames: loaded in a spread-out order, only the ones near the current frame are decoded */
+class Frames {
+  constructor(dir, n, loop, ready) { Object.assign(this, { dir, n, loop, ready, at: 0, blob: [], bm: new Map(), live: false }); }
+  start(from = 0) { if (this.live) return this; this.live = true; this.at = from; const o = [], seen = new Set(); for (const st of [this.n, 16, 8, 4, 2, 1]) for (let i = 0; i < this.n; i += st) { const f = this.loop ? (i + from) % this.n : i === 0 ? from : i; if (!seen.has(f)) { seen.add(f); o.push(f); } } for (let f = 0; f < this.n; f++) if (!seen.has(f)) o.push(f); let k = 0; const go = async () => { while (o.length && this.live) { let b = 0; if (++k % 2) { let m = 1e9; o.forEach((f, i) => { const d = this.far(f, this.at); if (d < m) { m = d; b = i; } }); } const f = o.splice(b, 1)[0]; try { const r = await fetch(`${D}${this.dir}/f${String(f).padStart(3, '0')}.webp`); if (r.ok) { this.blob[f] = await r.blob(); this.ready(); } } catch { /* a missing frame is skipped */ } } }; for (let q = 0; q < 5; q++) go(); return this; }
+  far(a, b) { const d = Math.abs(a - b); return this.loop ? Math.min(d, this.n - d) : d; }
+  near(f) { for (let d = 0; d < this.n; d++) for (const s of [f - d, f + d]) { const i = this.loop ? ((s % this.n) + this.n) % this.n : s; if (this.blob[i]) return i; } return -1; }
+  /* the picture for frame f if it is decoded, otherwise start decoding it and return null */
+  get(f) { this.at = f; const b = this.bm.get(f); if (this.bm.size > 18) for (const [k, v] of this.bm) if (this.far(k, f) > 7 && !v.then) { v.close(); this.bm.delete(k); } if (b) return b.then ? null : b; if (!this.blob[f]) return null; this.bm.set(f, createImageBitmap(this.blob[f]).then(x => { if (!this.live) { x.close(); return; } this.bm.set(f, x); this.ready(); })); return null; }
+  stop() { this.live = false; this.bm.forEach(b => b.close?.()); this.bm.clear(); this.blob = []; }
+}
+const fitCanvas = c => { const r = ratio(), w = Math.round(c.clientWidth * r), h = Math.round(c.clientHeight * r); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; return true; } return false; };
+const cover = (c, b, ay = .5) => { const x = c.getContext('2d'), s = Math.max(c.width / b.width, c.height / b.height); x.imageSmoothingQuality = 'high'; x.drawImage(b, (c.width - b.width * s) / 2, (c.height - b.height * s) * ay, b.width * s, b.height * s); };
 
-  /* ---------- animated menu ---------- */
-  const burger = $('#burger'), menu = $('#menu'), variant = +menu.dataset.variant;
-  let menuOpen = false, back = null;
-  function openMenu() {
-    menuOpen = true; menu.hidden = false; burger.setAttribute('aria-expanded', 'true'); burger.setAttribute('aria-label', 'Close menu');
-    if (lenis) lenis.stop(); document.documentElement.style.overflow = 'hidden';
-    const links = menu.querySelectorAll('nav a, .mnote');
-    if (variant === 2) { back = el('div', 'menu-back'); back.addEventListener('click', closeMenu); document.body.append(back); }
-    if (G && !reduced) {
-      if (variant === 1) G.fromTo(menu, { clipPath: 'circle(0% at calc(100% - 44px) 40px)' }, { clipPath: 'circle(150% at calc(100% - 44px) 40px)', duration: .8, ease: 'power3.inOut' });
-      if (variant === 2) { G.fromTo(menu, { xPercent: 100 }, { xPercent: 0, duration: .8, ease: 'elastic.out(1,.85)' }); G.from(back, { opacity: 0, duration: .3 }); }
-      if (variant === 3) G.fromTo(menu, { scaleY: 0 }, { scaleY: 1, duration: .6, ease: 'expo.inOut' });
-      if (variant === 4) { G.set(menu, { clipPath: 'none' }); G.fromTo(menu.querySelectorAll('.tiles i'), { scale: 0, borderRadius: '50%' }, { scale: 1.02, borderRadius: '0%', duration: .55, stagger: .07, ease: 'power3.out' }); }
-      G.fromTo(links, { y: 60, opacity: 0, rotation: variant === 3 ? 4 : 0 }, { y: 0, opacity: 1, rotation: 0, duration: .7, stagger: .06, delay: .25, ease: 'expo.out' });
-    }
-    setTimeout(() => { const a = menu.querySelector('nav a'); if (a) a.focus(); }, 300);
-  }
-  function closeMenu() {
-    if (!menuOpen) return; menuOpen = false; burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu');
-    if (lenis) lenis.start(); document.documentElement.style.overflow = '';
-    const done = () => { menu.hidden = true; if (G) G.set(menu, { clearProps: 'all' }); if (back) { back.remove(); back = null; } };
-    if (G && !reduced) {
-      if (variant === 1) G.to(menu, { clipPath: 'circle(0% at calc(100% - 44px) 40px)', duration: .55, ease: 'power3.inOut', onComplete: done });
-      else if (variant === 2) { G.to(menu, { xPercent: 100, duration: .45, ease: 'power3.in', onComplete: done }); if (back) G.to(back, { opacity: 0, duration: .3 }); }
-      else if (variant === 3) G.to(menu, { scaleY: 0, transformOrigin: '50% 100%', duration: .5, ease: 'expo.inOut', onComplete: done });
-      else G.to(menu.querySelectorAll('.tiles i, nav a, .mnote'), { scale: 0, opacity: 0, duration: .35, stagger: .03, ease: 'power2.in', onComplete: done });
-    } else done();
-    burger.focus();
-  }
-  burger.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) closeMenu(); });
+/* a film that follows the scroll */
+class Film {
+  constructor(cv, wide, tall, sec) { Object.assign(this, { cv, wide, tall, sec, p: 0, on: false }); }
+  start() { const [d, n] = tallQ.matches ? this.tall : this.wide; if (this.fr?.dir === d) return; this.fr?.stop(); this.fr = new Frames(d, n, false, () => this.draw()).start(Math.round(this.p * (n - 1))); this.on = true; }
+  draw() { if (!this.on) return; const f = this.fr, i = f.near(Math.round(this.p * (f.n - 1))); if (i < 0) return; const b = f.get(i); if (b) { cover(this.cv, b); this.last = b; for (const d of [1, 2, -1]) { const g = i + d; if (f.blob[g] && !f.bm.has(g)) f.get(g); } f.at = i; } }
+  read() { const r = this.sec.getBoundingClientRect(), len = r.height - innerHeight; return len > 40 ? clamp(-r.top / len) : null; }
+}
+const opening = new Film($('#cO'), ['i', 90], ['im', 60], $('#open')), making = new Film($('#cM'), ['k', 110], ['km', 84], $('#made'));
 
-  /* ---------- buttons ---------- */
-  const BTN = 3;
-  $$('.btn').forEach(b => {
-    if (BTN === 4) { const label = b.textContent; b.textContent = ''; const r = el('span', 'roll'); r.append(el('span', null, label), el('span', null, label)); b.append(r); b.setAttribute('aria-label', label); }
-    if (BTN === 2 && G && !reduced) {
-      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); G.to(b, { x: (e.clientX - r.left - r.width / 2) * .35, y: (e.clientY - r.top - r.height / 2) * .45, duration: .4, ease: 'power3.out' }); });
-      b.addEventListener('pointerleave', () => G.to(b, { x: 0, y: 0, duration: .8, ease: 'elastic.out(1,.35)' }));
-    }
-  });
+/* words over the two films */
+const hello = $('#hello'), name = $('#name'), over = $('#over'), end = $('#end'), steps = $$('#steps li'), bar = $('#bar'), names = $$('span', name);
+const openWords = p => { if (still) return; const a = 1 - seg(p, .05, .13), z = seg(p, .86, .97), e = 1 - Math.pow(1 - z, 3); hello.style.opacity = a; hello.style.transform = `translateY(${(1 - a) * -40}px)`; hello.style.visibility = a ? '' : 'hidden'; hello.parentNode.style.setProperty('--sh', a); name.style.opacity = z; over.style.opacity = p > .985 ? 1 : 0; end.style.opacity = seg(p, .94, .99); const d = (1 - e) * 16; if (tallQ.matches) { names[0].style.transform = `translateY(${d}vh)`; names[1].style.transform = `translateY(${-d}vh)`; } else { names[0].style.transform = `translateX(${d}vw)`; names[1].style.transform = `translateX(${-d}vw)`; } };
+const CUE = [0, .085, .262, .41, .555, .672, .845]; let stepNow = -1;
+const makeWords = p => { let i = 0; CUE.forEach((c, k) => { if (p >= c) i = k; }); if (i !== stepNow) { stepNow = i; steps.forEach((s, k) => s.classList.toggle('on', k === i)); } bar.style.scale = `${p} 1`; };
 
-  /* ---------- hero + reveals (responsive with matchMedia) ---------- */
-  if (G && !reduced) {
-    G.from('#h1 .w > span', { yPercent: 115, duration: 1.1, stagger: .07, ease: 'expo.out', delay: .15 });
-    G.from('.hero .kick, .hero .lead, .hero .acts', { y: 24, opacity: 0, duration: .9, stagger: .1, ease: 'expo.out', delay: .45 });
-    G.from('#heroImg', { scale: 1.18, duration: 2.2, ease: 'expo.out' });
-    const mm = G.matchMedia();
-    mm.add('(min-width: 861px)', () => { if (window.ScrollTrigger) G.to('#heroImg', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } }); });
-    if (window.ScrollTrigger) ScrollTrigger.batch('.rv', { start: 'top 88%', once: true, onEnter: b => G.to(b, { opacity: 1, y: 0, duration: .9, stagger: .1, ease: 'expo.out' }) });
-    else G.set('.rv', { opacity: 1, y: 0 });
-  } else $$('.rv').forEach(r => { r.style.opacity = 1; r.style.transform = 'none'; });
-  const H = { el, svgEl, G, reduced, toast, tone, audio, store, $, $$ };
+/* ---------- the designer ---------- */
+const STONES = { diamond: { n: 'Diamond', c: '#eef2f2', t: '#1c2b2e', ct: 4200, mm: 6.5, d: 'White, and never the same white twice.' }, sapphire: { n: 'Sapphire', c: '#1d38a8', ct: 1600, mm: 6, d: 'Deep blue by day, almost black by candle.' }, emerald: { n: 'Emerald', c: '#0f6a45', ct: 1900, mm: 6.9, d: 'Green with small gardens inside.' }, ruby: { n: 'Ruby', c: '#a50f33', ct: 2400, mm: 6, d: 'The red that glows from within.' } };
+const METALS = { gold: { n: 'Yellow gold', s: 'yellow gold', a: '#d59b35', b: '#ffe2a0', p: 1450 }, rose: { n: 'Rose gold', s: 'rose gold', a: '#cf8767', b: '#ffd6c2', p: 1450 }, platinum: { n: 'Platinum', s: 'platinum', a: '#a7abae', b: '#f3f4f5', p: 1950 } };
+const CUTS = { round: { n: 'Round', k: 1.1, d: ['M17 5 28 11 32 20 28 29 17 35 6 29 2 20 6 11Z', 'M11 14 23 14 27 20 23 26 11 26 7 20Z'] }, oval: { n: 'Oval', k: 1, d: ['M17 2 26 7 30 20 26 33 17 38 8 33 4 20 8 7Z', 'M12 12 22 12 25 20 22 28 12 28 9 20Z'] }, emerald: { n: 'Emerald', k: .92, d: ['M10 3H24L30 9V31L24 37H10L4 31V9Z', 'M13 10H21L24 13V27L21 30H13L10 27V13Z'] }, pear: { n: 'Pear', k: .96, d: ['M17 2 26 16 29 26 25 34 17 38 9 34 5 26 8 16Z', 'M17 13 22 21 22 28 17 31 12 28 12 21Z'] } };
+const pick = { stone: 'diamond', metal: 'gold', cut: 'round', ct: 1.5 }, cR = $('#cR'), ring = { p: 3, v: 0, on: false };
+const count = () => pick.cut === 'pear' ? 56 : 30, wrap = (f, n) => ((Math.round(f) % n) + n) % n;
+const drawRing = () => { if (!ring.on) return; const n = count(), want = wrap(ring.p, n); let f = -1; for (let d = 0; d <= n / 2 && f < 0; d++) for (const s of [want - d, want + d]) { const i = wrap(s, n); if (ring.m.blob[i] && ring.s.blob[i]) { f = i; break; } } if (f < 0) return; const a = ring.m.get(f), b = ring.s.get(f); if (!a || !b) return; const x = cR.getContext('2d'); x.imageSmoothingQuality = 'high'; x.clearRect(0, 0, cR.width, cR.height); x.drawImage(a, 0, 0, cR.width, cR.height); x.drawImage(b, 0, 0, cR.width, cR.height); for (const d of [1, -1, 2, -2]) { const g = wrap(f + d, n); if (ring.m.blob[g] && !ring.m.bm.has(g)) ring.m.get(g); if (ring.s.blob[g] && !ring.s.bm.has(g)) ring.s.get(g); } };
+const loadRing = () => { const n = count(), f = wrap(ring.p, n), md = `m-${pick.cut}-${pick.metal}`, sd = `s-${pick.cut}-${pick.stone}`; if (ring.m?.dir !== md) { ring.m?.stop(); ring.m = new Frames(md, n, true, drawRing).start(f); } if (ring.s?.dir !== sd) { ring.s?.stop(); ring.s = new Frames(sd, n, true, drawRing).start(f); } ring.on = true; drawRing(); };
+const price = () => { const s = STONES[pick.stone]; return Math.round((METALS[pick.metal].p + 620 + s.ct * Math.pow(pick.ct, 1.45) * CUTS[pick.cut].k) / 10) * 10; }; const shown = { v: 0 }, usd = v => '$' + Math.round(v).toLocaleString('en-US');
+const cL = $('#cL'), glow = { p: 4, to: 4, on: false }; const drawGlow = () => { if (!glow.on) return; const i = glow.f.near(clamp(Math.round(glow.p), 0, 23)); if (i < 0) return; const b = glow.f.get(i); if (b) cover(cL, b, .62); }; const loadGlow = () => { const d = 'l-' + pick.stone; if (glow.f?.dir === d) return; glow.f?.stop(); glow.f = new Frames(d, 24, false, drawGlow).start(Math.round(glow.p)); glow.on = true; };
+const say = () => { const S = STONES[pick.stone], M = METALS[pick.metal], C = CUTS[pick.cut], line = `${pick.ct.toFixed(1)} carat ${C.n.toLowerCase()} ${pick.stone} in ${M.s}`; body.dataset.stone = pick.stone; $('#word').textContent = S.n; $('#sumT').textContent = line; $('#vS').textContent = `${line}, ${usd(price())}. We bring it, and two more like it, to a private room.`; $('#ctN').textContent = pick.ct.toFixed(1); $('#ctM').textContent = `about ${(S.mm * Math.cbrt(pick.ct)).toFixed(1)} mm wide`; $('#ct').setAttribute('aria-valuetext', `${pick.ct.toFixed(1)} carat`); for (const [box, k] of [['#cards', 'stone'], ['#cuts', 'cut'], ['#metals', 'metal']]) $$(box + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === pick[k]))); $('#done').hidden = true; const out = $('#sumP'), to = price(); if (G && !still) G.to(shown, { v: to, duration: .7, ease: 'power3.out', overwrite: true, onUpdate: () => { out.textContent = usd(shown.v); } }); else out.textContent = usd(to); };
+const choose = (k, v) => { if (pick[k] === v) return; const was = count(); pick[k] = v; if (was !== count()) ring.p = ring.p / was * count() * (was === 30 ? .5 : 2); say(); if (ring.on) loadRing(); if (k === 'stone' && glow.on) loadGlow(); if (G && !still) { G.fromTo(cR, { scale: .95 }, { scale: 1, duration: .8, ease: 'elastic.out(1,.55)', overwrite: true }); if (k === 'stone') G.fromTo('#word', { yPercent: 14, opacity: 0 }, { yPercent: 0, opacity: .13, duration: .9, ease: 'expo.out', overwrite: true }); if (!down) ring.v = Math.max(ring.v, .55); } };
+for (const [k, s] of Object.entries(STONES)) { const b = el('button'); b.type = 'button'; b.dataset.k = k; b.style.setProperty('--c', s.c); if (s.t) b.style.setProperty('--t', s.t); b.append(el('b', null, s.n), el('span', null, '$' + (s.ct / 1000).toFixed(1) + 'k/ct'), el('small', null, s.d)); b.addEventListener('click', () => choose('stone', k)); $('#cards').append(b); }
+const NS = 'http://www.w3.org/2000/svg'; for (const [k, c] of Object.entries(CUTS)) { const b = el('button'), v = document.createElementNS(NS, 'svg'); b.type = 'button'; b.dataset.k = k; v.setAttribute('viewBox', '0 0 34 40'); v.setAttribute('aria-hidden', 'true'); c.d.forEach(d => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); v.append(p); }); b.append(v, el('span', null, c.n)); b.addEventListener('click', () => choose('cut', k)); $('#cuts').append(b); }
+for (const [k, m] of Object.entries(METALS)) { const b = el('button', null, m.n); b.type = 'button'; b.dataset.k = k; b.style.setProperty('--a', m.a); b.style.setProperty('--b', m.b); b.addEventListener('click', () => choose('metal', k)); $('#metals').append(b); }
+$('#ct').addEventListener('input', e => { pick.ct = +e.target.value; say(); });
+let down = null; cR.addEventListener('pointerdown', e => { down = { x: e.clientX, p: ring.p, l: ring.p }; ring.v = 0; cR.setPointerCapture(e.pointerId); $('#hint').classList.add('off'); }); cR.addEventListener('pointermove', e => { if (!down) return; const np = down.p + (e.clientX - down.x) / cR.clientWidth * 26; ring.v = np - ring.p; ring.p = np; drawRing(); }); for (const t of ['pointerup', 'pointercancel']) cR.addEventListener(t, () => { down = null; });
+cR.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); ring.p += d; drawRing(); $('#hint').classList.add('off'); } });
 
-/* ---------- live demo ---------- */
-  function demo(root, H) {
-    const { el, svgEl, G, reduced, toast } = H;
-    const STONES = [
-      { n: 'Montana sapphire', c1: '#7FB3D5', c2: '#1B4F72', cut: 'Oval brilliant · 0.82 ct', from: 'Rock Creek, Montana · mined by a family claim since 1994' },
-      { n: 'Tsavorite garnet', c1: '#7DCEA0', c2: '#145A32', cut: 'Cushion · 0.64 ct', from: 'Taita Hills, Kenya · traced through one cutter in Jaipur' },
-      { n: 'Padparadscha', c1: '#F5B7B1', c2: '#CB4335', cut: 'Oval · 0.55 ct', from: 'Ratnapura, Sri Lanka · unheated, certificate on file' },
-      { n: 'Recycled diamond', c1: '#FDFEFE', c2: '#AAB7B8', cut: 'Old mine cut · 0.40 ct', from: 'Re-set from a 1920s ring, recut by hand in Antwerp' }
-    ];
-    let si = 0;
-    const wrap = el('div', 'ss-wrap'), stage = el('div', 'ss-stage'), sv = svgEl('svg', { viewBox: '0 0 500 500', class: 'ss-svg', 'aria-hidden': 'true' });
-    const lens = el('div', 'ss-lens'), zoom = svgEl('svg', { viewBox: '0 0 500 500', class: 'ss-zoom', 'aria-hidden': 'true' }); lens.append(zoom);
-    stage.append(sv, lens); stage.setAttribute('role', 'img'); stage.setAttribute('aria-label', 'Ring under a jeweller’s loupe. Move the pointer to inspect.');
-    const panel = el('div', 'ss-panel'), chips = el('div', 'ss-chips'), info = el('div', 'ss-info');
-    STONES.forEach((s, i) => { const b = el('button', 'ss-chip'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === 0)); const g = el('i'); g.style.background = `radial-gradient(circle at 35% 30%, #fff, ${s.c1} 30%, ${s.c2})`; b.append(g, el('span', null, s.n)); b.addEventListener('click', () => { si = i; chips.querySelectorAll('.ss-chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); if (G && !reduced) G.fromTo('.ss-svg', { rotation: -8, scale: .95 }, { rotation: 0, scale: 1, duration: .8, ease: 'elastic.out(1,.5)', transformOrigin: '50% 50%' }); }); chips.append(b); });
-    const cta = el('button', 'btn pri', 'Commission with this stone'); cta.type = 'button'; cta.addEventListener('click', () => toast(`Noted: ${STONES[si].n}. Commissions open twice a year. We’ll write when they do.`));
-    panel.append(chips, info, cta); wrap.append(stage, panel); root.append(wrap);
-    function ring(svg, detail) {
-      const s = STONES[si]; svg.replaceChildren();
-      const defs = svgEl('defs'); const gold = svgEl('linearGradient', { id: 'gold' + (detail ? 'z' : ''), x1: 0, y1: 0, x2: 1, y2: 1 }); [['0', '#F7E7B4'], ['.4', '#C8A97E'], ['.7', '#8C6B3F'], ['1', '#E9D3A1']].forEach(([o, c]) => gold.append(svgEl('stop', { offset: o, 'stop-color': c })));
-      const gem = svgEl('radialGradient', { id: 'gem' + (detail ? 'z' : ''), cx: .4, cy: .35, r: .7 }); [['0', '#FFFFFF'], ['.25', s.c1], ['1', s.c2]].forEach(([o, c]) => gem.append(svgEl('stop', { offset: o, 'stop-color': c }))); defs.append(gold, gem); svg.append(defs);
-      svg.append(svgEl('rect', { width: 500, height: 500, fill: '#0E0D0C' }));
-      svg.append(svgEl('ellipse', { cx: 250, cy: 330, rx: 150, ry: 120, fill: 'none', stroke: `url(#gold${detail ? 'z' : ''})`, 'stroke-width': 26 }));
-      svg.append(svgEl('ellipse', { cx: 250, cy: 330, rx: 150, ry: 120, fill: 'none', stroke: 'rgba(255,255,255,.25)', 'stroke-width': 2 }));
-      // prongs + stone
-      [[-46, 0], [46, 0], [0, -40], [0, 40]].forEach(([dx, dy]) => svg.append(svgEl('rect', { x: 250 + dx * .9 - 5, y: 200 + dy * .9 - 16, width: 10, height: 28, rx: 5, fill: `url(#gold${detail ? 'z' : ''})` })));
-      svg.append(svgEl('ellipse', { cx: 250, cy: 200, rx: 56, ry: 46, fill: `url(#gem${detail ? 'z' : ''})` }));
-      for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; svg.append(svgEl('line', { x1: 250, y1: 200, x2: 250 + Math.cos(a) * 56, y2: 200 + Math.sin(a) * 46, stroke: 'rgba(255,255,255,.22)', 'stroke-width': detail ? .8 : 1 })); }
-      svg.append(svgEl('ellipse', { cx: 250, cy: 200, rx: 28, ry: 23, fill: 'none', stroke: 'rgba(255,255,255,.35)', 'stroke-width': 1 }));
-      svg.append(svgEl('ellipse', { cx: 232, cy: 184, rx: 10, ry: 6, fill: 'rgba(255,255,255,.8)', transform: 'rotate(-30 232 184)' }));
-      if (detail) { const t = svgEl('text', { x: 250, y: 455, 'text-anchor': 'middle', fill: '#C8A97E', 'font-size': 9, 'letter-spacing': 2 }); t.textContent = 'SABLE & STONE · 18K · HALLMARKED'; svg.append(t); for (let i = 0; i < 30; i++) svg.append(svgEl('circle', { cx: 110 + Math.random() * 280, cy: 230 + Math.random() * 220, r: .6, fill: 'rgba(255,255,255,.35)' })); }
-    }
-    function draw() { ring(sv, false); ring(zoom, true); const s = STONES[si]; info.replaceChildren(el('h3', null, s.n), el('p', 'ss-cut', s.cut), el('p', null, s.from)); }
-    const Z = 2.6;
-    function move(e) { const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; lens.style.left = x + 'px'; lens.style.top = y + 'px'; const lw = lens.offsetWidth; zoom.style.width = r.width * Z + 'px'; zoom.style.height = r.height * Z + 'px'; zoom.style.left = (-x * Z + lw / 2) + 'px'; zoom.style.top = (-y * Z + lw / 2) + 'px'; lens.style.opacity = 1; }
-    stage.addEventListener('pointermove', move); stage.addEventListener('pointerdown', move);
-    stage.addEventListener('pointerleave', () => { lens.style.opacity = 0; });
-    draw();
-    const r0 = () => stage.getBoundingClientRect(); setTimeout(() => { const r = r0(); move({ clientX: r.left + r.width * .5, clientY: r.top + r.height * .4 }); }, 300);
-  }
+/* ---------- the light ---------- */
+const light = $('#light'), lamp = $('#lamp'); let touched = 0; light.addEventListener('pointermove', e => { const r = light.getBoundingClientRect(), k = clamp((e.clientX - r.left) / r.width); touched = performance.now(); glow.to = k * 23; lamp.style.transform = `translate(${e.clientX - r.left}px, ${e.clientY - r.top}px)`; });
 
-  demo(document.getElementById('demo'), H);
+/* ---------- viewing ---------- */
+const want = {}; const row = (id, key, items) => items.forEach((t, i) => { const b = el('button'); b.type = 'button'; if (t.s) b.append(el('small', null, t.s)); b.append(t.b); if (!i) want[key] = t.v || t.b; b.setAttribute('aria-pressed', String(!i)); b.addEventListener('click', () => { want[key] = t.v || t.b; $$(id + ' button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('#done').hidden = true; }); $(id).append(b); });
+row('#city', 'city', ['London', 'New York', 'Dubai', 'Sydney'].map(b => ({ b }))); row('#day', 'day', [2, 3, 4, 5].map(i => { const d = new Date(Date.now() + i * 864e5), f = o => d.toLocaleDateString('en-US', o); return { s: f({ weekday: 'short' }), b: f({ day: 'numeric', month: 'short' }), v: f({ weekday: 'long', day: 'numeric', month: 'long' }) }; }));
+$('#book').addEventListener('click', () => { const d = $('#done'); d.hidden = false; d.textContent = `${want.city}, ${want.day}. On a live site this reaches your team with the exact ring attached. This is a concept, so nothing was sent.`; });
+
+/* ---------- start ---------- */
+const size = () => { [opening.cv, making.cv, cR, cL].forEach(fitCanvas); if (opening.on) opening.start(); if (making.on) making.start(); opening.draw(); making.draw(); drawRing(); drawGlow(); };
+say(); shown.v = price(); $('#sumP').textContent = usd(shown.v); if (still) opening.p = 1; [opening.cv, making.cv, cR, cL].forEach(fitCanvas); opening.start(); makeWords(0); openWords(0);
+const wake = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; wake.unobserve(e.target); ({ made: () => making.start(), design: loadRing, light: loadGlow })[e.target.id](); }), { rootMargin: '160% 0px' }); ['#made', '#design', '#light'].forEach(s => wake.observe($(s)));
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 140); });
+const tone = () => { const y = 40, at = s => { const r = $(s).getBoundingClientRect(); return r.top <= y && r.bottom > y; }; body.classList.toggle('on-light', at('#made')); body.classList.toggle('on-page', at('#design') || at('#visit')); }; addEventListener('scroll', tone, { passive: true }); tone();
+const seen = { design: false, light: false }; const eyes = new IntersectionObserver(es => es.forEach(e => { seen[e.target.id] = e.isIntersecting; if (e.target.id === 'design' && e.isIntersecting && !ring.hi && !still) { ring.hi = true; ring.v = .9; } }), { threshold: .2 }); eyes.observe($('#design')); eyes.observe(light);
+if (G && window.ScrollTrigger) { G.registerPlugin(ScrollTrigger); if (window.MotionPathPlugin) G.registerPlugin(MotionPathPlugin); }
+if (!still && G && window.Lenis) { const L = window.__lenis = new Lenis({ lerp: .11 }); if (window.ScrollTrigger) L.on('scroll', ScrollTrigger.update); G.ticker.add(t => L.raf(t * 1000)); G.ticker.lagSmoothing(0); $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = $(a.getAttribute('href')); if (t && !a.classList.contains('skip')) { e.preventDefault(); L.scrollTo(t, { duration: 1.6, lock: true }); } })); }
+if (!still && G && window.ScrollTrigger) G.matchMedia().add('(min-width:901px)', () => { G.from('#cards button', { x: -120, opacity: 0, duration: 1, stagger: .07, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '#design', start: 'top 55%' } }); G.from('.opts > *', { y: 40, opacity: 0, duration: .9, stagger: .07, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '#design', start: 'top 50%' } }); });
+let t0 = 0; const loop = t => { requestAnimationFrame(loop); const k = still ? 1 : 1 - Math.exp(-(t - t0) / 90); t0 = t;
+  for (const [f, w] of [[opening, openWords], [making, makeWords]]) { const p = f.read(); if (p == null || Math.abs(p - f.p) < 1e-5) continue; f.p = Math.abs(p - f.p) < 6e-4 ? p : f.p + (p - f.p) * k; f.draw(); w(f.p); }
+  if (seen.design && !down && Math.abs(ring.v) > .006) { ring.p += ring.v; ring.v *= .955; drawRing(); }
+  if (seen.light && glow.on) { if (!still && t - touched > 2600) glow.to = 11.5 + 11.5 * Math.sin(t / 2600); const was = Math.round(glow.p); glow.p += (glow.to - glow.p) * (still ? 1 : .14); if (Math.round(glow.p) !== was) drawGlow(); } }; requestAnimationFrame(loop);
 })();

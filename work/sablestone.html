@@ -1,198 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sable &amp; Stone — Small pieces, close attention | Bazozo</title>
-<meta name="description" content="Sable &amp; Stone is built around macro photography — every setting, every stone, seen at true detail.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0E0D0C">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'">
+<title>Sable &amp; Stone · Design your own ring</title>
+<meta name="description" content="Design an engagement ring in the browser: pick the stone, cut and metal, turn it, move the light and see the price change.">
 <link rel="canonical" href="https://bazozo.in/work/sablestone.html">
 <!-- seo -->
-<meta property="og:title" content="Sable &amp; Stone — Small pieces, close attention | Bazozo">
-<meta property="og:description" content="Sable &amp; Stone is built around macro photography — every setting, every stone, seen at true detail.">
+<meta property="og:title" content="Sable &amp; Stone">
+<meta property="og:description" content="Design an engagement ring in the browser: pick the stone, cut and metal, turn it, move the light and see the price change.">
 <meta property="og:url" content="https://bazozo.in/work/sablestone.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bazozo">
 <meta property="og:image" content="https://bazozo.in/images/share/sablestone.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://bazozo.in/work/sablestone.html#work", "name": "Sable & Stone", "url": "https://bazozo.in/work/sablestone.html", "description": "Sable & Stone is built around macro photography — every setting, every stone, seen at true detail.", "genre": "Website", "inLanguage": "en", "image": "https://bazozo.in/images/share/sablestone.jpg", "creator": {"@type": "Organization", "@id": "https://bazozo.in/#business", "name": "Bazozo Studio", "url": "https://bazozo.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bazozo", "item": "https://bazozo.in/"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://bazozo.in/website-development.html"}, {"@type": "ListItem", "position": 3, "name": "Sable & Stone", "item": "https://bazozo.in/work/sablestone.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://bazozo.in/work/sablestone.html#work", "name": "Sable & Stone", "url": "https://bazozo.in/work/sablestone.html", "description": "Design an engagement ring in the browser: pick the stone, cut and metal, turn it, move the light and see the price change.", "genre": "Website", "inLanguage": "en", "image": "https://bazozo.in/images/share/sablestone.jpg", "creator": {"@type": "Organization", "@id": "https://bazozo.in/#business", "name": "Bazozo Studio", "url": "https://bazozo.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bazozo", "item": "https://bazozo.in/"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://bazozo.in/website-development.html"}, {"@type": "ListItem", "position": 3, "name": "Sable & Stone", "item": "https://bazozo.in/work/sablestone.html"}]}]}</script>
 <!-- /seo -->
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#070B0C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Montserrat:wght@400;600&display=swap">
-<style>
-:root{
-  --bg:#0E0D0C;
-  --text:#EFE9E1;
-  --accent:#C8A97E;
-  --accent-2:#7A6A58;
-  --line:rgba(255,255,255,.12);
-  --panel:rgba(255,255,255,.04);
-  --menu-bg:#050505;
-  --menu-text:#EFE9E1;
-  --dim:color-mix(in srgb, var(--text) 64%, transparent);
-  --display:'Italiana', Georgia, serif;
-  --dw:400;
-  --body:'Montserrat', system-ui, sans-serif;
-  --ease:cubic-bezier(.7,0,.2,1);
-}
-*{ margin:0; padding:0; box-sizing:border-box; }
-[hidden]{ display:none !important; }
-html{ background:var(--bg); }
-html.lenis, html.lenis body{ height:auto; }
-.lenis.lenis-smooth{ scroll-behavior:auto !important; }
-body{ background:var(--bg); color:var(--text); font-family:var(--body); line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
-a{ color:inherit; text-decoration:none; }
-button, input, select{ font:inherit; color:inherit; }
-button{ cursor:pointer; border:none; background:none; }
-:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-.wrap{ max-width:1180px; margin:0 auto; padding:0 clamp(18px,4vw,48px); }
-.prog{ position:fixed; z-index:70; top:0; left:0; right:0; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; }
-/* nav */
-.nav{ position:fixed; z-index:65; top:0; left:0; right:0; display:flex; align-items:center; gap:18px; padding:18px clamp(18px,4vw,48px); transition:background .4s ease, padding .4s ease, box-shadow .4s ease; }
-.nav.scrolled{ background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(14px); padding-top:12px; padding-bottom:12px; box-shadow:0 1px 0 var(--line); }
-.logo{ font-family:var(--display); font-weight:var(--dw); font-size:22px; letter-spacing:-.01em; color:#fff; transition:color .4s ease; }
-.nav.scrolled .logo{ color:var(--text); }
-.nav .sp{ flex:1; }
-.nav .back{ font-size:13px; font-weight:600; color:#fff; opacity:.85; transition:color .4s ease, opacity .2s ease; }
-.nav.scrolled .back{ color:var(--text); }
-.nav .back:hover{ opacity:1; }
-.burger{ position:relative; z-index:80; width:48px; height:48px; border-radius:50%; background:var(--accent); display:grid; place-items:center; box-shadow:0 10px 26px -12px var(--accent); transition:transform .5s cubic-bezier(.34,1.56,.64,1); }
-.burger:hover{ transform:scale(1.08) rotate(-6deg); }
-.burger span{ position:absolute; left:14px; right:14px; height:2px; border-radius:2px; background:var(--bg); transition:transform .6s cubic-bezier(.68,-.6,.32,1.6), opacity .3s ease, width .4s ease; }
-.burger span:nth-child(1){ transform:translateY(-6px); } .burger span:nth-child(3){ transform:translateY(6px); right:22px; }
-.burger:hover span:nth-child(3){ right:14px; }
-.burger[aria-expanded="true"] span:nth-child(1){ transform:rotate(45deg); }
-.burger[aria-expanded="true"] span:nth-child(2){ opacity:0; transform:translateX(12px); }
-.burger[aria-expanded="true"] span:nth-child(3){ transform:rotate(-45deg); right:14px; }
-.menu{ position:fixed; z-index:60; inset:0; background:var(--menu-bg); color:var(--menu-text); display:flex; flex-direction:column; justify-content:center; padding:90px clamp(24px,6vw,80px) 40px; }
-.menu nav{ position:relative; display:flex; flex-direction:column; gap:4px; }
-.menu nav a{ font-family:var(--display); font-weight:var(--dw); font-size:clamp(38px,7vw,78px); line-height:1.08; display:flex; align-items:baseline; gap:18px; transition:color .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
-.menu nav a small{ font-family:var(--body); font-size:13px; opacity:.5; }
-.menu nav a:hover{ color:var(--accent); transform:translateX(14px); }
-.menu .mnote{ position:relative; margin-top:36px; font-size:14px; opacity:.6; max-width:420px; }
-.menu{ left:auto; width:min(440px,100%); box-shadow:-30px 0 80px rgba(0,0,0,.35); } .menu-back{ position:fixed; inset:0; z-index:59; background:rgba(0,0,0,.4); backdrop-filter:blur(4px); }
-/* buttons */
-.btn{ display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px; border-radius:10px; font-weight:600; font-size:15px; background:var(--accent); color:#111; }
-.btn.ghost{ background:transparent; color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
-.btn{ position:relative; background:transparent !important; color:var(--text) !important; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent); } .btn::before, .btn::after{ content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; border:2px solid transparent; } .btn::before{ border-top-color:var(--accent); border-right-color:var(--accent); transform:scale(0); transform-origin:0 0; transition:transform .45s ease; } .btn::after{ border-bottom-color:var(--accent); border-left-color:var(--accent); transform:scale(0); transform-origin:100% 100%; transition:transform .45s ease .15s; } .btn:hover::before, .btn:hover::after{ transform:scale(1); } .btn:hover{ color:var(--accent) !important; } .btn.pri{ background:var(--accent) !important; color:var(--bg) !important; box-shadow:none; } .btn.pri:hover{ background:transparent !important; color:var(--accent) !important; }
-/* hero */
-.hero{ position:relative; min-height:100vh; min-height:100svh; display:flex; align-items:flex-end; padding:120px 0 70px; overflow:hidden; color:#fff; }
-.hero .img{ position:absolute; inset:-8% 0 0; background:url('../images/sablestone.jpg') center/cover no-repeat; transform-origin:50% 60%; }
-.hero::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.15) 40%, rgba(0,0,0,.75)); }
-.hero .wrap{ position:relative; z-index:2; width:100%; }
-.kick{ display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
-.kick i{ width:28px; height:1.5px; background:var(--accent); }
-.hero h1{ margin-top:16px; font-family:var(--display); font-weight:var(--dw); font-size:clamp(46px,8.4vw,124px); line-height:.95; letter-spacing:-.02em; max-width:12ch; }
-.hero h1 .w{ display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.08em; }
-.hero h1 .w > span{ display:inline-block; }
-.hero p.lead{ margin-top:20px; max-width:520px; font-size:18px; opacity:.88; }
-.hero .acts{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-.cue{ position:absolute; z-index:2; right:clamp(18px,4vw,48px); bottom:34px; writing-mode:vertical-rl; font-size:11px; letter-spacing:.3em; text-transform:uppercase; opacity:.7; }
-/* sections */
-section.s{ padding:clamp(80px,12vw,150px) 0; }
-.lbl{ display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
-.lbl::before{ content:''; width:22px; height:1.5px; background:currentColor; }
-.story{ display:grid; grid-template-columns:1fr 1.25fr; gap:clamp(30px,6vw,90px); align-items:start; }
-.story h2, .details h2, .demo-h h2, .cta h2{ margin-top:14px; font-family:var(--display); font-weight:var(--dw); font-size:clamp(34px,5vw,64px); line-height:1.02; letter-spacing:-.015em; }
-.story p{ font-size:clamp(17px,1.7vw,21px); line-height:1.65; color:var(--dim); }
-.story p + p{ margin-top:18px; }
-.story p:first-child::first-letter{ font-family:var(--display); font-weight:var(--dw); float:left; font-size:3.4em; line-height:.9; padding:6px 10px 0 0; color:var(--accent); }
-.feats{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:44px; }
-.feat{ position:relative; padding:28px 26px 30px; border-radius:20px; background:var(--panel); border:1px solid var(--line); overflow:hidden; transition:transform .5s cubic-bezier(.34,1.56,.64,1), border-color .3s ease; }
-.feat::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; transition:transform .5s var(--ease); }
-.feat:hover{ transform:translateY(-6px); border-color:color-mix(in srgb, var(--accent) 50%, transparent); }
-.feat:hover::after{ transform:scaleX(1); }
-.feat .n{ font-family:var(--display); font-weight:var(--dw); font-size:44px; color:var(--accent); line-height:1; }
-.feat h3{ margin-top:18px; font-size:19px; font-weight:600; }
-.feat p{ margin-top:8px; color:var(--dim); font-size:15px; }
-.demo-sec{ background:color-mix(in srgb, var(--text) 3%, var(--bg)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-.demo-h{ display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:end; margin-bottom:34px; }
-.demo-h p{ color:var(--dim); font-size:17px; }
-#demo{ position:relative; }
-.cta{ text-align:center; }
-.cta h2{ max-width:14ch; margin-left:auto; margin-right:auto; }
-.cta p{ margin:14px auto 30px; color:var(--dim); max-width:460px; }
-.foot{ padding:30px 0 calc(34px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--line); font-size:13px; color:var(--dim); }
-.foot .wrap{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
-.foot b{ color:var(--text); font-weight:600; }
-.foot a{ color:var(--accent); }
-.rv{ opacity:0; transform:translateY(30px); }
-.toast{ position:fixed; z-index:90; left:50%; bottom:24px; transform:translateX(-50%); padding:12px 18px; border-radius:12px; background:var(--text); color:var(--bg); font-size:14px; font-weight:600; box-shadow:0 20px 40px rgba(0,0,0,.25); max-width:calc(100% - 32px); }
-@media(max-width:860px){ .story, .demo-h{ grid-template-columns:1fr; } .feats{ grid-template-columns:1fr; } .nav .back{ display:none; } .cue{ display:none; } }
-@media (prefers-reduced-motion: reduce){ *{ transition-duration:.01ms !important; animation:none !important; } .rv{ opacity:1; transform:none; } }
-/* ---------- demo widget ---------- */
-.ss-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; }
-.ss-stage{ position:relative; border-radius:4px; overflow:hidden; cursor:none; touch-action:none; border:1px solid var(--line); }
-.ss-svg{ display:block; width:100%; height:auto; }
-.ss-lens{ position:absolute; width:190px; height:190px; margin:-95px 0 0 -95px; border-radius:50%; overflow:hidden; pointer-events:none; opacity:0; box-shadow:0 0 0 3px #C8A97E, 0 0 0 9px rgba(14,13,12,.85), 0 20px 50px rgba(0,0,0,.6); transition:opacity .3s ease; }
-.ss-zoom{ position:absolute; max-width:none; }
-.ss-chips{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.ss-chip{ display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:2px; text-align:left; font-size:13.5px; letter-spacing:.02em; transition:border-color .3s ease, background .3s ease; }
-.ss-chip i{ width:22px; height:22px; border-radius:50%; flex:none; box-shadow:0 0 10px rgba(255,255,255,.2); }
-.ss-chip[aria-pressed="true"]{ border-color:var(--accent); background:rgba(200,169,126,.08); }
-.ss-info{ margin:24px 0; padding-top:20px; border-top:1px solid var(--line); }
-.ss-info h3{ font-family:var(--display); font-size:40px; font-weight:400; letter-spacing:.02em; }
-.ss-cut{ color:var(--accent); font-size:13px; letter-spacing:.14em; text-transform:uppercase; margin:6px 0 10px; }
-.ss-info p:last-child{ color:var(--dim); }
-@media(max-width:860px){ .ss-wrap{ grid-template-columns:1fr; } }
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sablestone.css?v=2">
 </head>
-<body>
-<div class="prog" id="prog"></div>
-<header class="nav" id="nav">
-  <a class="logo" href="#top">Sable &amp; Stone</a><span class="sp"></span>
-  <a class="back" href="../index.html#work">← Bazozo</a>
-  <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-</header>
-<div class="menu" id="menu" data-variant="2" hidden>
-  <nav aria-label="Site"><a href="#story"><small>01</small>Story</a><a href="#details"><small>02</small>Details</a><a href="#demo-sec"><small>03</small>Try it</a><a href="#cta"><small>04</small>Start a commission</a><a href="../index.html#work"><small>05</small>Bazozo</a></nav>
-  <p class="mnote">Jewelry Brand · Sable &amp; Stone is built around macro photography — every setting, every stone, seen at true detail.</p>
-</div>
+<body data-stone="diamond">
+<a class="skip" href="#design">Skip to the ring designer</a>
+<header class="top"><a class="mark" href="#top">Sable &amp; Stone</a><nav aria-label="Page"><a href="#made">How it is made</a><a href="#light">The light</a></nav><a class="btn" href="#design">Design a ring</a></header>
 <main id="top">
-  <section class="hero">
-    <div class="img" id="heroImg" role="img" aria-label="Sable &amp; Stone"></div>
-    <div class="wrap">
-      <span class="kick"><i></i>Jewelry Brand</span>
-      <h1 id="h1"><span class="w"><span>Small</span></span> <span class="w"><span>pieces,</span></span> <span class="w"><span>close</span></span> <span class="w"><span>attention</span></span></h1>
-      <p class="lead">Sable &amp; Stone is built around macro photography — every setting, every stone, seen at true detail.</p>
-      <div class="acts"><a class="btn pri" href="#demo-sec">Try it live ↓</a><a class="btn ghost" href="#cta">Start a commission</a></div>
-    </div>
-    <span class="cue">Scroll</span>
-  </section>
-  <section class="s" id="story"><div class="wrap story">
-    <div class="rv"><span class="lbl">The story</span><h2>Macro Photography</h2></div>
-    <div class="rv"><p>Sable &amp; Stone works in small precious-metal runs, each piece photographed at macro scale so the actual craftsmanship — not just the silhouette — is visible before purchase.</p><p>Every piece page includes the stone's origin and the setting technique used, because provenance matters as much as design.</p></div>
-  </div></section>
-  <section class="s" id="details" style="padding-top:0"><div class="wrap details">
-    <span class="lbl rv">What sets it apart</span><h2 class="rv">Built around the details that matter</h2>
-    <div class="feats"><article class="feat rv"><span class="n">01</span><h3>Macro Photography</h3><p>Every piece is shot at true macro detail, not a lifestyle model shot.</p></article><article class="feat rv"><span class="n">02</span><h3>Stone Provenance</h3><p>Origin and ethical sourcing notes accompany every gemstone used.</p></article><article class="feat rv"><span class="n">03</span><h3>Made-to-Order Sizing</h3><p>Rings and bands are made to exact size on order, not stocked in guessed sizes.</p></article></div>
-  </div></section>
-  <section class="s demo-sec" id="demo-sec"><div class="wrap">
-    <div class="demo-h"><div class="rv"><span class="lbl">Try it live</span><h2>Look closer</h2></div><p class="rv">Move the loupe over the ring. Pick a stone to see its cut and provenance.</p></div>
-    <div id="demo" class="rv"></div>
-  </div></section>
-  <section class="s cta" id="cta"><div class="wrap">
-    <span class="lbl rv">Sable &amp; Stone</span><h2 class="rv">Commission a piece</h2><p class="rv">Custom commissions open twice a year.</p>
-    <a class="btn pri rv" href="../index.html#contact">Start a commission →</a>
-  </div></section>
-</main>
-<style>.bz-about{max-width:880px;margin:56px auto 32px;padding:26px 28px;border-radius:18px;border:1px solid rgba(127,127,127,.28);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(127,127,127,.06)}.bz-about h2{font:700 20px/1.25 Unbounded,system-ui,sans-serif;margin:0 0 10px}.bz-about p{margin:0 0 10px;opacity:.88}.bz-about .bz-links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}.bz-about .bz-links a{padding:9px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-weight:600;font-size:14px;color:inherit}@media(max-width:600px){.bz-about{margin:40px 16px 24px;padding:20px}}</style>
-<section class="bz-about" aria-labelledby="bzAboutTitle">
-  <h2 id="bzAboutTitle">About Sable &amp; Stone</h2>
-  <p>Jewelry brand site built around macro product photography. Sable &amp; Stone is a website concept designed and built by Bazozo Studio to show the kind of websites and online stores we ship — the screens above are a working, interactive build, and the brand is fictional.</p>
-  <p>Want something like this for your business? Bazozo Studio takes websites and online stores from first sketch to launch, with a written quote before any work starts and full code ownership on final payment.</p>
-  <nav class="bz-links" aria-label="Related"><a href="../index.html#services">What we build &rarr;</a><a href="../index.html#contact">Start a project</a></nav>
+<section class="open" id="open" aria-label="Sable &amp; Stone">
+  <div class="pin">
+    <canvas id="cO" role="img" aria-label="Light travels along a gold ring in the dark, up to a large diamond, until the whole ring is visible."></canvas>
+    <h1 class="name" id="name"><span>Sable</span><b class="vh"> &amp; </b><span>Stone</span></h1>
+    <picture class="over" id="over"><source media="(max-aspect-ratio:1/1)" srcset="sablestone/top/m059.webp"><img src="sablestone/top/d089.webp" alt="" width="1600" height="900"></picture>
+    <div class="hello" id="hello"><p class="big">Your ring,<br>before it exists.</p><p>Choose the stone. Turn it. Move the light. Then have it made.</p><a class="btn lit" href="#design">Design a ring</a></div>
+    <p class="end" id="end">One ring at a time, made to your size.</p>
+  </div>
 </section>
-<footer class="foot"><div class="wrap"><span>© <span id="year"></span> · <b>Interactive Architecture &amp; Production Build by Bazozo Studio</b> · Concept project</span><a href="../index.html#work">← Back to Bazozo</a></div></footer>
-<div class="toast" id="toast" role="status" hidden></div>
+
+<section class="made" id="made" aria-labelledby="mT">
+  <div class="pin">
+    <canvas id="cM" role="img" aria-label="A rough crystal is cut into a diamond, gold grains melt into a bar, the bar is bent into a band, the stones are set and the ring goes into its box."></canvas>
+    <h2 class="vh" id="mT">How a ring is made</h2>
+    <ol class="steps" id="steps">
+      <li>It starts as<br>a rock.</li><li>Every cut lets<br>more light in.</li><li>The gold arrives<br>as grain.</li><li>Melted, poured,<br>drawn long.</li><li>Bent until<br>the ends meet.</li><li>18 small stones.<br>Then yours.</li><li>And then<br>it goes home.</li>
+    </ol>
+    <i class="bar" aria-hidden="true"><i id="bar"></i></i>
+  </div>
+</section>
+
+<section class="design" id="design" aria-labelledby="dT">
+  <h2 class="vh" id="dT">Design your ring</h2>
+  <div class="word" id="word" aria-hidden="true">Diamond</div>
+  <div class="stage"><canvas id="cR" tabindex="0" role="img" aria-label="Your ring. Drag, or use the left and right arrow keys, to turn it."></canvas><p class="hint" id="hint">Drag to turn</p></div>
+  <div class="cards" id="cards" role="group" aria-label="Stone"></div>
+  <div class="opts">
+    <fieldset class="cuts" id="cuts"><legend>Cut</legend></fieldset>
+    <fieldset class="metals" id="metals"><legend>Metal</legend></fieldset>
+    <label class="ct"><span>Carat <b id="ctN">1.5</b><em id="ctM"></em></span><input id="ct" type="range" min="0.5" max="4" step="0.1" value="1.5"></label>
+    <div class="sum" aria-live="polite"><p id="sumT"></p><strong id="sumP"></strong><a class="btn dark" href="#visit">See it in person</a></div>
+  </div>
+</section>
+
+<section class="light" id="light" aria-labelledby="lT">
+  <canvas id="cL" role="img" aria-label="The stone up close. Move the pointer or drag sideways to move the light."></canvas>
+  <i class="lamp" id="lamp" aria-hidden="true"></i>
+  <div class="l-t"><h2 id="lT">Move the light.</h2><p>A good stone looks alive when anything around it moves. This is yours, up close.</p></div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="vT">
+  <div class="v-l"><h2 id="vT">Now see it<br>on your hand.</h2><p id="vS"></p></div>
+  <div class="v-r">
+    <div class="pick" id="city" role="group" aria-label="Choose a city"></div>
+    <div class="pick" id="day" role="group" aria-label="Choose a day"></div>
+    <button type="button" class="btn dark big" id="book">Book a private viewing</button>
+    <p class="done" id="done" role="status" hidden></p>
+  </div>
+</section>
+</main>
+<footer class="foot"><p>Sable &amp; Stone is a concept by <a href="../index.html">Bazozo Studio</a>. The brand, rings and prices are samples.</p><div><a class="btn lit" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%20opened%20Sable%20%26%20Stone.%20I%20want%20a%20ring%20designer%20like%20this%20for%20my%20jewellery%20business." target="_blank" rel="noopener noreferrer">Get this for your jewellery store</a><a class="btn line" href="../website-development.html">See how we build it</a></div></footer>
+<noscript><p class="nojs">This page needs JavaScript to turn the ring. Write to hello@bazozo.in and we will show you.</p></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
-<script src="sablestone.js" defer></script>
+<script src="sablestone.js?v=2" defer></script>
 </body>
 </html>

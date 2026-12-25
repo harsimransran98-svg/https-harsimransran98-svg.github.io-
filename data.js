@@ -39,7 +39,7 @@ const projects = [
 {cat:'web',title:'Salt & Cedar',desc:'Restaurant site with a tasting-menu scroll experience.'},
 {cat:'web',title:'Glasshouse Ventures',desc:'Real-estate developer site with 3D building walkthroughs.'},
 {cat:'web',title:'Wax Type Foundry',desc:'Type foundry storefront selling custom display typefaces.'},
-{cat:'web',title:'Sable & Stone',desc:'Jewelry brand site built around macro product photography.'},
+{cat:'web',title:'Sable & Stone',desc:'Ring designer that shows the stone, cut, metal and price live, with a film of how the ring is made.'},
 {cat:'web',title:'Driftwood Films',desc:'Documentary site with a 35mm filmstrip, storyboard toggle and commentary.'},
 {cat:'web',title:'Verano Studio',desc:'Fashion label site with a cinematic full-bleed lookbook scroll.'},
 {cat:'web',title:'Nordlys Architecture',desc:'Nordic architecture site with an interactive floorplan & elevation explorer.'},
