@@ -37,7 +37,7 @@ const projects = [
 {cat:'web',title:'Lumen Optics',desc:'Eyewear brand site with a try-before-you-buy AR teaser.'},
 {cat:'web',title:'Hollow Point',desc:'Sound & motion lab with a live easing editor and spatial audio.'},
 {cat:'web',title:'Salt & Cedar',desc:'Restaurant site with a tasting-menu scroll experience.'},
-{cat:'web',title:'Glasshouse Ventures',desc:'Real-estate developer site with 3D building walkthroughs.'},
+{cat:'web',title:'Glasshouse Ventures',desc:'Property page for homes not built yet: scroll through a day and see the sun in every room.'},
 {cat:'web',title:'Wax Type Foundry',desc:'Type foundry storefront selling custom display typefaces.'},
 {cat:'web',title:'Sable & Stone',desc:'Ring designer that shows the stone, cut, metal and price live, with a film of how the ring is made.'},
 {cat:'web',title:'Driftwood Films',desc:'Documentary site with a 35mm filmstrip, storyboard toggle and commentary.'},
