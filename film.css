@@ -160,3 +160,6 @@ fieldset{ border:0; margin:0 0 30px; padding:0; } legend{ margin-bottom:12px; fo
 @media (max-width:1000px){ .brief{ grid-template-columns:minmax(0, 1fr); } .brief-m{ position:static; } }
 @media (max-width:760px){ .cur button{ padding:0 12px; font-size:15px; } .bud-n button{ margin-left:0; } }
 @media (max-width:760px){ #lineB::before{ content:""; position:absolute; z-index:-1; inset:-90px -60px -140px; background:linear-gradient(0deg, rgba(10,16,24,.94) 45%, rgba(10,16,24,0)); } }
+
+/* homepage: parts below the screen are skipped until core.js wakes them */
+.home main > section:not(#start):not(.up), .home .foot:not(.up){ content-visibility:auto; contain-intrinsic-size:auto 1000px; }

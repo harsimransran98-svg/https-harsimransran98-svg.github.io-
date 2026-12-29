@@ -13,6 +13,15 @@ const hasG = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined'
 if (still) document.documentElement.classList.add('still');
 if (hasG) gsap.registerPlugin(ScrollTrigger);
 
+/* ---------- homepage: the parts below the screen sleep at first (film.css) and wake one by one while the browser is idle,
+   so a slow phone never has to lay out the whole page in one go ---------- */
+const asleep = new Map((document.body.classList.contains('home') ? $$('main > section:not(#start), .foot') : []).map(s => [s, []]));
+const rouse = s => { const jobs = asleep.get(s); if (!jobs) return; asleep.delete(s); s.classList.add('up'); jobs.forEach(f => f()); if (!asleep.size && hasG) ScrollTrigger.refresh(); };
+const wakeAll = () => { if (!asleep.size) return; [...asleep.keys()].forEach(rouse); lenis?.resize(); };
+/* runs now, or as soon as the section around this element is awake */
+const wake = (el, fn) => { const s = el.closest('main > section, .foot'); asleep.has(s) ? asleep.get(s).push(fn) : fn(); };
+if (asleep.size) { const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 400 }) : f => setTimeout(f, 50), next = () => { const s = asleep.keys().next().value; if (s) { rouse(s); requestAnimationFrame(() => idle(next)); } }, begin = () => scrollY > 10 || location.hash.length > 1 ? wakeAll() : idle(next); document.readyState === 'complete' ? setTimeout(begin) : addEventListener('load', () => setTimeout(begin)); }
+
 /* ---------- basics ---------- */
 $('#year').textContent = String(new Date().getFullYear());
 let lenis = null;
@@ -20,7 +29,7 @@ if (!still && typeof Lenis !== 'undefined') { lenis = new Lenis({ lerp: .1 }); l
 const burger = $('#burger'), menu = $('#menu'); let open = false;
 function setMenu(v) { if (open === v) return; open = v; $$('main, .foot').forEach(x => { x.inert = v; }); burger.setAttribute('aria-expanded', String(v)); burger.setAttribute('aria-label', v ? 'Close menu' : 'Open menu'); if (v) { menu.hidden = false; menu.getBoundingClientRect(); menu.classList.add('open'); lenis?.stop(); burger.closest('.nav').classList.remove('over'); } else { menu.classList.remove('open'); lenis?.start(); setTimeout(() => { if (!open) menu.hidden = true; }, 700); navState(); } }
 burger.addEventListener('click', () => setMenu(!open)); addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = $(a.getAttribute('href')); if (!t) return; e.preventDefault(); setMenu(false); if (a.getAttribute('href') === '#top') { lenis ? lenis.scrollTo(0) : scrollTo(0, 0); return; } lenis ? lenis.scrollTo(t, { offset: 0, duration: 1.4 }) : t.scrollIntoView(); }));
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = $(a.getAttribute('href')); if (!t) return; e.preventDefault(); wakeAll(); setMenu(false); if (a.getAttribute('href') === '#top') { lenis ? lenis.scrollTo(0) : scrollTo(0, 0); return; } lenis ? lenis.scrollTo(t, { offset: 0, duration: 1.4 }) : t.scrollIntoView(); }));
 $$('.btn').forEach(b => b.addEventListener('pointerenter', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', e.clientX - r.left + 'px'); b.style.setProperty('--y', e.clientY - r.top + 'px'); }));
 
 /* nav: hides on the way down, turns white over films */
@@ -34,7 +43,7 @@ const portrait = () => innerWidth / innerHeight < .85;
 /* resolves on the visitor's first scroll, touch, key or pointer move */
 const moved = new Promise(r => { if (scrollY > 10) r(); ['scroll', 'touchstart', 'pointermove', 'wheel', 'keydown'].forEach(e => addEventListener(e, () => r(), { once: true, passive: true })); });
 class Film {
-  constructor(canvas, dirs) { this.c = canvas; this.x = canvas.getContext('2d'); this.dirs = dirs; this.want = 0; this.set(); addEventListener('resize', () => { this.set(); this.fit(); }); this.fit(); }
+  constructor(canvas, dirs) { this.c = canvas; this.x = canvas.getContext('2d'); this.dirs = dirs; this.want = 0; this.set(); addEventListener('resize', () => { this.set(); this.fit(); }); wake(canvas, () => this.fit()); }
   set() { const d = this.dirs[portrait() ? 1 : 0]; if (this.d === d) return; this.d = d; this.bm?.forEach(b => b.close()); this.bm = new Map(); this.wip = new Set(); this.busy = this.busy || 0; this.last = -1; this.im = new Array(d.n); this.ok = new Array(d.n).fill(false); this.started && this.load(); }
   url(i) { return `${document.body.dataset.root || ''}images/film/${this.d.dir}/f${String(i + 1).padStart(3, '0')}.webp`; }
   /* coarse to fine, so a fast scroll always has a frame to show. With `head` (0..1) only the opening part and a coarse
@@ -72,7 +81,7 @@ const show = (el, o, y = 0, blur = 0) => { el.style.opacity = o.toFixed(3); el.s
 if (!still) {
   if ($('.hero-copy')) gsap.from('.hero-copy p, .hero-copy .cta', { y: 24, opacity: 0, duration: .9, stagger: .08, delay: .35, ease: 'expo.out', clearProps: 'all' });
   /* big headings slide in sideways with speed blur, once */
-  $$('.h-big, .contact h2').forEach(h => gsap.from(h, { x: () => Math.min(120, innerWidth * .08), opacity: 0, filter: 'blur(16px)', duration: 1, ease: 'expo.out', clearProps: 'filter,transform', scrollTrigger: { trigger: h, start: 'top 86%' } }));
+  $$('.h-big, .contact h2').forEach(h => wake(h, () => gsap.from(h, { x: () => Math.min(120, innerWidth * .08), opacity: 0, filter: 'blur(16px)', duration: 1, ease: 'expo.out', clearProps: 'filter,transform', scrollTrigger: { trigger: h, start: 'top 86%' } })));
 }
 /* ---------- films: play only while visible ---------- */
 $$('video[data-src]').forEach(v => { if (v.closest('.grid')) return; new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '100px' }).observe(v); });
@@ -100,5 +109,5 @@ $$('.pick').forEach(g => $$('button', g).forEach(b => { b.setAttribute('aria-pre
 })();
 if ($('#sendWa')) write();
 $('#teardown')?.addEventListener('submit', e => { e.preventDefault(); const raw = $('#tdUrl').value.trim(); let u = null; try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw); if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(u.hostname)) u = null; } catch { u = null; } $('#tdErr').hidden = !!u; if (u) window.open('https://wa.me/917347500770?text=' + encodeURIComponent(`Hi Bazozo, I'd like the free website review for ${u.hostname}.`), '_blank', 'noopener'); });
-return { $, $$, mk, clamp, seg, lerp, io, out, reduce, fine, hasG, still, lenis, over, navState, portrait, Film, moved, near, finder, show };
+return { $, $$, mk, clamp, seg, lerp, io, out, reduce, fine, hasG, still, lenis, over, navState, portrait, Film, moved, near, finder, show, wake };
 })();

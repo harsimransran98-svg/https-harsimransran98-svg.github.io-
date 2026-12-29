@@ -1,7 +1,7 @@
 /* Homepage: scroll-driven product film. The shared engine lives in core.js. */
 (() => {
 'use strict';
-const { $, $$, mk, clamp, seg, lerp, io, out, reduce, fine, hasG, still, lenis, over, navState, portrait, Film, moved, near, show, finder } = BZ;
+const { $, $$, mk, clamp, seg, lerp, io, out, reduce, fine, hasG, still, lenis, over, navState, portrait, Film, moved, near, show, finder, wake } = BZ;
 Object.assign(over, { swatch: 0 });
 const total = projects.length; $$('[data-total]').forEach(n => { n.textContent = String(total); });
 
@@ -41,7 +41,8 @@ Object.entries(scenes).forEach(([n, [s, rest]]) => {
 });
 if (!still) {
   const mm = gsap.matchMedia();
-  mm.add('(min-width:761px)', () => { gsap.from('.phones img', { yPercent: i => 60 + i * 30, ease: 'none', scrollTrigger: { trigger: '.b-apps', start: 'top bottom', end: 'bottom 75%', scrub: 1 } }); gsap.from('.foot-word', { yPercent: 55, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: 1 } }); });
+  wake($('#services'), () => mm.add('(min-width:761px)', () => { gsap.from('.phones img', { yPercent: i => 60 + i * 30, ease: 'none', scrollTrigger: { trigger: '.b-apps', start: 'top bottom', end: 'bottom 75%', scrub: 1 } }); }));
+  wake($('.foot'), () => mm.add('(min-width:761px)', () => { gsap.from('.foot-word', { yPercent: 55, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: 1 } }); }));
 }
 
 /* ---------- demo 1: messy text becomes a table ---------- */
@@ -51,7 +52,7 @@ if (!still) {
   const mess = [[.03, 14, -5], [.4, 40, 4], [.71, 10, -3], [.12, 74, 6], [.55, 92, -7], [.3, 8, 3], [.74, 66, 8], [.05, 118, -4], [.36, 128, 7], [.62, 142, -4], [.18, 156, 5], [.44, 66, -6]]; let clean = false;
   const place = anim => { const W = body.clientWidth, wide = cells.map(([c]) => c.offsetWidth); cells.forEach(([c, i, j], k) => { const m = mess[k], v = clean ? { x: j === 2 ? W - 18 - wide[k] : j ? W * .42 : 18, y: 12 + i * 47, rotation: 0 } : { x: Math.min(W - wide[k] - 8, m[0] * W), y: m[1], rotation: m[2] }; if (hasG) anim ? gsap.to(c, { ...v, duration: .8, delay: k * .025, ease: clean ? 'expo.inOut' : 'expo.out' }) : gsap.set(c, v); }); lines.forEach((l, i) => { l.style.top = 47 * (i + 1) + 1 + 'px'; if (hasG) gsap.to(l, { scaleX: clean ? 1 : 0, duration: anim ? .7 : 0, delay: anim && clean ? .45 + i * .08 : 0, ease: 'expo.out' }); }); };
   btn.addEventListener('click', () => { clean = !clean; btn.textContent = clean ? 'Mess it up again' : 'Clean this up'; $('.ext-bar span').textContent = clean ? 'orders.xlsx' : 'orders.txt'; place(!reduce); });
-  place(false); document.fonts?.ready.then(() => place(false)); addEventListener('resize', () => place(false));
+  wake(body, () => { place(false); document.fonts?.ready.then(() => place(false)); addEventListener('resize', () => place(false)); });
 })();
 /* ---------- demo 2: booking slots ---------- */
 (() => { const box = $('#slots'), msg = $('#slotMsg'); [['10:00'], ['10:30', 1], ['11:15'], ['12:00'], ['14:30', 1], ['15:15'], ['16:00', 1], ['17:30'], ['18:15']].forEach(([t, x]) => { const b = mk('button', null, t); b.type = 'button'; b.disabled = !!x; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { $$('button', box).forEach(o => o.setAttribute('aria-pressed', String(o === b))); msg.textContent = `Booked for ${t}. No phone call needed.`; }); box.append(b); }); })();
@@ -69,7 +70,7 @@ function card(p) {
 }
 const match = p => (active === 'all' || p.cat === active) && (!query || found.has(p));
 let found = new Set(); const texts = projects.map(p => `${p.title} ${p.desc || ''} ${catMap[p.cat].label} ${findWords(p)}`.toLowerCase());
-function render(from = 0) { const l = projects.filter(match), n = l.slice(from, shown).map(card); from ? grid.append(...n) : grid.replaceChildren(...n); $('#workCount').textContent = l.length ? `Showing ${Math.min(shown, l.length)} of ${l.length}` : ''; $('#empty').hidden = l.length > 0; more.parentElement.hidden = shown >= l.length; if (!still) { if (from || render.ready) gsap.from(n, { y: 40, opacity: 0, duration: .7, stagger: .03, ease: 'expo.out', clearProps: 'all' }); ScrollTrigger.refresh(); } render.ready = true; }
+function render(from = 0) { const l = projects.filter(match), n = l.slice(from, shown).map(card); from ? grid.append(...n) : grid.replaceChildren(...n); $('#workCount').textContent = l.length ? `Showing ${Math.min(shown, l.length)} of ${l.length}` : ''; $('#empty').hidden = l.length > 0; more.parentElement.hidden = shown >= l.length; if (!still) { if (from || render.ready) gsap.from(n, { y: 40, opacity: 0, duration: .7, stagger: .03, ease: 'expo.out', clearProps: 'all' }); if (render.ready) ScrollTrigger.refresh(); } render.ready = true; }
 categories.forEach(c => { if (c.key !== 'all' && !projects.some(p => p.cat === c.key)) return; const b = mk('button', 'chip', name(c)); b.type = 'button'; b.setAttribute('aria-pressed', String(c.key === 'all')); b.addEventListener('click', () => { active = c.key; shown = 12; $$('.chip', fl).forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); }); fl.append(b); });
 more.addEventListener('click', () => { const f = shown; shown += 12; render(f); }); let qt; $('#search').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { query = e.target.value.trim().toLowerCase(); const h = query ? finder(query, texts) : []; found = new Set(projects.filter((_, i) => h[i])); shown = 12; render(); }, 150); }); render();
 })();
