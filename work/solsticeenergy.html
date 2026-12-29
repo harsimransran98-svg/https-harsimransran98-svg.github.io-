@@ -1,206 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Solstice Energy — Power you can watch happen | Bazozo</title>
-<meta name="description" content="Solstice Energy&#x27;s site runs a live impact-metric dashboard — real generation data, not projected estimates.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0B1D2A">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'">
+<title>Solstice Energy · Catch the sun, keep the evening</title>
+<meta name="description" content="Follow one ball of sunlight from the roof to the battery, the kettle and the car, then plan your own roof and see what it can run.">
 <link rel="canonical" href="https://bazozo.in/work/solsticeenergy.html">
 <!-- seo -->
-<meta property="og:title" content="Solstice Energy — Power you can watch happen | Bazozo">
-<meta property="og:description" content="Solstice Energy&#x27;s site runs a live impact-metric dashboard — real generation data, not projected estimates.">
+<meta property="og:title" content="Solstice Energy">
+<meta property="og:description" content="Follow one ball of sunlight from the roof to the battery, the kettle and the car, then plan your own roof and see what it can run.">
 <meta property="og:url" content="https://bazozo.in/work/solsticeenergy.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bazozo">
 <meta property="og:image" content="https://bazozo.in/images/share/solsticeenergy.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://bazozo.in/work/solsticeenergy.html#work", "name": "Solstice Energy", "url": "https://bazozo.in/work/solsticeenergy.html", "description": "Solstice Energy's site runs a live impact-metric dashboard — real generation data, not projected estimates.", "genre": "Website", "inLanguage": "en", "image": "https://bazozo.in/images/share/solsticeenergy.jpg", "creator": {"@type": "Organization", "@id": "https://bazozo.in/#business", "name": "Bazozo Studio", "url": "https://bazozo.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bazozo", "item": "https://bazozo.in/"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://bazozo.in/website-development.html"}, {"@type": "ListItem", "position": 3, "name": "Solstice Energy", "item": "https://bazozo.in/work/solsticeenergy.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://bazozo.in/work/solsticeenergy.html#work", "name": "Solstice Energy", "url": "https://bazozo.in/work/solsticeenergy.html", "description": "Follow one ball of sunlight from the roof to the battery, the kettle and the car, then plan your own roof and see what it can run.", "genre": "Website", "inLanguage": "en", "image": "https://bazozo.in/images/share/solsticeenergy.jpg", "creator": {"@type": "Organization", "@id": "https://bazozo.in/#business", "name": "Bazozo Studio", "url": "https://bazozo.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bazozo", "item": "https://bazozo.in/"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://bazozo.in/website-development.html"}, {"@type": "ListItem", "position": 3, "name": "Solstice Energy", "item": "https://bazozo.in/work/solsticeenergy.html"}]}]}</script>
 <!-- /seo -->
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#B9C6FF">
+<link rel="preload" as="image" href="solstice/d/f000.webp" media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="solstice/m/f000.webp" media="(max-aspect-ratio:1/1)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Inter:wght@400;600&display=swap">
-<style>
-:root{
-  --bg:#0B1D2A;
-  --text:#F1F5F9;
-  --accent:#FFB703;
-  --accent-2:#22C55E;
-  --line:rgba(255,255,255,.12);
-  --panel:rgba(255,255,255,.04);
-  --menu-bg:#050505;
-  --menu-text:#F1F5F9;
-  --dim:color-mix(in srgb, var(--text) 64%, transparent);
-  --display:'Bricolage Grotesque', Georgia, serif;
-  --dw:800;
-  --body:'Inter', system-ui, sans-serif;
-  --ease:cubic-bezier(.7,0,.2,1);
-}
-*{ margin:0; padding:0; box-sizing:border-box; }
-[hidden]{ display:none !important; }
-html{ background:var(--bg); }
-html.lenis, html.lenis body{ height:auto; }
-.lenis.lenis-smooth{ scroll-behavior:auto !important; }
-body{ background:var(--bg); color:var(--text); font-family:var(--body); line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
-a{ color:inherit; text-decoration:none; }
-button, input, select{ font:inherit; color:inherit; }
-button{ cursor:pointer; border:none; background:none; }
-:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-.wrap{ max-width:1180px; margin:0 auto; padding:0 clamp(18px,4vw,48px); }
-.prog{ position:fixed; z-index:70; top:0; left:0; right:0; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; }
-/* nav */
-.nav{ position:fixed; z-index:65; top:0; left:0; right:0; display:flex; align-items:center; gap:18px; padding:18px clamp(18px,4vw,48px); transition:background .4s ease, padding .4s ease, box-shadow .4s ease; }
-.nav.scrolled{ background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(14px); padding-top:12px; padding-bottom:12px; box-shadow:0 1px 0 var(--line); }
-.logo{ font-family:var(--display); font-weight:var(--dw); font-size:22px; letter-spacing:-.01em; color:#fff; transition:color .4s ease; }
-.nav.scrolled .logo{ color:var(--text); }
-.nav .sp{ flex:1; }
-.nav .back{ font-size:13px; font-weight:600; color:#fff; opacity:.85; transition:color .4s ease, opacity .2s ease; }
-.nav.scrolled .back{ color:var(--text); }
-.nav .back:hover{ opacity:1; }
-.burger{ position:relative; z-index:80; width:48px; height:48px; border-radius:50%; background:var(--accent); display:grid; place-items:center; box-shadow:0 10px 26px -12px var(--accent); transition:transform .5s cubic-bezier(.34,1.56,.64,1); }
-.burger:hover{ transform:scale(1.08) rotate(-6deg); }
-.burger span{ position:absolute; left:14px; right:14px; height:2px; border-radius:2px; background:var(--bg); transition:transform .6s cubic-bezier(.68,-.6,.32,1.6), opacity .3s ease, width .4s ease; }
-.burger span:nth-child(1){ transform:translateY(-6px); } .burger span:nth-child(3){ transform:translateY(6px); right:22px; }
-.burger:hover span:nth-child(3){ right:14px; }
-.burger[aria-expanded="true"] span:nth-child(1){ transform:rotate(45deg); }
-.burger[aria-expanded="true"] span:nth-child(2){ opacity:0; transform:translateX(12px); }
-.burger[aria-expanded="true"] span:nth-child(3){ transform:rotate(-45deg); right:14px; }
-.menu{ position:fixed; z-index:60; inset:0; background:var(--menu-bg); color:var(--menu-text); display:flex; flex-direction:column; justify-content:center; padding:90px clamp(24px,6vw,80px) 40px; }
-.menu nav{ position:relative; display:flex; flex-direction:column; gap:4px; }
-.menu nav a{ font-family:var(--display); font-weight:var(--dw); font-size:clamp(38px,7vw,78px); line-height:1.08; display:flex; align-items:baseline; gap:18px; transition:color .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
-.menu nav a small{ font-family:var(--body); font-size:13px; opacity:.5; }
-.menu nav a:hover{ color:var(--accent); transform:translateX(14px); }
-.menu .mnote{ position:relative; margin-top:36px; font-size:14px; opacity:.6; max-width:420px; }
-.menu{ clip-path:circle(0% at calc(100% - 44px) 40px); }
-/* buttons */
-.btn{ display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px; border-radius:10px; font-weight:600; font-size:15px; background:var(--accent); color:#111; }
-.btn.ghost{ background:transparent; color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
-.btn .roll{ display:inline-block; overflow:hidden; height:1.3em; line-height:1.3em; vertical-align:middle; } .btn .roll span{ display:block; transition:transform .5s cubic-bezier(.7,0,.2,1); } .btn:hover .roll span{ transform:translateY(-100%); } .btn{ transition:background .35s ease, color .35s ease; } .btn.pri:hover{ background:var(--accent-2); }
-/* hero */
-.hero{ position:relative; min-height:100vh; min-height:100svh; display:flex; align-items:flex-end; padding:120px 0 70px; overflow:hidden; color:#fff; }
-.hero .img{ position:absolute; inset:-8% 0 0; background:url('../images/solsticeenergy.jpg') center/cover no-repeat; transform-origin:50% 60%; }
-.hero::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.15) 40%, rgba(0,0,0,.75)); }
-.hero .wrap{ position:relative; z-index:2; width:100%; }
-.kick{ display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
-.kick i{ width:28px; height:1.5px; background:var(--accent); }
-.hero h1{ margin-top:16px; font-family:var(--display); font-weight:var(--dw); font-size:clamp(46px,8.4vw,124px); line-height:.95; letter-spacing:-.02em; max-width:12ch; }
-.hero h1 .w{ display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.08em; }
-.hero h1 .w > span{ display:inline-block; }
-.hero p.lead{ margin-top:20px; max-width:520px; font-size:18px; opacity:.88; }
-.hero .acts{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-.cue{ position:absolute; z-index:2; right:clamp(18px,4vw,48px); bottom:34px; writing-mode:vertical-rl; font-size:11px; letter-spacing:.3em; text-transform:uppercase; opacity:.7; }
-/* sections */
-section.s{ padding:clamp(80px,12vw,150px) 0; }
-.lbl{ display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
-.lbl::before{ content:''; width:22px; height:1.5px; background:currentColor; }
-.story{ display:grid; grid-template-columns:1fr 1.25fr; gap:clamp(30px,6vw,90px); align-items:start; }
-.story h2, .details h2, .demo-h h2, .cta h2{ margin-top:14px; font-family:var(--display); font-weight:var(--dw); font-size:clamp(34px,5vw,64px); line-height:1.02; letter-spacing:-.015em; }
-.story p{ font-size:clamp(17px,1.7vw,21px); line-height:1.65; color:var(--dim); }
-.story p + p{ margin-top:18px; }
-.story p:first-child::first-letter{ font-family:var(--display); font-weight:var(--dw); float:left; font-size:3.4em; line-height:.9; padding:6px 10px 0 0; color:var(--accent); }
-.feats{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:44px; }
-.feat{ position:relative; padding:28px 26px 30px; border-radius:20px; background:var(--panel); border:1px solid var(--line); overflow:hidden; transition:transform .5s cubic-bezier(.34,1.56,.64,1), border-color .3s ease; }
-.feat::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; transition:transform .5s var(--ease); }
-.feat:hover{ transform:translateY(-6px); border-color:color-mix(in srgb, var(--accent) 50%, transparent); }
-.feat:hover::after{ transform:scaleX(1); }
-.feat .n{ font-family:var(--display); font-weight:var(--dw); font-size:44px; color:var(--accent); line-height:1; }
-.feat h3{ margin-top:18px; font-size:19px; font-weight:600; }
-.feat p{ margin-top:8px; color:var(--dim); font-size:15px; }
-.demo-sec{ background:color-mix(in srgb, var(--text) 3%, var(--bg)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-.demo-h{ display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:end; margin-bottom:34px; }
-.demo-h p{ color:var(--dim); font-size:17px; }
-#demo{ position:relative; }
-.cta{ text-align:center; }
-.cta h2{ max-width:14ch; margin-left:auto; margin-right:auto; }
-.cta p{ margin:14px auto 30px; color:var(--dim); max-width:460px; }
-.foot{ padding:30px 0 calc(34px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--line); font-size:13px; color:var(--dim); }
-.foot .wrap{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
-.foot b{ color:var(--text); font-weight:600; }
-.foot a{ color:var(--accent); }
-.rv{ opacity:0; transform:translateY(30px); }
-.toast{ position:fixed; z-index:90; left:50%; bottom:24px; transform:translateX(-50%); padding:12px 18px; border-radius:12px; background:var(--text); color:var(--bg); font-size:14px; font-weight:600; box-shadow:0 20px 40px rgba(0,0,0,.25); max-width:calc(100% - 32px); }
-@media(max-width:860px){ .story, .demo-h{ grid-template-columns:1fr; } .feats{ grid-template-columns:1fr; } .nav .back{ display:none; } .cue{ display:none; } }
-@media (prefers-reduced-motion: reduce){ *{ transition-duration:.01ms !important; animation:none !important; } .rv{ opacity:1; transform:none; } }
-/* ---------- demo widget ---------- */
-.so-wrap{ display:grid; grid-template-columns:1.3fr 1fr; gap:22px; }
-.so-live, .so-calc{ padding:24px; border-radius:22px; background:rgba(255,255,255,.04); border:1px solid var(--line); }
-.so-head{ display:flex; align-items:center; gap:10px; font-size:14px; }
-.so-dot{ width:9px; height:9px; border-radius:50%; background:var(--accent-2); box-shadow:0 0 0 0 rgba(34,197,94,.6); animation:soPulse 1.6s infinite; }
-.so-dot.night{ background:#64748B; animation:none; }
-@keyframes soPulse{ 70%{ box-shadow:0 0 0 10px rgba(34,197,94,0); } }
-.so-time{ margin-left:auto; font-variant-numeric:tabular-nums; color:var(--dim); font-size:13px; }
-.so-kpis{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:18px 0; }
-.so-kpis b{ display:block; font-family:var(--display); font-weight:var(--dw); font-size:30px; color:var(--accent); font-variant-numeric:tabular-nums; }
-.so-kpis span{ font-size:12px; color:var(--dim); }
-.so-chart{ width:100%; height:auto; display:block; }
-.so-calc{ display:flex; flex-direction:column; gap:16px; }
-.so-l{ font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin-bottom:8px; }
-.so-bv{ font-family:var(--display); font-size:26px; }
-.so-range{ width:100%; accent-color:var(--accent); margin-top:6px; }
-.so-seg{ display:flex; gap:6px; }
-.so-seg button{ flex:1; height:40px; border-radius:10px; border:1px solid var(--line); font-weight:600; font-size:14px; transition:all .25s ease; }
-.so-seg button[aria-pressed="true"]{ background:var(--accent); color:#0B1D2A; border-color:var(--accent); }
-.so-res{ display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:16px; border-radius:16px; background:rgba(34,197,94,.08); border:1px solid rgba(34,197,94,.3); }
-.so-res b{ display:block; font-family:var(--display); font-weight:var(--dw); font-size:24px; color:var(--accent-2); }
-.so-res span{ font-size:12px; color:var(--dim); }
-@media(max-width:860px){ .so-wrap{ grid-template-columns:1fr; } .so-kpis{ grid-template-columns:1fr 1fr; } }
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Albert+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="solstice.css?v=1">
 </head>
 <body>
-<div class="prog" id="prog"></div>
-<header class="nav" id="nav">
-  <a class="logo" href="#top">Solstice Energy</a><span class="sp"></span>
-  <a class="back" href="../index.html#work">← Bazozo</a>
-  <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-</header>
-<div class="menu" id="menu" data-variant="1" hidden>
-  <nav aria-label="Site"><a href="#story"><small>01</small>Story</a><a href="#details"><small>02</small>Details</a><a href="#demo-sec"><small>03</small>Try it</a><a href="#cta"><small>04</small>Check eligibility</a><a href="../index.html#work"><small>05</small>Bazozo</a></nav>
-  <p class="mnote">Solar Startup · Solstice Energy's site runs a live impact-metric dashboard — real generation data, not projected estimates.</p>
-</div>
+<a class="skip" href="#plan">Skip to the roof planner</a>
+<header class="top"><a class="mark" href="#top">Solstice</a><a class="btn " href="#plan"><i aria-hidden="true"></i><span>Plan my roof</span></a></header>
 <main id="top">
-  <section class="hero">
-    <div class="img" id="heroImg" role="img" aria-label="Solstice Energy"></div>
-    <div class="wrap">
-      <span class="kick"><i></i>Solar Startup</span>
-      <h1 id="h1"><span class="w"><span>Power</span></span> <span class="w"><span>you</span></span> <span class="w"><span>can</span></span> <span class="w"><span>watch</span></span> <span class="w"><span>happen</span></span></h1>
-      <p class="lead">Solstice Energy's site runs a live impact-metric dashboard — real generation data, not projected estimates.</p>
-      <div class="acts"><a class="btn pri" href="#demo-sec">Try it live ↓</a><a class="btn ghost" href="#cta">Check eligibility</a></div>
+<section class="run" id="run" aria-labelledby="h1"><div class="pin">
+  <canvas id="film" role="img" aria-label="A ball of sunlight drops onto a toy house with solar panels, rolls down a red marble run into a battery, and after dark rolls out again to switch on a lamp, a kettle and a car."></canvas>
+  <h1 id="h1"><span>Catch</span> <span>the sun</span><b class="vh">.</b></h1>
+  <div class="sub" id="sub"><p>Rooftop solar and batteries, planned around the things you switch on.</p><p class="hint">Scroll to let it drop</p></div>
+  <p class="cap" id="cap" aria-live="off"></p>
+</div></section>
+
+<section class="plan" id="plan" aria-labelledby="pT">
+  <div class="p-h"><h2 id="pT">What can your roof run?</h2><p>One ball is one unit of electricity, the same kWh you see on your bill. Fill the roof, then switch things on.</p></div>
+  <div class="mach">
+    <div class="left">
+      <fieldset class="city"><legend>Where is your roof?</legend><div id="city"></div></fieldset>
+      <div class="roof"><div class="tiles" id="tiles" role="group" aria-label="Your roof. Tap a space to add or remove a panel."></div></div>
+      <div class="cnt"><button type="button" class="pm" id="less" aria-label="One panel less"></button><p id="cnt"></p><button type="button" class="pm plus" id="more" aria-label="One panel more"></button></div>
     </div>
-    <span class="cue">Scroll</span>
-  </section>
-  <section class="s" id="story"><div class="wrap story">
-    <div class="rv"><span class="lbl">The story</span><h2>Live Impact Dashboard</h2></div>
-    <div class="rv"><p>Solstice installs residential and small-commercial solar systems, and the site's dashboard pulls live generation data from installed systems (anonymized), not marketing projections.</p><p>Every install page shows real payback timelines from comparable past installs, not a generic calculator estimate.</p></div>
-  </div></section>
-  <section class="s" id="details" style="padding-top:0"><div class="wrap details">
-    <span class="lbl rv">What sets it apart</span><h2 class="rv">Built around the details that matter</h2>
-    <div class="feats"><article class="feat rv"><span class="n">01</span><h3>Live Impact Dashboard</h3><p>Real, anonymized generation data from installed systems updates continuously.</p></article><article class="feat rv"><span class="n">02</span><h3>Real Payback Timelines</h3><p>Payback estimates are based on comparable completed installs, not generic formulas.</p></article><article class="feat rv"><span class="n">03</span><h3>Incentive Finder</h3><p>Local and federal incentive eligibility is checked automatically by address.</p></article></div>
-  </div></section>
-  <section class="s demo-sec" id="demo-sec"><div class="wrap">
-    <div class="demo-h"><div class="rv"><span class="lbl">Try it live</span><h2>Watch the power happen</h2></div><p class="rv">Live output from a demo rooftop, plus a savings calculator for yours.</p></div>
-    <div id="demo" class="rv"></div>
-  </div></section>
-  <section class="s cta" id="cta"><div class="wrap">
-    <span class="lbl rv">Solstice Energy</span><h2 class="rv">Check your savings</h2><p class="rv">Takes two minutes, no sales call required.</p>
-    <a class="btn pri rv" href="../index.html#contact">Check eligibility →</a>
-  </div></section>
-</main>
-<style>.bz-about{max-width:880px;margin:56px auto 32px;padding:26px 28px;border-radius:18px;border:1px solid rgba(127,127,127,.28);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(127,127,127,.06)}.bz-about h2{font:700 20px/1.25 Unbounded,system-ui,sans-serif;margin:0 0 10px}.bz-about p{margin:0 0 10px;opacity:.88}.bz-about .bz-links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}.bz-about .bz-links a{padding:9px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-weight:600;font-size:14px;color:inherit}@media(max-width:600px){.bz-about{margin:40px 16px 24px;padding:20px}}</style>
-<section class="bz-about" aria-labelledby="bzAboutTitle">
-  <h2 id="bzAboutTitle">About Solstice Energy</h2>
-  <p>Solar startup site with live impact-metric dashboards. Solstice Energy is a website concept designed and built by Bazozo Studio to show the kind of websites and online stores we ship — the screens above are a working, interactive build, and the brand is fictional.</p>
-  <p>Want something like this for your business? Bazozo Studio takes websites and online stores from first sketch to launch, with a written quote before any work starts and full code ownership on final payment.</p>
-  <nav class="bz-links" aria-label="Related"><a href="../index.html#services">What we build &rarr;</a><a href="../index.html#contact">Start a project</a></nav>
+    <div class="jar"><canvas id="jar" role="img" aria-label="A jar of sunlight balls, one for each spare unit of electricity in an average day."></canvas><p class="big" id="big" aria-live="polite"></p></div>
+  </div>
+  <div class="uses" id="uses" role="group" aria-label="Things to switch on"></div>
+  <div class="cost"><p id="cost"></p><label><span>You pay for a unit now</span><output id="rN" for="rate"></output><input type="range" id="rate" min="0.12" max="0.6" step="0.01" value="0.3"></label></div>
+  <p class="small">Daily yearly averages for a clear, sun-facing roof with 430 W panels. Winter days give fewer balls, summer days more. Prices are samples.</p>
 </section>
-<footer class="foot"><div class="wrap"><span>© <span id="year"></span> · <b>Interactive Architecture &amp; Production Build by Bazozo Studio</b> · Concept project</span><a href="../index.html#work">← Back to Bazozo</a></div></footer>
-<div class="toast" id="toast" role="status" hidden></div>
+
+<section class="way" id="way" aria-labelledby="wT">
+  <h2 id="wT">From hello to switched on.</h2>
+  <div class="road" id="road"><svg viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true"><path id="rail" d="M-60 70 C 260 70 340 70 520 130 S 1130 180 1100 330 S 700 420 420 420 S 40 520 130 640 S 700 700 1260 690"/></svg><i class="ball" id="roll" aria-hidden="true"></i>
+   <ol><li><h3>We stand on your roof</h3><p>One visit to measure the shade, the angle and the fuse box.</p></li><li><h3>You get one price</h3><p>Panels, battery, scaffold and paperwork in a single number.</p></li><li><h3>One day of drilling</h3><p>The crew arrives at eight and takes the ladders home by five.</p></li><li><h3>The first ball drops</h3><p>We switch it on together and show you where to watch.</p></li></ol></div>
+</section>
+
+<section class="end" id="end" aria-labelledby="eT"><h2 id="eT"></h2><button type="button" class="sun" id="book"><span>Book the<br>roof visit</span></button><p id="done" role="status"></p></section>
+</main>
+<footer class="foot"><p>Solstice Energy is a concept by <a href="../index.html">Bazozo Studio</a>. The company and its prices are samples.</p><div><a class="btn " href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%20opened%20Solstice.%20I%20want%20a%20page%20like%20this%20for%20my%20solar%20company." target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i><span>Get this for your company</span></a><a class="btn line" href="../website-development.html"><i aria-hidden="true"></i><span>See how we build it</span></a></div></footer>
+<noscript><p class="nojs">This page needs JavaScript to roll the ball. Write to hello@bazozo.in and we will show you.</p></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
-<script src="solsticeenergy.js" defer></script>
+<script src="solstice.js?v=1" defer></script>
 </body>
 </html>

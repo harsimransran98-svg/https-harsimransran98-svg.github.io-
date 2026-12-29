@@ -59,7 +59,7 @@ const projects = [
 {cat:'web',title:'The Quiet Room',desc:'Meditation app landing page with ambient soundscape cues.'},
 {cat:'web',title:'Foundry Bike Co',desc:'Custom bicycle builder with a live configurator microsite.'},
 {cat:'web',title:'Marlow & Finch',desc:'Independent bookshop site with reading-list curation features.'},
-{cat:'web',title:'Solstice Energy',desc:'Solar startup site with live impact-metric dashboards.'},
+{cat:'web',title:'Solstice Energy',desc:'Solar site where one ball of sunlight runs the house, with a roof planner that shows what it can power.'},
 {cat:'web',title:'Blackletter Press',desc:'Independent publisher site with typographic book reveals.'},
 {cat:'chrome',title:'PriceEcho',desc:'Coupon finder that tests codes at checkout, plus price-drop alerts.'},
 {cat:'chrome',title:'MetaPeek',desc:'Inspects a page\'s SEO tags and metadata at a glance.'},
