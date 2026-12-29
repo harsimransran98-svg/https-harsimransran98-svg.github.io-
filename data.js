@@ -46,7 +46,7 @@ const projects = [
 {cat:'web',title:'Aether Labs',desc:'Deep-tech startup site built around a WebGL particle hero.'},
 {cat:'web',title:'Marrow Studio',desc:'Tattoo collective site with a magnified flash sheet and live price calculator.'},
 {cat:'web',title:'Fjord Capital',desc:'AI finance SaaS landing page with a live ROI & revenue calculator.'},
-{cat:'web',title:'Stonebridge Law',desc:'Law firm site with a restrained, editorial layout system.'},
+{cat:'web',title:'Stonebridge Law',desc:'Law firm site where a glass lens turns small print into plain English, with a red pen for sample contracts.'},
 {cat:'web',title:'Nomad Supply Co',desc:'Outdoor gear brand with trail-mapped product storytelling.'},
 {cat:'web',title:'Halcyon Health',desc:'Private clinic site with a results timeline and live appointment picker.'},
 {cat:'web',title:'Ironclad Fitness',desc:'Gym membership site driven by kinetic typography.'},
