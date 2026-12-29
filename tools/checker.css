@@ -1,0 +1,41 @@
+/* Chrome extension 2027 checker. Loads after film.css and doc.css; --bg, --text and --accent come from film.css,
+   --stage and --stage-ink are set on the page. The three result colours are here. */
+:root{ --ok:#0E7A4B; --mind:#9A5B00; --bad:#C62F0A; }
+.vh{ position:absolute !important; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+[hidden]{ display:none !important; }
+
+/* opening: the question and the four dates */
+.ck-hero{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.02fr); align-items:center; gap:clamp(30px, 5vw, 90px); min-height:min(88svh, 780px); padding:110px var(--pad) 60px; overflow:clip; }
+.ck-t h1{ font-size:clamp(46px, 6.7vw, 116px); text-wrap:balance; } .ck-t p{ margin:26px 0 30px; max-width:34ch; font-size:clamp(18px, 1.5vw, 22px); line-height:1.4; text-wrap:pretty; }
+.ck-t .cta{ justify-content:flex-start; }
+.pads{ list-style:none; display:grid; grid-template-columns:repeat(2, minmax(0, 210px)); justify-content:center; gap:clamp(26px, 2.6vw, 42px) clamp(18px, 2.2vw, 36px); }
+.pad{ position:relative; aspect-ratio:1/1.1; color:#111216; rotate:-3deg; } .pad:nth-child(2){ rotate:2.5deg; translate:0 -14px; } .pad:nth-child(3){ rotate:2deg; } .pad:nth-child(4){ rotate:-2deg; translate:0 -10px; }
+.pad i, .leaf{ position:absolute; inset:0; border-radius:14px; background:#fff; } .pad i{ box-shadow:0 0 0 .5px rgba(17,18,22,.3); } .pad i:nth-child(1){ translate:0 9px; box-shadow:0 0 0 .5px rgba(17,18,22,.3), 0 26px 40px -14px rgba(4,12,50,.7); } .pad i:nth-child(2){ translate:0 6px; } .pad i:nth-child(3){ translate:0 3px; }
+.leaf{ overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding-bottom:16px; }
+.mo{ display:flex; justify-content:space-between; padding:9px 16px; background:#111216; color:#fff; font-weight:500; font-size:16px; } .mo span + span{ opacity:.65; font-weight:400; } .end .mo{ background:var(--accent); color:#111216; } .end .mo span + span{ opacity:1; }
+.dy{ padding:0 14px; font-weight:650; font-size:clamp(70px, 7.4vw, 118px); letter-spacing:-.075em; line-height:.8; } [data-pad="jan"] .dy{ font-size:clamp(42px, 4.4vw, 68px); letter-spacing:-.065em; line-height:1; } .wh{ padding:0 16px; font-size:15px; font-weight:500; line-height:1.2; }
+.tag{ position:absolute; right:-10px; bottom:-13px; padding:6px 12px; border-radius:99px; background:#EFC55B; color:#17130D; font-size:14px; font-weight:600; line-height:1.2; white-space:nowrap; transition:background-color .3s, color .3s; } .pad[data-s="ok"] .tag{ background:#BFEBD3; } .pad[data-s="bad"] .tag{ background:#17130D; color:#fff; }
+
+/* the check: your side left, the result right and always in view */
+.ck{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:clamp(28px, 4vw, 72px); padding:clamp(56px, 6vw, 100px) var(--pad) 0; scroll-margin-top:0; }
+.ck-in{ display:grid; gap:clamp(48px, 5vw, 76px); align-content:start; min-width:0; } .ck-in h2, .card h2{ font-size:clamp(30px, 3vw, 46px); letter-spacing:-.05em; line-height:1.02; } .note{ margin:12px 0 20px; color:var(--soft); font-size:17px; } .note code{ color:var(--text); }
+.drop{ border-radius:26px; background:#111216; color:#fff; overflow:hidden; box-shadow:0 0 0 0 var(--accent); transition:box-shadow .25s, transform .35s var(--ease); } .drop:focus-within{ box-shadow:0 0 0 3px var(--accent); } .drop.over{ box-shadow:0 0 0 5px var(--accent); transform:scale(1.012); }
+.drop textarea{ display:block; width:100%; min-height:270px; resize:vertical; border:0; outline:0; background:none; color:#E9EAEE; padding:22px 24px; font:400 16px/1.55 ui-monospace, Consolas, Menlo, monospace; tab-size:2; } .drop textarea::placeholder{ color:#9A9FAB; }
+.drop-b{ display:flex; flex-wrap:wrap; gap:8px; padding:14px 16px 16px; border-top:1px solid rgba(255,255,255,.14); } .drop-b .btn{ min-height:44px; } .drop-b .btn-line{ background:none; } .err{ margin-top:12px; color:var(--bad); font-weight:500; } .err:empty{ display:none; }
+.ckq{ border:0; margin:0; padding:26px 0 0; min-width:0; } .ckq + .ckq{ margin-top:26px; border-top:1px solid var(--line); } .ckq legend{ color:var(--text); float:left; width:100%; padding:0; font-weight:600; font-size:21px; letter-spacing:-.03em; line-height:1.25; } .ckq legend + *{ clear:both; } .ckq p{ padding-top:6px; color:var(--soft); font-size:16px; line-height:1.45; }
+.opts{ display:flex; flex-wrap:wrap; gap:8px; padding-top:14px; } .opts label{ position:relative; cursor:pointer; } .opts input{ position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer; } .opts span{ display:flex; align-items:center; min-height:46px; padding:0 18px; border-radius:99px; background:var(--panel); font-size:16px; font-weight:500; transition:background-color .2s, color .2s, transform .3s var(--ease); } .opts label:hover span{ background:#dfe3ec; } .opts label:active span{ transform:scale(.96); } .opts input:checked + span{ background:var(--stage); color:#fff; } .opts input:focus-visible + span{ outline:3px solid var(--accent); outline-offset:3px; }
+
+.ck-out{ min-width:0; } .card{ position:sticky; top:84px; max-height:calc(100svh - 104px); overflow-y:auto; overscroll-behavior:auto; padding:clamp(22px, 2.4vw, 36px); border-radius:30px; background:var(--panel); scrollbar-width:thin; }
+.card h2{ transition:color .3s; } .card[data-s="ok"] h2{ color:var(--ok); } .card[data-s="mind"] h2{ color:var(--mind); } .card[data-s="bad"] h2{ color:var(--bad); } #outP{ margin-top:8px; color:var(--soft); font-size:16px; }
+.dates{ list-style:none; margin-top:22px; border-top:1px solid var(--line); } .dates li{ display:grid; grid-template-columns:minmax(0, 11.5em) minmax(0, 1fr); gap:4px 18px; padding:12px 0; border-bottom:1px solid var(--line); font-size:16px; line-height:1.35; } .dates b{ display:block; font-weight:600; } .left{ color:var(--soft); font-size:15px; } .dates p{ position:relative; padding-left:28px; color:var(--soft); }
+.dates p::before{ content:""; position:absolute; left:0; top:.1em; width:18px; height:18px; border-radius:50%; box-shadow:inset 0 0 0 2px rgba(17,18,22,.25); display:grid; place-items:center; font:700 13px/1 var(--font); color:#fff; transition:background-color .3s; } .dates [data-s] p{ color:var(--text); } .dates [data-s=""] p{ color:var(--soft); } .dates [data-s="ok"] p::before{ content:"✓"; background:var(--ok); box-shadow:none; } .dates [data-s="mind"] p::before{ content:"?"; background:var(--mind); box-shadow:none; } .dates [data-s="bad"] p::before{ content:"!"; background:var(--bad); box-shadow:none; }
+.grp{ margin-top:28px; } .grp h3{ display:inline-block; padding:7px 14px; border-radius:99px; font-size:15px; letter-spacing:-.01em; line-height:1.2; color:#fff; background:var(--soft); } .grp.stop h3{ background:var(--bad); } .grp.fix h3{ background:var(--mind); } .grp ul{ list-style:none; } .grp li{ padding:14px 0; } .grp li + li{ border-top:1px solid var(--line); } .grp h4{ margin:0; font-size:18px; font-weight:600; letter-spacing:-.025em; line-height:1.25; } .grp li p{ margin-top:4px; font-size:16px; line-height:1.45; color:var(--soft); overflow-wrap:anywhere; }
+.acts{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; } .tiny{ margin-top:12px; font-size:15px; color:var(--soft); }
+
+@media (max-width:900px){
+  .ck-hero{ grid-template-columns:1fr; gap:34px; min-height:0; padding:96px var(--pad) 58px; } .pads{ grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; justify-content:stretch; }
+  .leaf{ padding-bottom:9px; } .pad i, .leaf{ border-radius:10px; } .mo{ padding:5px 8px; font-size:14px; } .mo span + span, .wh{ display:none; } .dy, [data-pad="jan"] .dy{ padding:0 7px 4px; } .dy{ font-size:clamp(40px, 13vw, 90px); } [data-pad="jan"] .dy{ font-size:clamp(22px, 7.2vw, 50px); }
+  .tag{ right:auto; left:50%; bottom:-24px; padding:5px 9px; font-size:13px; transform:translateX(-50%); } .pad:nth-child(odd) .tag{ bottom:-34px; }
+  .ck{ grid-template-columns:1fr; } .card{ position:static; max-height:none; margin-inline:-6px; }
+}
+@media (max-width:480px){ .ck-t h1{ font-size:clamp(44px, 13.6vw, 64px); } .ck-t p{ margin:18px 0 22px; } .dates li{ grid-template-columns:1fr; } .acts .btn{ width:100%; } .drop textarea{ min-height:210px; padding:18px; } }

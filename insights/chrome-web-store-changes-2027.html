@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Chrome Web Store Changes 2027: Dates and What to Do — Bazozo</title>
+<meta name="description" content="New privacy form in January 2027, old publishing API blocked from April 6 and switched off on June 30. Who is affected, and what to do before each date.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#FF5A1F">
+<link rel="canonical" href="https://bazozo.in/insights/chrome-web-store-changes-2027.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bazozo">
+<meta property="og:title" content="Chrome Web Store Changes 2027: Dates and What to Do — Bazozo">
+<meta property="og:description" content="New privacy form in January 2027, old publishing API blocked from April 6 and switched off on June 30. Who is affected, and what to do before each date.">
+<meta property="og:url" content="https://bazozo.in/insights/chrome-web-store-changes-2027.html">
+<meta property="og:image" content="https://bazozo.in/images/share/chrome-2027.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../film.css?v=0ca70261">
+<link rel="stylesheet" href="../doc.css?v=0312b731">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://bazozo.in/insights/chrome-web-store-changes-2027.html#article",
+   "headline": "Chrome Web Store changes in 2027: the dates that can block your updates",
+   "description": "New privacy form in January 2027, old publishing API blocked from April 6 and switched off on June 30. Who is affected, and what to do before each date.",
+   "url": "https://bazozo.in/insights/chrome-web-store-changes-2027.html",
+   "mainEntityOfPage": "https://bazozo.in/insights/chrome-web-store-changes-2027.html",
+   "inLanguage": "en",
+   "datePublished": "2026-12-29",
+   "dateModified": "2026-12-29",
+   "author": {
+    "@type": "Organization",
+    "name": "Bazozo Studio",
+    "url": "https://bazozo.in/"
+   },
+   "publisher": {
+    "@id": "https://bazozo.in/#business"
+   },
+   "image": "https://bazozo.in/images/share/chrome-2027.jpg",
+   "isPartOf": {
+    "@id": "https://bazozo.in/#website"
+   },
+   "citation": [
+    "https://developer.chrome.com/blog/cws-updates-dec-2026",
+    "https://developer.chrome.com/docs/webstore/api/migration",
+    "https://developer.chrome.com/blog/cws-policy-updates-2026"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://bazozo.in/insights/chrome-web-store-changes-2027.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Will my extension stop working on June 30, 2027?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. That date is about the old publishing API, the tool some teams use to send updates to the store. Your extension keeps working for the people who have it. What stops is a release script that still calls the old API."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I upload my updates by hand. Do the April and June dates matter to me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. If you upload the zip file in the Chrome Web Store dashboard yourself, only the January privacy form applies to you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a privacy policy if my extension collects nothing?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Once the new form is mandatory, Chrome asks for a valid privacy policy link on every new submission and update, even when you tick “I do not collect any user data”."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if I never update the extension?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Google ties the new form to new submissions and updates, so nothing is asked until you next send one. That also means a rushed bug fix could be the moment you find out. It is easier to have the privacy page ready."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my extension still on Manifest V2?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open manifest.json and read the line manifest_version. If it says 2, the store has already removed it: Google took down all remaining Manifest V2 extensions on August 31, 2026. It has to be moved to Manifest V3 before anything else."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Bazozo",
+     "item": "https://bazozo.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Insights",
+     "item": "https://bazozo.in/insights/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Chrome Web Store changes in 2027",
+     "item": "https://bazozo.in/insights/chrome-web-store-changes-2027.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc guide-p" data-root="../" data-over="0" style="--stage:#FF5A1F;--stage-ink:#17130D">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a href="../index.html" class="logo" aria-label="Bazozo home">bazozo<i aria-hidden="true"></i></a>
+  <nav class="nav-links" aria-label="Main"><a href="../index.html#services">Services</a><a href="../index.html#work">Work</a><a href="index.html">Insights</a><a href="../index.html#faq">Questions</a></nav>
+  <a href="../index.html#contact" class="btn btn-ink btn-s">Start a project</a>
+  <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu" hidden><nav aria-label="Mobile"><a href="../index.html#services">Services</a><a href="../index.html#work">Work</a><a href="index.html">Insights</a><a href="../index.html#faq">Questions</a><a href="../index.html#contact">Start a project</a></nav></div>
+
+<div class="read" id="read" aria-hidden="true"></div>
+<main id="main">
+<section class="band stage pic pads" id="band"><img src="../images/insights/chrome-2027.webp" alt="Four calendar pads: August 1 2026, January 2027 form, April 6 2027 and June 30 2027" width="1600" height="900" fetchpriority="high"><div><a class="up" href="index.html">All guides</a><h1><span>Chrome Web Store changes in 2027</span></h1><p class="when">Updated December 29, 2026</p></div></section>
+<section class="sum" aria-labelledby="sumT"><h2 id="sumT">The short answer</h2><p>Every extension that sends an update will need a filled-in privacy form and a privacy policy link, starting early in 2027. If a script publishes your extension, it must also move to the new store API: the old one refuses requests without a special confirmation from April 6 and shuts down on June 30.</p><p><a class="btn btn-ink" href="../tools/chrome-extension-checker.html">Check my extension, free</a></p></section>
+<div class="cols"><nav class="toc" aria-label="On this page"><ol><li><a href="#s1">The dates in one table</a></li><li><a href="#s2">January: the new privacy form</a></li><li><a href="#s3">April 6 and June 30: the old publishing API</a></li><li><a href="#s4">Moving a release script to v2</a></li><li><a href="#s5">Already in force: the August 2026 rules</a></li><li><a href="#s6">What to do this month</a></li><li><a href="#s7">Where this comes from</a></li><li><a href="#faq">Questions</a></li></ol></nav>
+<article class="text">
+    <section id="s1"><h2>The dates in one table</h2>
+      <div class="tablew"><table><thead><tr><th>Date</th><th>What changes</th><th>Who it affects</th></tr></thead><tbody>
+<tr><td>August 1, 2026</td><td>Stricter user data rules are enforced</td><td>Every extension that handles user data</td></tr>
+<tr><td>December 2026</td><td>New publishers can only use the new publishing API (v2)</td><td>Accounts opened since then</td></tr>
+<tr><td>January 2027</td><td>New privacy form in the dashboard, then four weeks to adjust</td><td>Every extension that sends an update</td></tr>
+<tr><td>April 6, 2027</td><td>Old API (v1) requests are refused unless they carry a special confirmation</td><td>Teams that publish with a script</td></tr>
+<tr><td>June 30, 2027</td><td>Old API is switched off for good</td><td>Teams that publish with a script</td></tr></tbody></table></div>
+<p>Google has not given one fixed day for the January form. It says publishers who would be blocked will get an e-mail that month with the exact timeline. Check that the e-mail address on your developer account is one somebody reads.</p>
+    </section>
+    <section id="s2"><h2>January: the new privacy form</h2>
+      <p>The Privacy section of the developer dashboard changes in three ways:</p><ul><li><b>A clear “no data” box.</b> You tick “I do not collect any user data”, or you pick at least one type of data that you do collect.</li><li><b>A new “Other user data” type.</b> For anything your extension sends off the device that fits no other type. You add a short explanation, and your privacy policy has to mention it too.</li><li><b>A privacy policy link for everyone.</b> Required even if you collect nothing.</li></ul><p>For four weeks after the form goes live you can still send updates without it. After that, an update without it is blocked.</p><p>Do not tick “no data” just to get through. Google treats a wrong answer as a policy violation. Error reports, usage statistics and sign-in e-mails all leave the device, so look at them first.</p>
+    </section>
+    <section id="s3"><h2>April 6 and June 30: the old publishing API</h2>
+      <p>Many teams do not upload by hand. A script or a build service sends each release to the store. If that was set up a while ago, it may use version 1 of the Chrome Web Store API.</p><p><b>From April 6</b> every v1 request is rejected unless it includes <code>acknowledgeDeprecation=true</code>. <b>On June 30</b> v1 is gone and the requests return “404 Not Found”.</p><p>To find out if this is you, search your code and your build settings for this text:</p><pre><code>chromewebstore/v1.1</code></pre><p>If it is there, you are on the old one. If you use a ready-made publishing action or package, look in its release notes for v2 support and update it.</p>
+    </section>
+    <section id="s4"><h2>Moving a release script to v2</h2>
+      <p>Sign-in stays the same: the same Google access, with the same permission scopes. These parts change:</p><div class="tablew"><table><thead><tr><th>Step</th><th>In v2</th></tr></thead><tbody><tr><td>Address</td><td>Only <code>chromewebstore.googleapis.com</code>, with your publisher ID in the path</td></tr><tr><td>Upload</td><td><code>POST …/items/EXTENSION_ID:upload</code> instead of <code>PUT</code></td></tr><tr><td>Publish</td><td><code>POST …/items/EXTENSION_ID:publish</code>, with options in the request body</td></tr><tr><td>Check status</td><td><code>GET …/items/EXTENSION_ID:fetchStatus</code></td></tr><tr><td>First upload of a new extension</td><td>Not possible by API. Create it once in the dashboard.</td></tr><tr><td>Who can see it</td><td><code>publishTarget</code> is gone. The dashboard setting is used.</td></tr></tbody></table></div><p>Errors also look different, so a script that only checks for the old error format can report success when a release failed. Test one real release before April. Google lists every step in its <a href="https://developer.chrome.com/docs/webstore/api/migration" target="_blank" rel="noopener noreferrer">migration guide</a>.</p><p>There is something to gain too: v2 can go back to an earlier version, change a gradual rollout without a new review, and read your store statistics and reviews.</p>
+    </section>
+    <section id="s5"><h2>Already in force: the August 2026 rules</h2>
+      <p>These have been enforced since August 1, 2026, so an update you send now is reviewed against them:</p><ul><li>You may collect only the data your extension needs for the one purpose it states.</li><li>What you collect must be clearly shown to people, with their consent, before they start.</li><li>If you change what you do with data later, you must tell the people who already installed it.</li></ul><p>The full text is in Google’s <a href="https://developer.chrome.com/blog/cws-policy-updates-2026" target="_blank" rel="noopener noreferrer">policy update</a>.</p>
+    </section>
+    <section id="s6"><h2>What to do this month</h2>
+      <ol class="todo"><li>Run the <a href="../tools/chrome-extension-checker.html">free extension check</a>. It reads your manifest and tells you which dates apply to you.</li><li>Write down everything your extension sends off the device, including error reports.</li><li>Put a privacy policy on your website that matches that list.</li><li>Search your release setup for <code>chromewebstore/v1.1</code>.</li><li>If you find it, move to v2 and send one small release as a test before April 6.</li><li>Remove permissions you no longer use before the next update.</li></ol>
+    </section>
+    <section id="s7"><h2>Where this comes from</h2>
+      <p>Google’s <a href="https://developer.chrome.com/blog/cws-updates-dec-2026" target="_blank" rel="noopener noreferrer">December 2026 store update</a>, <a href="https://developer.chrome.com/docs/webstore/api/migration" target="_blank" rel="noopener noreferrer">API migration guide</a> and <a href="https://developer.chrome.com/blog/cws-policy-updates-2026" target="_blank" rel="noopener noreferrer">July 2026 policy update</a>. We read them on December 29, 2026. Dates can move, so check those pages before you plan around one.</p>
+    </section>
+    <section id="faq" class="qa"><h2>Questions</h2><details><summary>Will my extension stop working on June 30, 2027?</summary><p>No. That date is about the old publishing API, the tool some teams use to send updates to the store. Your extension keeps working for the people who have it. What stops is a release script that still calls the old API.</p></details><details><summary>I upload my updates by hand. Do the April and June dates matter to me?</summary><p>No. If you upload the zip file in the Chrome Web Store dashboard yourself, only the January privacy form applies to you.</p></details><details><summary>Do I need a privacy policy if my extension collects nothing?</summary><p>Yes. Once the new form is mandatory, Chrome asks for a valid privacy policy link on every new submission and update, even when you tick “I do not collect any user data”.</p></details><details><summary>What if I never update the extension?</summary><p>Google ties the new form to new submissions and updates, so nothing is asked until you next send one. That also means a rushed bug fix could be the moment you find out. It is easier to have the privacy page ready.</p></details><details><summary>Is my extension still on Manifest V2?</summary><p>Open manifest.json and read the line manifest_version. If it says 2, the store has already removed it: Google took down all remaining Manifest V2 extensions on August 31, 2026. It has to be moved to Manifest V3 before anything else.</p></details></section></article></div>
+<a class="guide next layers" href="chrome-extension-manifest-v3-migration.html" style="--stage:#CFE0DA;--stage-ink:#111216"><img src="../images/film/apart/f060.webp" alt="" width="1600" height="900" loading="lazy"><div><h2>Manifest V2 to V3</h2><span>Next guide</span></div></a>
+<section class="contact ask" aria-labelledby="askT"><h2 id="askT">Want it done before April?</h2><p>We fix the privacy form, the permissions and the release script. You get a written quote before any work starts.</p>
+  <div class="cta"><a class="btn btn-accent" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20can%20you%20get%20our%20Chrome%20extension%20ready%20for%20the%202027%20store%20changes%3F" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a><a class="btn btn-line" href="../chrome-extension-development.html">See the service</a></div></section>
+</main>
+
+<footer class="foot">
+  <p class="foot-word" aria-hidden="true">bazozo<i></i></p>
+  <div class="foot-grid">
+    <nav aria-label="Studio"><a href="../index.html#work">Work</a><a href="../projects.html">All projects</a><a href="../website-development.html">Websites and stores</a><a href="../chrome-extension-development.html">Chrome extensions</a><a href="../mobile-app-development.html">Mobile apps</a><a href="../wordpress-plugin-development.html">WordPress plugins</a><a href="../launch-video-production.html">Launch videos</a><a href="index.html">Insights and guides</a></nav>
+    <nav aria-label="Legal"><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><a href="../disclaimer.html">Disclaimer</a><a href="../refund-policy.html">Refund and Return Policy</a></nav>
+    <nav aria-label="Contact"><!--email_off--><a href="mailto:hello@bazozo.in">hello@bazozo.in</a><!--/email_off--><a href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">+91 73475 00770</a><a href="https://www.instagram.com/bazozo.in/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+  </div>
+  <p class="legal">© <span id="year">2026</span> Bazozo Studio, India. Working worldwide.</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
+<script src="../core.js?v=454508f9" defer></script>
+<script src="../doc.js?v=4" defer></script>
+</body>
+</html>

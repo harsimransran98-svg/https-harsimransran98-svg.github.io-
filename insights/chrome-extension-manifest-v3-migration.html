@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
 <link rel="stylesheet" href="../film.css?v=0ca70261">
-<link rel="stylesheet" href="../doc.css?v=4">
+<link rel="stylesheet" href="../doc.css?v=0312b731">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -40,7 +40,7 @@
    "mainEntityOfPage": "https://bazozo.in/insights/chrome-extension-manifest-v3-migration.html",
    "inLanguage": "en",
    "datePublished": "2026-11-19",
-   "dateModified": "2026-11-19",
+   "dateModified": "2026-12-29",
    "author": {
     "@type": "Organization",
     "name": "Bazozo Studio",
@@ -123,12 +123,12 @@
 
 <div class="read" id="read" aria-hidden="true"></div>
 <main id="main">
-<section class="band stage pic layers" id="band"><img src="../images/film/apart/f060.webp" alt="" width="1600" height="900" fetchpriority="high"><div><a class="up" href="index.html">All guides</a><h1><span>How to Migrate a Chrome Extension from Manifest V2 to V3</span></h1><p class="when">Updated November 2026</p></div></section>
+<section class="band stage pic layers" id="band"><img src="../images/film/apart/f060.webp" alt="" width="1600" height="900" fetchpriority="high"><div><a class="up" href="index.html">All guides</a><h1><span>How to Migrate a Chrome Extension from Manifest V2 to V3</span></h1><p class="when">Updated December 2026</p></div></section>
 <section class="sum" aria-labelledby="sumT"><h2 id="sumT">The short answer</h2><p>To migrate a Chrome extension to Manifest V3, set <code>"manifest_version": 3</code>, move the background page into a service worker, replace blocking <code>webRequest</code> with <code>declarativeNetRequest</code>, switch <code>tabs.executeScript</code> to <code>chrome.scripting</code>, and move host access into <code>host_permissions</code>. The biggest change is that background code no longer stays alive — anything that relied on in-memory state or timers has to be rewritten around events and <code>chrome.storage</code>.</p></section>
 <div class="cols"><nav class="toc" aria-label="On this page"><ol><li><a href="#s1">Why migrate now</a></li><li><a href="#s2">Update the manifest</a></li><li><a href="#s3">Turn the background page into a service worker</a></li><li><a href="#s4">Replace blocking webRequest</a></li><li><a href="#s5">Update script injection</a></li><li><a href="#s6">Remove remotely hosted code</a></li><li><a href="#s7">Test, then submit</a></li><li><a href="#faq">Questions</a></li></ol></nav>
 <article class="text">
     <section id="s1"><h2>Why migrate now</h2>
-      <p>Chrome has phased out Manifest V2: MV2 extensions are switched off for everyday Chrome users and can no longer be published to the Chrome Web Store. Edge follows Chrome, and Firefox and Safari both support Manifest V3 as well, so one MV3 codebase is now the sensible base for every browser.</p>
+      <p>Chrome has phased out Manifest V2: MV2 extensions no longer run in current Chrome, and the last ones were removed from the Chrome Web Store on August 31, 2026. Edge follows Chrome, and Firefox and Safari both support Manifest V3 as well, so one MV3 codebase is now the sensible base for every browser.</p>
     </section>
     <section id="s2"><h2>1. Update the manifest</h2>
       <ul><li>Set <code>"manifest_version": 3</code>.</li><li>Rename <code>browser_action</code> / <code>page_action</code> to a single <code>action</code>.</li><li>Move site access (for example <code>"https://*.example.com/*"</code>) out of <code>permissions</code> into <code>host_permissions</code>.</li><li><code>web_accessible_resources</code> becomes a list of objects with <code>resources</code> and <code>matches</code>.</li><li><code>content_security_policy</code> becomes an object (<code>extension_pages</code>, <code>sandbox</code>).</li></ul>
@@ -146,7 +146,7 @@
       <p>Manifest V3 does not allow loading and running code from a server or using <code>eval</code>-style execution. Bundle every script inside the extension; fetch data (JSON, config) from your API instead of code.</p>
     </section>
     <section id="s7"><h2>6. Test, then submit</h2>
-      <p>Load the unpacked extension, watch the service worker in <code>chrome://extensions</code>, and test what happens after the worker has been stopped and restarted — that is where most migration bugs hide. Then update the store listing, including permission justifications, and submit.</p>
+      <p>Load the unpacked extension, watch the service worker in <code>chrome://extensions</code>, and test what happens after the worker has been stopped and restarted — that is where most migration bugs hide. Then update the store listing, including permission justifications, and submit. The store has <a href="chrome-web-store-changes-2027.html">new rules and dates for 2027</a>, and our <a href="../tools/chrome-extension-checker.html">free check</a> reads your manifest for leftovers from V2.</p>
     </section>
     
     <section id="faq" class="qa"><h2>Questions</h2><details><summary>How long does a Manifest V3 migration take?</summary><p>Small extensions can be migrated in a few days; extensions with heavy background logic or request blocking take longer because that code has to be redesigned around events and declarativeNetRequest.</p></details><details><summary>Will my extension keep its users after migrating?</summary><p>Yes. Publishing the MV3 version as an update to the same store listing keeps your users, ratings and extension ID.</p></details><details><summary>Does Manifest V3 work on Firefox and Safari?</summary><p>Yes, both support Manifest V3, with some differences in background scripts and API support — so plan the migration with all target browsers in mind.</p></details></section></article></div>
