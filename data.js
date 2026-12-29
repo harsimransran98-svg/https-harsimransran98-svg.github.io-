@@ -48,7 +48,7 @@ const projects = [
 {cat:'web',title:'Fjord Capital',desc:'AI finance SaaS landing page with a live ROI & revenue calculator.'},
 {cat:'web',title:'Stonebridge Law',desc:'Law firm site where a glass lens turns small print into plain English, with a red pen for sample contracts.'},
 {cat:'web',title:'Nomad Supply Co',desc:'Outdoor gear brand with trail-mapped product storytelling.'},
-{cat:'web',title:'Halcyon Health',desc:'Private clinic site with a results timeline and live appointment picker.'},
+{cat:'web',title:'Halcyon Health',desc:'Private clinic site where you tap the sore spot on a sliced figure and see who to book, when and for how much.'},
 {cat:'web',title:'Ironclad Fitness',desc:'Gym membership site driven by kinetic typography.'},
 {cat:'web',title:'Paperplane Agency',desc:'Creative agency site built around deep case-study pages.'},
 {cat:'web',title:'Cast Iron Coffee',desc:'Multi-location café finder with live map integration.'},
