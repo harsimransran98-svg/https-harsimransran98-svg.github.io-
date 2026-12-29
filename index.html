@@ -642,8 +642,8 @@
       <article><h3>For stores</h3><p>So good you can almost smell it.</p><a href="work/kettleash.html" target="_blank" rel="noopener">Kettle &amp; Ash</a></article>
     </div>
     <div class="lap" aria-hidden="true">
-      <div class="lap-screen"><img src="images/film/scr/property.webp?v=2" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="images/film/scr/motors.webp?v=2" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="images/film/scr/table.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="images/film/scr/store.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
-      <img class="lap-body" src="images/film/laptop.webp" alt="" width="1600" height="1040" loading="lazy" decoding="async">
+      <div class="lap-screen"><img src="images/film/scr/property.webp?v=2" srcset="images/film/scr/property-800.webp?v=1 800w, images/film/scr/property.webp?v=2 1280w" sizes="(max-width:760px) 97vw, calc(min(1180px, 92vw, 118vh) * .62)" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="images/film/scr/motors.webp?v=2" srcset="images/film/scr/motors-800.webp?v=1 800w, images/film/scr/motors.webp?v=2 1280w" sizes="(max-width:760px) 97vw, calc(min(1180px, 92vw, 118vh) * .62)" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="images/film/scr/table.webp" srcset="images/film/scr/table-800.webp?v=1 800w, images/film/scr/table.webp 1280w" sizes="(max-width:760px) 97vw, calc(min(1180px, 92vw, 118vh) * .62)" alt="" width="1280" height="720" loading="lazy" decoding="async"><img src="images/film/scr/store.webp" srcset="images/film/scr/store-800.webp?v=1 800w, images/film/scr/store.webp 1280w" sizes="(max-width:760px) 97vw, calc(min(1180px, 92vw, 118vh) * .62)" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
+      <img class="lap-body" src="images/film/laptop.webp" srcset="images/film/laptop-1130.webp?v=1 1130w, images/film/laptop.webp 1600w" sizes="(max-width:760px) 156vw, min(1180px, 92vw, 118vh)" alt="" width="1600" height="1040" loading="lazy" decoding="async">
     </div>
     <ol class="chips" aria-hidden="true"><li style="--c:#E8A33D"><b>Dusk amber</b><span>#E8A33D</span></li><li style="--c:#CF2A1E"><b>Showroom red</b><span>#CF2A1E</span></li><li style="--c:#1D46C4"><b>Table cobalt</b><span>#1D46C4</span></li><li style="--c:#552C16"><b>Dark roast</b><span>#552C16</span></li></ol>
   </div>
@@ -744,7 +744,7 @@
     <fieldset><legend>My idea</legend><textarea id="idea" rows="3" maxlength="500" placeholder="For example: a site for our new tower where buyers can pick a floor and book a visit." aria-label="Your idea in a few words"></textarea></fieldset><!--/q-->
    </div>
    <!--r--><aside class="brief-m" aria-label="Your message"><p class="bm-t">Your message, writing itself</p><p class="bm-b" id="msgOut"></p>
-    <div class="cta"><a id="sendWa" class="btn btn-accent" href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a><a id="sendMail" class="btn btn-line" href="mailto:hello@bazozo.in">Send by email</a><button type="button" id="msgCopy" class="btn btn-line">Copy message</button></div>
+    <div class="cta"><a id="sendWa" class="btn btn-accent" href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a><!--email_off--><a id="sendMail" class="btn btn-line" href="mailto:hello@bazozo.in">Send by email</a><!--/email_off--><button type="button" id="msgCopy" class="btn btn-line">Copy message</button></div>
     <p class="note">Nothing is sent until you press send in your own app.</p></aside><!--/r-->
   </div>
   <form class="teardown" id="teardown" novalidate>
@@ -760,7 +760,7 @@
   <div class="foot-grid">
     <nav aria-label="Studio"><a href="#work">Work</a><a href="projects.html">All projects</a><a href="website-development.html">Websites and stores</a><a href="chrome-extension-development.html">Chrome extensions</a><a href="mobile-app-development.html">Mobile apps</a><a href="wordpress-plugin-development.html">WordPress plugins</a><a href="launch-video-production.html">Launch videos</a><a href="insights/index.html">Insights and guides</a></nav>
     <nav aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="disclaimer.html">Disclaimer</a><a href="refund-policy.html">Refund and Return Policy</a></nav>
-    <nav aria-label="Contact"><a href="mailto:hello@bazozo.in">hello@bazozo.in</a><a href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">+91 73475 00770</a><a href="https://www.instagram.com/bazozo.in/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+    <nav aria-label="Contact"><!--email_off--><a href="mailto:hello@bazozo.in">hello@bazozo.in</a><!--/email_off--><a href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">+91 73475 00770</a><a href="https://www.instagram.com/bazozo.in/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
   </div>
   <p class="legal">© <span id="year">2026</span> Bazozo Studio, India. Working worldwide.</p>
 </footer>
@@ -770,9 +770,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
-<script src="data.js?v=20261225" defer></script>
-<script src="core.js?v=5" defer></script>
-<script src="film.js?v=10" defer></script>
-<script src="hero/hero.js?v=1" defer></script>
+<script src="data.js?v=9b76e061" defer></script>
+<script src="core.js?v=d07e1c94" defer></script>
+<script src="film.js?v=f28bf402" defer></script>
+<script src="hero/hero.js?v=d2c64f20" defer></script>
 </body>
 </html>

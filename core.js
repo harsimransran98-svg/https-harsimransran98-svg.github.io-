@@ -70,7 +70,7 @@ const finder = (q, texts) => { const ws = q.toLowerCase().split(/\s+/).filter(Bo
 const near = (el, fn, m = '150% 0px') => { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el); };
 const show = (el, o, y = 0, blur = 0) => { el.style.opacity = o.toFixed(3); el.style.visibility = o < .01 ? 'hidden' : 'visible'; el.style.transform = y ? `translate3d(0,${y.toFixed(1)}px,0)` : 'none'; el.style.filter = blur > .1 ? `blur(${blur.toFixed(1)}px)` : 'none'; };
 if (!still) {
-  gsap.from('.hero-copy p, .hero-copy .cta', { y: 24, opacity: 0, duration: .9, stagger: .08, delay: .35, ease: 'expo.out', clearProps: 'all' });
+  if ($('.hero-copy')) gsap.from('.hero-copy p, .hero-copy .cta', { y: 24, opacity: 0, duration: .9, stagger: .08, delay: .35, ease: 'expo.out', clearProps: 'all' });
   /* big headings slide in sideways with speed blur, once */
   $$('.h-big, .contact h2').forEach(h => gsap.from(h, { x: () => Math.min(120, innerWidth * .08), opacity: 0, filter: 'blur(16px)', duration: 1, ease: 'expo.out', clearProps: 'filter,transform', scrollTrigger: { trigger: h, start: 'top 86%' } }));
 }

@@ -49,7 +49,7 @@ if (!still) {
   const body = $('#extBody'), btn = $('#extRun'), rows = [['Omar', '2 chairs', '$1,840'], ['Grace', '1 desk', '$2,900'], ['Liam', '4 lamps', '$560'], ['Sofia', '1 sofa', '$4,300']], cells = [], lines = [];
   rows.forEach((r, i) => { if (i) { const l = mk('i', 'ext-line'); body.append(l); lines.push(l); } r.forEach((t, j) => { const c = mk('span', 'cell' + (j === 2 ? ' pay' : ''), t); body.append(c); cells.push([c, i, j]); }); });
   const mess = [[.03, 14, -5], [.4, 40, 4], [.71, 10, -3], [.12, 74, 6], [.55, 92, -7], [.3, 8, 3], [.74, 66, 8], [.05, 118, -4], [.36, 128, 7], [.62, 142, -4], [.18, 156, 5], [.44, 66, -6]]; let clean = false;
-  const place = anim => { const W = body.clientWidth; cells.forEach(([c, i, j], k) => { const m = mess[k], v = clean ? { x: j === 2 ? W - 18 - c.offsetWidth : j ? W * .42 : 18, y: 12 + i * 47, rotation: 0 } : { x: Math.min(W - c.offsetWidth - 8, m[0] * W), y: m[1], rotation: m[2] }; if (hasG) anim ? gsap.to(c, { ...v, duration: .8, delay: k * .025, ease: clean ? 'expo.inOut' : 'expo.out' }) : gsap.set(c, v); }); lines.forEach((l, i) => { l.style.top = 47 * (i + 1) + 1 + 'px'; if (hasG) gsap.to(l, { scaleX: clean ? 1 : 0, duration: anim ? .7 : 0, delay: anim && clean ? .45 + i * .08 : 0, ease: 'expo.out' }); }); };
+  const place = anim => { const W = body.clientWidth, wide = cells.map(([c]) => c.offsetWidth); cells.forEach(([c, i, j], k) => { const m = mess[k], v = clean ? { x: j === 2 ? W - 18 - wide[k] : j ? W * .42 : 18, y: 12 + i * 47, rotation: 0 } : { x: Math.min(W - wide[k] - 8, m[0] * W), y: m[1], rotation: m[2] }; if (hasG) anim ? gsap.to(c, { ...v, duration: .8, delay: k * .025, ease: clean ? 'expo.inOut' : 'expo.out' }) : gsap.set(c, v); }); lines.forEach((l, i) => { l.style.top = 47 * (i + 1) + 1 + 'px'; if (hasG) gsap.to(l, { scaleX: clean ? 1 : 0, duration: anim ? .7 : 0, delay: anim && clean ? .45 + i * .08 : 0, ease: 'expo.out' }); }); };
   btn.addEventListener('click', () => { clean = !clean; btn.textContent = clean ? 'Mess it up again' : 'Clean this up'; $('.ext-bar span').textContent = clean ? 'orders.xlsx' : 'orders.txt'; place(!reduce); });
   place(false); document.fonts?.ready.then(() => place(false)); addEventListener('resize', () => place(false));
 })();
@@ -58,7 +58,7 @@ if (!still) {
 (() => { const d = $('#introDlg'), v = $('#introVid'); $('#introOpen').addEventListener('click', () => { if (!d.showModal) { location.href = v.getAttribute('src'); return; } d.showModal(); lenis?.stop(); v.play().catch(() => {}); }); $('#introClose').addEventListener('click', () => d.close()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.addEventListener('close', () => { v.pause(); lenis?.start(); }); })();
 
 /* ---------- work grid ---------- */
-const grid = $('#grid'), fl = $('#filters'), more = $('#more'), PV = '20261224', filmsW = new Set(['theskyline', 'thecollection']); let active = 'all', query = '', shown = 12;
+const grid = $('#grid'), fl = $('#filters'), more = $('#more'), PV = '16b8355f', filmsW = new Set(['theskyline', 'thecollection']); let active = 'all', query = '', shown = 12;
 const name = c => c.key === 'video' ? 'Film and motion' : c.key === 'all' ? 'Everything' : c.label, key = p => p.cat === 'web' ? slugFor(p) : `${p.cat}/${slugFor(p)}`, href = p => p.url || (p.cat === 'web' ? `work/${slugFor(p)}.html` : `demo/${p.cat}/${slugFor(p)}.html`);
 function card(p) {
   const a = mk('a', 'card'), s = mk('div', 'shot'); a.href = href(p); a.target = '_blank'; a.rel = 'noopener noreferrer'; const k = key(p);
