@@ -57,7 +57,7 @@ const projects = [
 {cat:'web',title:'Static Motion',desc:'Commercial edit studio with beat-sync cuts, multicam and speed ramps.'},
 {cat:'web',title:'Basalt Skincare',desc:'Skincare shop where a jar is counted out as a hundred basalt stones, with a reader that shows how little of the promise is in your own.'},
 {cat:'web',title:'The Quiet Room',desc:'Meditation app landing page with ambient soundscape cues.'},
-{cat:'web',title:'Foundry Bike Co',desc:'Custom bicycle builder with a live configurator microsite.'},
+{cat:'web',title:'Foundry Bike Co',desc:'Custom bike workshop where the bicycle is built around a wooden rider: drag three tape measures and get your own frame drawing.'},
 {cat:'web',title:'Marlow & Finch',desc:'Independent bookshop site with reading-list curation features.'},
 {cat:'web',title:'Solstice Energy',desc:'Solar site where one ball of sunlight runs the house, with a roof planner that shows what it can power.'},
 {cat:'web',title:'Blackletter Press',desc:'Independent publisher site with typographic book reveals.'},
