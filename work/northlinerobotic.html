@@ -1,321 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Northline Robotics — Precision, assembled · Website | Bazozo</title>
-<meta name="description" content="Northline Robotics: a precision-engineering site with a scroll-driven exploded view of a robot joint actuator. Concept build.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0F1115">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'">
+<title>Northline Robotics · What a robot arm can really lift</title>
+<meta name="description" content="A robot arm maker that prints how much the arm can hold at every spot, not only the big number on the box. Drag the tray and find out where a fishbowl gets too heavy.">
 <link rel="canonical" href="https://bazozo.in/work/northlinerobotic.html">
 <!-- seo -->
-<meta property="og:title" content="Northline Robotics — Precision, assembled">
-<meta property="og:description" content="Northline Robotics: a precision-engineering site with a scroll-driven exploded view of a robot joint actuator. Concept build.">
+<meta property="og:title" content="Northline Robotics">
+<meta property="og:description" content="A robot arm maker that prints how much the arm can hold at every spot, not only the big number on the box. Drag the tray and find out where a fishbowl gets too heavy.">
 <meta property="og:url" content="https://bazozo.in/work/northlinerobotic.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bazozo">
 <meta property="og:image" content="https://bazozo.in/images/share/northlinerobotic.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://bazozo.in/work/northlinerobotic.html#work", "name": "Northline Robotics", "url": "https://bazozo.in/work/northlinerobotic.html", "description": "Northline Robotics: a precision-engineering site with a scroll-driven exploded view of a robot joint actuator. Concept build.", "genre": "Website", "inLanguage": "en", "image": "https://bazozo.in/images/share/northlinerobotic.jpg", "creator": {"@type": "Organization", "@id": "https://bazozo.in/#business", "name": "Bazozo Studio", "url": "https://bazozo.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bazozo", "item": "https://bazozo.in/"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://bazozo.in/website-development.html"}, {"@type": "ListItem", "position": 3, "name": "Northline Robotics", "item": "https://bazozo.in/work/northlinerobotic.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://bazozo.in/work/northlinerobotic.html#work", "name": "Northline Robotics", "url": "https://bazozo.in/work/northlinerobotic.html", "description": "A robot arm maker that prints how much the arm can hold at every spot, not only the big number on the box. Drag the tray and find out where a fishbowl gets too heavy.", "genre": "Website", "inLanguage": "en", "image": "https://bazozo.in/images/share/northlinerobotic.jpg", "creator": {"@type": "Organization", "@id": "https://bazozo.in/#business", "name": "Bazozo Studio", "url": "https://bazozo.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bazozo", "item": "https://bazozo.in/"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://bazozo.in/website-development.html"}, {"@type": "ListItem", "position": 3, "name": "Northline Robotics", "item": "https://bazozo.in/work/northlinerobotic.html"}]}]}</script>
 <!-- /seo -->
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="preload" as="image" href="../images/northlinerobotic.jpg" fetchpriority="high">
-<style>
-:root{
-  --bg:#0F1115;
-  --bg-2:#14171D;
-  --steel:#1B1F27;
-  --text:#E5E7EB;
-  --dim:#9CA3AF;
-  --faint:#5B6270;
-  --gold:#D4AF37;
-  --gold-2:#F0D27A;
-  --gold-3:#8C7120;
-  --line:rgba(229,231,235,.1);
-  --serif:'Cinzel', 'Trajan Pro', serif;
-  --sans:'Plus Jakarta Sans', system-ui, sans-serif;
-  --ease:cubic-bezier(.2,.8,.2,1);
-  --nav-h:80px;
-}
-*{ margin:0; padding:0; box-sizing:border-box; }
-[hidden]{ display:none !important; }
-html{ background:var(--bg); }
-body{ background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
-a{ color:inherit; text-decoration:none; }
-button, input{ font:inherit; color:inherit; }
-img{ max-width:100%; display:block; }
-.wrap{ width:100%; max-width:1280px; margin:0 auto; padding:0 clamp(18px,4vw,48px); }
-::selection{ background:var(--gold); color:var(--bg); }
-:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
-.eyebrow{ font-family:var(--serif); font-size:12px; font-weight:600; letter-spacing:.32em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:14px; }
-.eyebrow::before{ content:''; width:34px; height:1px; background:linear-gradient(90deg, transparent, var(--gold)); }
-/* brushed-metal texture used on panels */
-.brushed{ background:repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px), linear-gradient(160deg, #1D2129, #12151A 60%, #1A1E25); }
-
-/* ---------- nav ---------- */
-.nav{ position:fixed; inset:0 0 auto; z-index:80; height:var(--nav-h); padding-top:env(safe-area-inset-top,0px); transition:background .4s ease, box-shadow .4s ease; }
-.nav.scrolled{ background:rgba(15,17,21,.86); backdrop-filter:blur(12px); box-shadow:0 1px 0 var(--line); }
-.nav-inner{ height:100%; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-.logo{ display:flex; flex-direction:column; line-height:1; }
-.logo b{ font-family:var(--serif); font-weight:700; font-size:21px; letter-spacing:.24em; }
-.logo span{ margin-top:6px; font-size:9.5px; letter-spacing:.42em; text-transform:uppercase; color:var(--gold); }
-.nav-r{ display:flex; align-items:center; gap:14px; }
-.gears{ position:relative; width:56px; height:56px; border-radius:50%; border:1px solid rgba(212,175,55,.45); background:radial-gradient(circle at 35% 30%, #2A2F38, #12151A); cursor:pointer; display:grid; place-items:center; transition:box-shadow .3s ease, border-color .3s ease; }
-.gears:hover{ border-color:var(--gold); box-shadow:0 0 0 4px rgba(212,175,55,.12), 0 0 24px -6px var(--gold); }
-.gears svg{ width:40px; height:40px; overflow:visible; }
-.gears .g{ fill:var(--gold); }
-.gears .g2{ fill:#C7CBD3; }
-.gears .hub{ fill:#12151A; }
-.gears[aria-expanded="true"]{ border-color:var(--gold); }
-.side{ position:fixed; z-index:75; top:0; right:0; bottom:0; width:min(460px, 100vw); padding:calc(var(--nav-h) + 30px) 40px 40px; display:flex; flex-direction:column; gap:6px;
-  border-left:1px solid rgba(212,175,55,.3); transform:translateX(102%); transition:transform .8s cubic-bezier(.7,0,.2,1); }
-.side.open{ transform:none; }
-.side a.lnk{ display:flex; align-items:baseline; gap:18px; padding:14px 0; border-bottom:1px solid var(--line); font-family:var(--serif); font-size:clamp(26px,4vw,34px); font-weight:600; letter-spacing:.08em; transition:color .3s ease, padding .4s var(--ease); }
-.side a.lnk small{ font-family:var(--sans); font-size:11px; letter-spacing:.2em; color:var(--gold); }
-.side a.lnk:hover{ color:var(--gold-2); padding-left:12px; }
-.side .meta{ margin-top:auto; font-size:12px; color:var(--dim); line-height:1.8; }
-.scrim{ position:fixed; inset:0; z-index:74; background:rgba(5,6,8,.6); opacity:0; transition:opacity .5s ease; }
-.scrim.open{ opacity:1; }
-
-/* metallic sheen buttons */
-.sheen{ position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:12px; height:54px; padding:0 28px; border-radius:2px; cursor:pointer;
-  border:1px solid rgba(229,231,235,.25); color:var(--text); font-family:var(--serif); font-weight:600; font-size:13px; letter-spacing:.2em; text-transform:uppercase;
-  background:linear-gradient(180deg, #2B3039, #191C22); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 10px 24px -14px #000; transition:border-color .3s ease, transform .3s var(--ease); }
-.sheen::after{ content:''; position:absolute; top:-20%; bottom:-20%; left:0; width:45%; transform:translateX(-160%) skewX(-22deg);
-  background:linear-gradient(90deg, transparent, rgba(255,255,255,.08) 20%, rgba(255,248,220,.55) 50%, rgba(255,255,255,.08) 80%, transparent); transition:transform .9s var(--ease); }
-.sheen:hover{ border-color:var(--gold); transform:translateY(-2px); }
-.sheen:hover::after{ transform:translateX(330%) skewX(-22deg); }
-.sheen.gold{ color:#1A1406; border-color:var(--gold-3); background:linear-gradient(180deg, #F0D27A 0%, #D4AF37 45%, #A88A26 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 12px 30px -14px var(--gold); }
-
-/* ---------- hero ---------- */
-.hero{ min-height:100svh; padding:calc(var(--nav-h) + 40px) 0 60px; display:flex; align-items:center; position:relative; overflow:hidden; }
-.hero::before{ content:''; position:absolute; width:900px; height:900px; left:50%; top:40%; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle, rgba(212,175,55,.09), transparent 60%); pointer-events:none; }
-.hero-grid{ position:relative; display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(30px,5vw,70px); align-items:center; }
-.hero h1{ font-family:var(--serif); font-weight:600; font-size:clamp(46px,7vw,104px); line-height:1; letter-spacing:.02em; margin-top:22px; }
-.hero h1 .ln{ display:block; overflow:hidden; }
-.hero h1 .ln > span{ display:block; }
-.hero h1 em{ font-style:normal; background:linear-gradient(180deg, var(--gold-2), var(--gold) 55%, var(--gold-3)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.hero p{ margin-top:26px; max-width:440px; color:var(--dim); font-size:17px; }
-.hero-ctas{ margin-top:34px; display:flex; gap:12px; flex-wrap:wrap; }
-.hero-panel{ position:relative; border:1px solid rgba(212,175,55,.28); padding:12px; }
-.hero-panel img{ width:100%; aspect-ratio:4/4.3; max-height:calc(100svh - 220px); object-fit:cover; object-position:68% 40%; filter:grayscale(.85) contrast(1.1) brightness(.85); }
-.hero-panel::after{ content:''; position:absolute; inset:12px; background:linear-gradient(180deg, transparent 50%, rgba(15,17,21,.85)); pointer-events:none; }
-.hero-spec{ position:absolute; z-index:2; left:28px; right:28px; bottom:26px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-.hero-spec div{ border-top:1px solid var(--gold); padding-top:8px; }
-.hero-spec b{ display:block; font-family:var(--serif); font-size:22px; color:var(--gold-2); }
-.hero-spec span{ font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
-.corner{ position:absolute; width:16px; height:16px; border-color:var(--gold); border-style:solid; }
-.corner.tl{ top:-1px; left:-1px; border-width:2px 0 0 2px; } .corner.tr{ top:-1px; right:-1px; border-width:2px 2px 0 0; }
-.corner.bl{ bottom:-1px; left:-1px; border-width:0 0 2px 2px; } .corner.br{ bottom:-1px; right:-1px; border-width:0 2px 2px 0; }
-
-/* ---------- exploded view ---------- */
-.explode{ position:relative; min-height:100svh; padding:calc(var(--nav-h) + 20px) 0 40px; display:flex; align-items:center; border-block:1px solid var(--line); }
-.ex-grid{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(20px,4vw,60px); align-items:center; width:100%; }
-.ex-stage{ position:relative; }
-.ex-stage svg{ width:100%; height:auto; max-height:calc(100svh - var(--nav-h) - 80px); display:block; overflow:visible; }
-.part{ cursor:pointer; }
-.part .side-f{ stroke:rgba(0,0,0,.6); stroke-width:.8; }
-.part .top-f{ stroke:rgba(255,255,255,.18); stroke-width:.8; }
-.part .deco{ stroke:rgba(255,255,255,.22); stroke-width:1; }
-.part.hl .top-f{ stroke:var(--gold-2); stroke-width:1.6; }
-.callout{ pointer-events:none; }
-.callout line{ stroke:var(--gold); stroke-width:.8; }
-.callout circle{ fill:var(--gold); }
-.callout .t1{ font:600 12px var(--serif); letter-spacing:.12em; fill:var(--text); }
-.callout .t2{ font:500 10px var(--sans); fill:var(--dim); letter-spacing:.04em; }
-.axis{ stroke:rgba(212,175,55,.35); stroke-width:1; stroke-dasharray:3 6; }
-.ex-copy h2{ font-family:var(--serif); font-weight:600; font-size:clamp(34px,4.4vw,60px); line-height:1.05; letter-spacing:.02em; margin-top:16px; }
-.ex-copy h2 em{ font-style:normal; color:var(--gold); }
-.ex-copy > p{ margin-top:16px; color:var(--dim); max-width:420px; }
-.slider{ margin-top:28px; padding:18px 20px; border:1px solid var(--line); }
-.slider .sh{ display:flex; justify-content:space-between; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim); }
-.slider .sh b{ color:var(--gold-2); font-family:var(--serif); font-size:15px; letter-spacing:.06em; }
-.slider input{ -webkit-appearance:none; appearance:none; width:100%; height:30px; background:transparent; cursor:pointer; margin-top:8px; }
-.slider input::-webkit-slider-runnable-track{ height:4px; border-radius:4px; background:linear-gradient(90deg, var(--gold) var(--p,0%), #2A2F38 var(--p,0%)); }
-.slider input::-moz-range-track{ height:4px; border-radius:4px; background:#2A2F38; }
-.slider input::-moz-range-progress{ height:4px; border-radius:4px; background:var(--gold); }
-.slider input::-webkit-slider-thumb{ -webkit-appearance:none; width:24px; height:24px; margin-top:-10px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #F0D27A, #A88A26); border:2px solid #0F1115; box-shadow:0 0 0 1px var(--gold), 0 4px 10px rgba(0,0,0,.6); }
-.slider input::-moz-range-thumb{ width:22px; height:22px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #F0D27A, #A88A26); border:2px solid #0F1115; }
-.part-card{ margin-top:16px; padding:18px 20px; border:1px solid rgba(212,175,55,.3); min-height:132px; }
-.part-card .pn{ font-size:10.5px; letter-spacing:.2em; color:var(--gold); text-transform:uppercase; }
-.part-card h3{ font-family:var(--serif); font-weight:600; font-size:22px; letter-spacing:.06em; margin-top:4px; }
-.part-card p{ color:var(--dim); font-size:14px; margin-top:6px; }
-.part-card dl{ margin-top:10px; display:flex; flex-wrap:wrap; gap:4px 18px; font-size:12.5px; }
-.part-card dt{ color:var(--faint); text-transform:uppercase; letter-spacing:.1em; font-size:10.5px; }
-.part-card dd{ color:var(--text); font-weight:600; }
-.ex-hint{ margin-top:10px; font-size:12px; color:var(--faint); }
-
-/* ---------- models ---------- */
-.sec{ padding:clamp(100px,13vw,160px) 0; }
-.sec-h{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; flex-wrap:wrap; margin-bottom:46px; }
-.sec-h h2{ font-family:var(--serif); font-weight:600; font-size:clamp(34px,4.6vw,62px); line-height:1.05; letter-spacing:.02em; max-width:16ch; margin-top:14px; }
-.sec-h h2 em{ font-style:normal; color:var(--gold); }
-.sec-h p{ max-width:380px; color:var(--dim); }
-.models{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-.model{ position:relative; padding:28px; border:1px solid var(--line); cursor:pointer; text-align:left; background:var(--bg-2); transition:border-color .3s ease, transform .4s var(--ease); }
-.model:hover{ border-color:rgba(212,175,55,.5); transform:translateY(-4px); }
-.model[aria-pressed="true"]{ border-color:var(--gold); box-shadow:0 0 0 1px var(--gold), 0 20px 50px -30px var(--gold); }
-.model .mn{ font-family:var(--serif); font-size:30px; font-weight:700; letter-spacing:.06em; }
-.model .ms{ font-size:13px; color:var(--dim); }
-.bars{ margin-top:22px; display:grid; gap:14px; }
-.bar .bl{ display:flex; justify-content:space-between; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
-.bar .bl b{ color:var(--text); letter-spacing:.04em; }
-.bar .bt{ margin-top:6px; height:4px; background:#232831; border-radius:4px; overflow:hidden; }
-.bar .bt i{ display:block; height:100%; width:0; background:linear-gradient(90deg, var(--gold-3), var(--gold-2)); border-radius:inherit; }
-
-/* ---------- datasheet cta ---------- */
-.cta{ padding:clamp(100px,14vw,170px) 0; border-top:1px solid var(--line); text-align:center; position:relative; overflow:hidden; }
-.cta h2{ font-family:var(--serif); font-weight:600; font-size:clamp(40px,7vw,96px); line-height:1; letter-spacing:.03em; }
-.cta h2 em{ font-style:normal; color:var(--gold); }
-.cta p{ margin:20px auto 34px; max-width:440px; color:var(--dim); }
-.cta .eyebrow{ justify-content:center; }
-.foot{ border-top:1px solid var(--line); padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px)); font-size:12.5px; color:var(--dim); }
-.foot .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-.foot b{ color:var(--text); font-weight:600; }
-.foot a:hover{ color:var(--gold); }
-
-.rv{ opacity:0; transform:translateY(30px); }
-
-@media(max-width:980px){
-  .hero-grid, .ex-grid{ grid-template-columns:1fr; }
-  .hero-panel{ max-width:520px; }
-  .models{ grid-template-columns:1fr; }
-  .explode{ min-height:0; padding:120px 0; }
-}
-@media (prefers-reduced-motion: reduce){
-  *{ transition-duration:.01ms !important; }
-  .rv{ opacity:1; transform:none; }
-}
-@media(max-width:520px){ .nav-r > .sheen{ display:none; } }
-</style>
+<meta name="theme-color" content="#4b2313">
+<link rel="preload" as="font" type="font/woff2" href="north/gasoek.woff2" crossorigin>
+<link rel="stylesheet" href="north.css?v=4cd833bd">
 </head>
 <body>
-
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a class="logo" href="#top"><b>NORTHLINE</b><span>Robotics · Est. 1998</span></a>
-    <div class="nav-r">
-      <a class="sheen" href="#datasheet" style="height:46px;padding:0 20px;font-size:11.5px">Datasheet</a>
-      <button class="gears" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="side">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <g id="gA" transform="translate(15 22)"></g>
-          <g id="gB" transform="translate(29.2 11.2)"></g>
-          <g id="gC" transform="translate(30.4 30.6)"></g>
-        </svg>
-      </button>
-    </div>
-  </div>
-</header>
-<div class="scrim" id="scrim" hidden></div>
-<nav class="side brushed" id="side" aria-label="Main" hidden>
-  <a class="lnk" href="#assembly"><small>I</small>Assembly</a>
-  <a class="lnk" href="#models"><small>II</small>Models</a>
-  <a class="lnk" href="#datasheet"><small>III</small>Datasheets</a>
-  <a class="lnk" href="../index.html#work"><small>←</small>Bazozo</a>
-  <div class="meta">Northline Robotics AB<br>Västerås, Sweden<br>ISO 9001 · ISO 10218-1</div>
-</nav>
-
+<a class="skip" href="#try" data-go="tool">Skip to trying the arm</a>
 <main id="top">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow rv-h">Precision robot joints</span>
-        <h1><span class="ln"><span>Precision,</span></span><span class="ln"><span><em>assembled.</em></span></span></h1>
-        <p class="rv-h">Every Northline arm is built from the same sealed joint: eight parts, machined to a repeatability of ±0.02 mm. Take one apart below.</p>
-        <div class="hero-ctas rv-h">
-          <a class="sheen gold" href="#assembly">Explode the joint <span aria-hidden="true">↓</span></a>
-          <a class="sheen" href="#models">Compare models</a>
-        </div>
-      </div>
-      <div class="hero-panel rv-h" id="heroPanel">
-        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        <img src="../images/northlinerobotic.jpg" alt="An industrial robot arm with servo motors at each joint on a factory test line" width="1920" height="1280">
-        <div class="hero-spec"><div><b>±0.02</b><span>mm repeat.</span></div><div><b>25 kg</b><span>max payload</span></div><div><b>1,850</b><span>mm reach</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="explode" id="assembly">
-    <div class="wrap ex-grid">
-      <div class="ex-stage">
-        <svg id="ex" viewBox="0 0 560 780" role="img" aria-label="Exploded view of the Northline joint actuator">
-          <defs>
-            <linearGradient id="mSide" x1="0" x2="1"><stop offset="0" stop-color="#3A3F48"/><stop offset=".22" stop-color="#9AA0AA"/><stop offset=".45" stop-color="#5A606A"/><stop offset=".7" stop-color="#C9CED6"/><stop offset="1" stop-color="#40454E"/></linearGradient>
-            <linearGradient id="gSide" x1="0" x2="1"><stop offset="0" stop-color="#6B5715"/><stop offset=".25" stop-color="#E8C766"/><stop offset=".5" stop-color="#9C7F22"/><stop offset=".75" stop-color="#F3DA8A"/><stop offset="1" stop-color="#6B5715"/></linearGradient>
-            <linearGradient id="dSide" x1="0" x2="1"><stop offset="0" stop-color="#16181D"/><stop offset=".3" stop-color="#3B4049"/><stop offset=".6" stop-color="#22262D"/><stop offset="1" stop-color="#121418"/></linearGradient>
-            <radialGradient id="mTop" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#D5D9DF"/><stop offset=".6" stop-color="#8E949E"/><stop offset="1" stop-color="#5B616B"/></radialGradient>
-            <radialGradient id="gTop" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FBE7A6"/><stop offset=".6" stop-color="#D4AF37"/><stop offset="1" stop-color="#8C7120"/></radialGradient>
-            <radialGradient id="dTop" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#4A505A"/><stop offset="1" stop-color="#1A1D22"/></radialGradient>
-          </defs>
-          <line class="axis" id="axis" x1="230" y1="40" x2="230" y2="760"/>
-          <g id="parts"></g>
-          <g id="callouts"></g>
-        </svg>
-      </div>
-      <div class="ex-copy">
-        <span class="eyebrow">I — Assembly</span>
-        <h2>Eight parts. <em>One</em> sealed joint.</h2>
-        <p>Scroll, or drag the slider, to separate the actuator layer by layer. Hover or tap any part for its specification.</p>
-        <div class="slider">
-          <div class="sh"><span>Separation</span><b id="sepOut">0%</b></div>
-          <input type="range" id="sep" min="0" max="100" value="0" aria-label="Separate the assembly">
-        </div>
-        <div class="part-card" aria-live="polite">
-          <span class="pn" id="pcNo">Part 01 / 08</span>
-          <h3 id="pcName">—</h3>
-          <p id="pcDesc"></p>
-          <dl id="pcSpecs"></dl>
-        </div>
-        <p class="ex-hint">The gear sets turn as the assembly opens, at their real reduction ratios.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="models">
-    <div class="wrap">
-      <div class="sec-h">
-        <div><span class="eyebrow rv">II — Models</span><h2 class="rv">Same joint. <em>Three</em> reaches.</h2></div>
-        <p class="rv">Payload, reach and repeatability for every model, compared live. Pick one to see its numbers.</p>
-      </div>
-      <div class="models" id="modelGrid">
-        <button class="model rv" type="button" data-m="0" aria-pressed="true"><div class="mn">NL-6</div><div class="ms">Compact cell · electronics</div><div class="bars"></div></button>
-        <button class="model rv" type="button" data-m="1" aria-pressed="false"><div class="mn">NL-12</div><div class="ms">General handling · machine tending</div><div class="bars"></div></button>
-        <button class="model rv" type="button" data-m="2" aria-pressed="false"><div class="mn">NL-25</div><div class="ms">Heavy payload · palletising</div><div class="bars"></div></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta brushed" id="datasheet">
-    <div class="wrap">
-      <span class="eyebrow rv">III — Datasheets</span>
-      <h2 class="rv" style="margin-top:18px">Read the <em>numbers.</em></h2>
-      <p class="rv">Full datasheets and CAD files for every model, available immediately. No gated form.</p>
-      <a class="sheen gold rv" href="../index.html#contact">Request the datasheet <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
+<section class="track" id="track" aria-label="How much a robot arm can hold as it reaches"><div class="pin" id="pin" data-s="hero"><canvas id="gl" role="img" aria-label="A turquoise robot arm in front of a brown tiled wall, holding a tray with a goldfish bowl on it."></canvas><div id="grip" aria-hidden="true"></div>
+ <header class="top"><a class="mark" href="#top">Northline Robotics</a><a class="lk" href="#measure" data-go="measure">Measure your job</a></header>
+ <div class="st on" data-s="hero"><h1 class="d">12 kg, up&nbsp;close</h1><div class="nt"><p>That is the big number on the box. Every robot arm has one, and it stops being true as soon as the arm reaches.</p><a class="btn" href="#try" data-go="tool"><span>Try to spill it</span><i aria-hidden="true"></i></a></div></div>
+ <div class="st" data-s="reach"><h2 class="d">Now pass it over</h2><div class="nt"><p class="num d"><span id="rk">12</span> kg</p><p>is all it can hold at <b><span id="rx">0.45</span> m</b>. Same arm, same motors, longer lever.</p></div></div>
+ <div class="st" data-s="spill"><h2 class="d">Sorry, fish</h2><div class="nt"><p>At 1.24 m the arm can hold 3.8 kg. The bowl weighs 7. In your factory this is a dropped part and a stopped line.</p></div></div>
+ <div class="st" data-s="map"><h2 class="d">So we number the wall</h2><div class="nt"><p>Every spot the N12 can reach, with the kilos it can hold there. You get this map before you get a price.</p></div></div>
+ <div class="st" data-s="tool"><form id="try" autocomplete="off"><h2 class="d">Where does yours go?</h2><fieldset><legend>What is on the tray?</legend><label><input type="radio" name="thing" value="cake"><span>Cake<b>3 kg</b></span></label><label><input type="radio" name="thing" value="bowl" checked><span>Fishbowl<b>7 kg</b></span></label><label><input type="radio" name="thing" value="melon"><span>Melon<b>10 kg</b></span></label></fieldset>
+  <div class="sl"><label for="far">How far out</label><output id="farO" for="far"></output><input type="range" id="far" min="35" max="130" step="1" value="70"></div><div class="sl"><label for="high">How high</label><output id="highO" for="high"></output><input type="range" id="high" min="30" max="135" step="1" value="85"></div>
+  <div class="res" aria-live="polite"><p class="d" id="verdict"></p><p id="say"></p></div></form></div>
+</div></section>
+<section class="box" aria-labelledby="bT"><h2 class="d" id="bT">Most brochures stop at the first tile</h2><ol class="tiles"><li><b class="d">12</b><span>0.50 m</span></li><li><b class="d">8.8</b><span>0.65 m</span></li><li><b class="d">6.8</b><span>0.80 m</span></li><li><b class="d">5.5</b><span>0.95 m</span></li><li><b class="d">4.5</b><span>1.10 m</span></li><li><b class="d">3.5</b><span>1.30 m</span></li></ol><p>Kilos the N12 can hold, by distance from its shoulder. The tray or gripper counts as part of the load.</p></section>
+<section class="measure" id="measure" aria-labelledby="mT"><h2 class="d" id="mT">Bring a scale and a tape</h2><div class="two"><ol><li><h3>Weigh the heaviest part</h3><p>Use the heaviest one, not the usual one. Wet, full or still in its packaging if that is how it arrives.</p></li><li><h3>Add the gripper</h3><p>Ask the gripper maker for the weight with cables and brackets. A kilo and a half is common, and it comes off every number above.</p></li><li><h3>Measure to the far corner</h3><p>Start where the robot would stand and stop at the farthest place it must put something down.</p></li></ol><div class="not"><h3>Please do not buy an N12 for this</h3><ul><li>Stacking pallets. You need a bigger arm.</li><li>Anything over 3.5 kg at full stretch.</li><li>A job that changes every day and takes one person ten minutes.</li></ul><a class="btn" href="#try" data-go="tool"><span>Go back and drag it</span><i aria-hidden="true"></i></a></div></div></section>
 </main>
-
-<style>.bz-about{max-width:880px;margin:56px auto 32px;padding:26px 28px;border-radius:18px;border:1px solid rgba(127,127,127,.28);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(127,127,127,.06)}.bz-about h2{font:700 20px/1.25 Unbounded,system-ui,sans-serif;margin:0 0 10px}.bz-about p{margin:0 0 10px;opacity:.88}.bz-about .bz-links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}.bz-about .bz-links a{padding:9px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-weight:600;font-size:14px;color:inherit}@media(max-width:600px){.bz-about{margin:40px 16px 24px;padding:20px}}</style>
-<section class="bz-about" aria-labelledby="bzAboutTitle">
-  <h2 id="bzAboutTitle">About Northline Robotics</h2>
-  <p>Precision robotics site with a scroll-driven exploded-view actuator. Northline Robotics is a website concept designed and built by Bazozo Studio to show the kind of websites and online stores we ship — the screens above are a working, interactive build, and the brand is fictional.</p>
-  <p>Want something like this for your business? Bazozo Studio takes websites and online stores from first sketch to launch, with a written quote before any work starts and full code ownership on final payment.</p>
-  <nav class="bz-links" aria-label="Related"><a href="../index.html#services">What we build &rarr;</a><a href="../index.html#contact">Start a project</a></nav>
-</section>
-<footer class="foot">
-  <div class="wrap">
-    <span>© <span id="year"></span> · <b>Interactive Architecture &amp; Production Build by Bazozo Studio</b> · Concept project</span>
-    <a href="../index.html#work">← Back to Bazozo</a>
-  </div>
-</footer>
-
+<footer class="foot"><p>Northline Robotics is a concept by <a href="../index.html">Bazozo Studio</a>. The N12 and its numbers are made up, but real arms lose strength with reach in the same way. No goldfish got wet who was not wet already.</p><div class="row"><a class="btn" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%20opened%20Northline%20Robotics.%20I%20want%20a%20page%20like%20this%20for%20my%20business." target="_blank" rel="noopener noreferrer"><span>Get a page like this</span><i aria-hidden="true"></i></a><a class="lk" href="../website-development.html">See how we build it</a></div></footer>
+<noscript><p class="nojs">Dragging the arm needs JavaScript. Write to <!--email_off-->hello@bazozo.in<!--/email_off--> and we will show you.</p></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
-<script src="northlinerobotic.js" defer></script>
+<script src="north.js?v=aa3e6fbe" defer></script>
 </body>
 </html>

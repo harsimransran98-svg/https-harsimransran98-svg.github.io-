@@ -32,7 +32,7 @@ const projects = [
 {cat:'web',title:'Lectern',desc:'Online classes platform for academies: branded student app with free and paid lectures, live classes with chat, an admin studio and a super-admin panel for SaaS plans.'},
 {cat:'web',title:'Afterglow',desc:'Colour-grading suite with live LUTs, scopes and a LOG vs graded wipe.'},
 {cat:'web',title:'Kettle & Ash',desc:'Craft coffee roastery store with a brew-guide storytelling flow.'},
-{cat:'web',title:'Northline Robotics',desc:'Precision robotics site with a scroll-driven exploded-view actuator.'},
+{cat:'web',title:'Northline Robotics',desc:'Robot arm maker that shows how much the arm can hold at every spot. Drag the tray and spill the fishbowl.'},
 {cat:'web',title:'Cinder & Co',desc:'Interior design studio with room-by-room scroll journeys.'},
 {cat:'web',title:'Lumen Optics',desc:'Glasses shop that tells you how thick your lenses will be before you pay. An owl tries them on first.'},
 {cat:'web',title:'Hollow Point',desc:'Sound & motion lab with a live easing editor and spatial audio.'},
