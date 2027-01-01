@@ -58,7 +58,7 @@ const projects = [
 {cat:'web',title:'Basalt Skincare',desc:'Skincare shop where a jar is counted out as a hundred basalt stones, with a reader that shows how little of the promise is in your own.'},
 {cat:'web',title:'The Quiet Room',desc:'A calm app with one sleeping cow: drop your worries into her coat, breathe with her, then do nothing for a minute.'},
 {cat:'web',title:'Foundry Bike Co',desc:'Custom bike workshop where the bicycle is built around a wooden rider: drag three tape measures and get your own frame drawing.'},
-{cat:'web',title:'Marlow & Finch',desc:'Independent bookshop site with reading-list curation features.'},
+{cat:'web',title:'Marlow & Finch',desc:'A bookshop that lets you quit: walk through a book cut from paper, then get a signed slip to stop reading yours.'},
 {cat:'web',title:'Solstice Energy',desc:'Solar site where one ball of sunlight runs the house, with a roof planner that shows what it can power.'},
 {cat:'web',title:'Blackletter Press',desc:'A publisher that hides its covers and sells by the first line, with a working wood type press to print your own.'},
 {cat:'chrome',title:'PriceEcho',desc:'Coupon finder that tests codes at checkout, plus price-drop alerts.'},

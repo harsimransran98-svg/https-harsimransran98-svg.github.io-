@@ -1,207 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marlow &amp; Finch — Shelved by someone who read it | Bazozo</title>
-<meta name="description" content="Marlow &amp; Finch&#x27;s site is built around staff reading-list curation, not algorithmic recommendations.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#F5EFE6">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'">
+<title>Marlow &amp; Finch · Stop reading that</title>
+<meta name="description" content="A bookshop that lets you quit. Walk fifty pages through a book cut from paper, get a signed slip that excuses you from the one you hate, and swap it for a better one.">
 <link rel="canonical" href="https://bazozo.in/work/marlowfinch.html">
 <!-- seo -->
-<meta property="og:title" content="Marlow &amp; Finch — Shelved by someone who read it | Bazozo">
-<meta property="og:description" content="Marlow &amp; Finch&#x27;s site is built around staff reading-list curation, not algorithmic recommendations.">
+<meta property="og:title" content="Marlow &amp; Finch">
+<meta property="og:description" content="A bookshop that lets you quit. Walk fifty pages through a book cut from paper, get a signed slip that excuses you from the one you hate, and swap it for a better one.">
 <meta property="og:url" content="https://bazozo.in/work/marlowfinch.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bazozo">
 <meta property="og:image" content="https://bazozo.in/images/share/marlowfinch.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://bazozo.in/work/marlowfinch.html#work", "name": "Marlow & Finch", "url": "https://bazozo.in/work/marlowfinch.html", "description": "Marlow & Finch's site is built around staff reading-list curation, not algorithmic recommendations.", "genre": "Website", "inLanguage": "en", "image": "https://bazozo.in/images/share/marlowfinch.jpg", "creator": {"@type": "Organization", "@id": "https://bazozo.in/#business", "name": "Bazozo Studio", "url": "https://bazozo.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bazozo", "item": "https://bazozo.in/"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://bazozo.in/website-development.html"}, {"@type": "ListItem", "position": 3, "name": "Marlow & Finch", "item": "https://bazozo.in/work/marlowfinch.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://bazozo.in/work/marlowfinch.html#work", "name": "Marlow & Finch", "url": "https://bazozo.in/work/marlowfinch.html", "description": "A bookshop that lets you quit. Walk fifty pages through a book cut from paper, get a signed slip that excuses you from the one you hate, and swap it for a better one.", "genre": "Website", "inLanguage": "en", "image": "https://bazozo.in/images/share/marlowfinch.jpg", "creator": {"@type": "Organization", "@id": "https://bazozo.in/#business", "name": "Bazozo Studio", "url": "https://bazozo.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bazozo", "item": "https://bazozo.in/"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://bazozo.in/website-development.html"}, {"@type": "ListItem", "position": 3, "name": "Marlow & Finch", "item": "https://bazozo.in/work/marlowfinch.html"}]}]}</script>
 <!-- /seo -->
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&family=Source+Sans+3:wght@400;600&display=swap">
-<style>
-:root{
-  --bg:#F5EFE6;
-  --text:#2B2118;
-  --accent:#2F5D50;
-  --accent-2:#C9A227;
-  --line:rgba(0,0,0,.12);
-  --panel:rgba(255,255,255,.6);
-  --menu-bg:#2B2118;
-  --menu-text:#F5EFE6;
-  --dim:color-mix(in srgb, var(--text) 64%, transparent);
-  --display:'Libre Caslon Text', Georgia, serif;
-  --dw:700;
-  --body:'Source Sans 3', system-ui, sans-serif;
-  --ease:cubic-bezier(.7,0,.2,1);
-}
-*{ margin:0; padding:0; box-sizing:border-box; }
-[hidden]{ display:none !important; }
-html{ background:var(--bg); }
-html.lenis, html.lenis body{ height:auto; }
-.lenis.lenis-smooth{ scroll-behavior:auto !important; }
-body{ background:var(--bg); color:var(--text); font-family:var(--body); line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
-a{ color:inherit; text-decoration:none; }
-button, input, select{ font:inherit; color:inherit; }
-button{ cursor:pointer; border:none; background:none; }
-:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-.wrap{ max-width:1180px; margin:0 auto; padding:0 clamp(18px,4vw,48px); }
-.prog{ position:fixed; z-index:70; top:0; left:0; right:0; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; }
-/* nav */
-.nav{ position:fixed; z-index:65; top:0; left:0; right:0; display:flex; align-items:center; gap:18px; padding:18px clamp(18px,4vw,48px); transition:background .4s ease, padding .4s ease, box-shadow .4s ease; }
-.nav.scrolled{ background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(14px); padding-top:12px; padding-bottom:12px; box-shadow:0 1px 0 var(--line); }
-.logo{ font-family:var(--display); font-weight:var(--dw); font-size:22px; letter-spacing:-.01em; color:#fff; transition:color .4s ease; }
-.nav.scrolled .logo{ color:var(--text); }
-.nav .sp{ flex:1; }
-.nav .back{ font-size:13px; font-weight:600; color:#fff; opacity:.85; transition:color .4s ease, opacity .2s ease; }
-.nav.scrolled .back{ color:var(--text); }
-.nav .back:hover{ opacity:1; }
-.burger{ position:relative; z-index:80; width:48px; height:48px; border-radius:50%; background:var(--accent); display:grid; place-items:center; box-shadow:0 10px 26px -12px var(--accent); transition:transform .5s cubic-bezier(.34,1.56,.64,1); }
-.burger:hover{ transform:scale(1.08) rotate(-6deg); }
-.burger span{ position:absolute; left:14px; right:14px; height:2px; border-radius:2px; background:var(--bg); transition:transform .6s cubic-bezier(.68,-.6,.32,1.6), opacity .3s ease, width .4s ease; }
-.burger span:nth-child(1){ transform:translateY(-6px); } .burger span:nth-child(3){ transform:translateY(6px); right:22px; }
-.burger:hover span:nth-child(3){ right:14px; }
-.burger[aria-expanded="true"] span:nth-child(1){ transform:rotate(45deg); }
-.burger[aria-expanded="true"] span:nth-child(2){ opacity:0; transform:translateX(12px); }
-.burger[aria-expanded="true"] span:nth-child(3){ transform:rotate(-45deg); right:14px; }
-.menu{ position:fixed; z-index:60; inset:0; background:var(--menu-bg); color:var(--menu-text); display:flex; flex-direction:column; justify-content:center; padding:90px clamp(24px,6vw,80px) 40px; }
-.menu nav{ position:relative; display:flex; flex-direction:column; gap:4px; }
-.menu nav a{ font-family:var(--display); font-weight:var(--dw); font-size:clamp(38px,7vw,78px); line-height:1.08; display:flex; align-items:baseline; gap:18px; transition:color .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
-.menu nav a small{ font-family:var(--body); font-size:13px; opacity:.5; }
-.menu nav a:hover{ color:var(--accent); transform:translateX(14px); }
-.menu .mnote{ position:relative; margin-top:36px; font-size:14px; opacity:.6; max-width:420px; }
-.menu{ background:transparent; } .menu .tiles{ position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; } .menu .tiles i{ background:var(--menu-bg); } .menu .tiles i:nth-child(2), .menu .tiles i:nth-child(3){ background:color-mix(in srgb, var(--menu-bg) 88%, var(--accent)); }
-/* buttons */
-.btn{ display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px; border-radius:999px; font-weight:600; font-size:15px; background:var(--accent); color:var(--bg); }
-.btn.ghost{ background:transparent; color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
-.btn .roll{ display:inline-block; overflow:hidden; height:1.3em; line-height:1.3em; vertical-align:middle; } .btn .roll span{ display:block; transition:transform .5s cubic-bezier(.7,0,.2,1); } .btn:hover .roll span{ transform:translateY(-100%); } .btn{ transition:background .35s ease, color .35s ease; } .btn.pri:hover{ background:var(--accent-2); }
-/* hero */
-.hero{ position:relative; min-height:100vh; min-height:100svh; display:flex; align-items:flex-end; padding:120px 0 70px; overflow:hidden; color:#fff; }
-.hero .img{ position:absolute; inset:-8% 0 0; background:url('../images/marlowfinch.jpg') center/cover no-repeat; transform-origin:50% 60%; }
-.hero::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.15) 40%, rgba(0,0,0,.75)); }
-.hero .wrap{ position:relative; z-index:2; width:100%; }
-.kick{ display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
-.kick i{ width:28px; height:1.5px; background:var(--accent); }
-.hero h1{ margin-top:16px; font-family:var(--display); font-weight:var(--dw); font-size:clamp(46px,8.4vw,124px); line-height:.95; letter-spacing:-.02em; max-width:12ch; }
-.hero h1 .w{ display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.08em; }
-.hero h1 .w > span{ display:inline-block; }
-.hero p.lead{ margin-top:20px; max-width:520px; font-size:18px; opacity:.88; }
-.hero .acts{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-.cue{ position:absolute; z-index:2; right:clamp(18px,4vw,48px); bottom:34px; writing-mode:vertical-rl; font-size:11px; letter-spacing:.3em; text-transform:uppercase; opacity:.7; }
-/* sections */
-section.s{ padding:clamp(80px,12vw,150px) 0; }
-.lbl{ display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
-.lbl::before{ content:''; width:22px; height:1.5px; background:currentColor; }
-.story{ display:grid; grid-template-columns:1fr 1.25fr; gap:clamp(30px,6vw,90px); align-items:start; }
-.story h2, .details h2, .demo-h h2, .cta h2{ margin-top:14px; font-family:var(--display); font-weight:var(--dw); font-size:clamp(34px,5vw,64px); line-height:1.02; letter-spacing:-.015em; }
-.story p{ font-size:clamp(17px,1.7vw,21px); line-height:1.65; color:var(--dim); }
-.story p + p{ margin-top:18px; }
-.story p:first-child::first-letter{ font-family:var(--display); font-weight:var(--dw); float:left; font-size:3.4em; line-height:.9; padding:6px 10px 0 0; color:var(--accent); }
-.feats{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:44px; }
-.feat{ position:relative; padding:28px 26px 30px; border-radius:20px; background:var(--panel); border:1px solid var(--line); overflow:hidden; transition:transform .5s cubic-bezier(.34,1.56,.64,1), border-color .3s ease; }
-.feat::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; transition:transform .5s var(--ease); }
-.feat:hover{ transform:translateY(-6px); border-color:color-mix(in srgb, var(--accent) 50%, transparent); }
-.feat:hover::after{ transform:scaleX(1); }
-.feat .n{ font-family:var(--display); font-weight:var(--dw); font-size:44px; color:var(--accent); line-height:1; }
-.feat h3{ margin-top:18px; font-size:19px; font-weight:600; }
-.feat p{ margin-top:8px; color:var(--dim); font-size:15px; }
-.demo-sec{ background:color-mix(in srgb, var(--text) 4%, var(--bg)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-.demo-h{ display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:end; margin-bottom:34px; }
-.demo-h p{ color:var(--dim); font-size:17px; }
-#demo{ position:relative; }
-.cta{ text-align:center; }
-.cta h2{ max-width:14ch; margin-left:auto; margin-right:auto; }
-.cta p{ margin:14px auto 30px; color:var(--dim); max-width:460px; }
-.foot{ padding:30px 0 calc(34px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--line); font-size:13px; color:var(--dim); }
-.foot .wrap{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
-.foot b{ color:var(--text); font-weight:600; }
-.foot a{ color:var(--accent); }
-.rv{ opacity:0; transform:translateY(30px); }
-.toast{ position:fixed; z-index:90; left:50%; bottom:24px; transform:translateX(-50%); padding:12px 18px; border-radius:12px; background:var(--text); color:var(--bg); font-size:14px; font-weight:600; box-shadow:0 20px 40px rgba(0,0,0,.25); max-width:calc(100% - 32px); }
-@media(max-width:860px){ .story, .demo-h{ grid-template-columns:1fr; } .feats{ grid-template-columns:1fr; } .nav .back{ display:none; } .cue{ display:none; } }
-@media (prefers-reduced-motion: reduce){ *{ transition-duration:.01ms !important; animation:none !important; } .rv{ opacity:1; transform:none; } }
-/* ---------- demo widget ---------- */
-.mf-wrap{ display:grid; grid-template-columns:1fr 1.1fr; gap:24px 32px; }
-.mf-tabs{ grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:10px; }
-.mf-tab{ display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto; column-gap:10px; align-items:center; padding:10px 16px 10px 10px; border-radius:999px; border:1px solid var(--line); text-align:left; transition:all .3s cubic-bezier(.34,1.56,.64,1); }
-.mf-tab:hover{ transform:translateY(-2px); }
-.mf-tab[aria-pressed="true"]{ background:var(--accent); color:#fff; border-color:var(--accent); }
-.mf-av{ grid-row:1 / 3; width:36px; height:36px; border-radius:50%; background:var(--accent-2); color:#2B2118; display:grid; place-items:center; font-family:var(--display); font-weight:700; }
-.mf-tab small{ font-size:12px; opacity:.7; }
-.mf-shelf{ display:flex; align-items:flex-end; gap:6px; height:250px; padding:0 14px; }
-.mf-spine{ position:relative; width:48px; border-radius:3px 3px 0 0; color:#fff; box-shadow:inset -6px 0 10px rgba(0,0,0,.2), inset 3px 0 0 rgba(255,255,255,.15); transition:transform .45s cubic-bezier(.34,1.56,.64,1); }
-.mf-spine span{ position:absolute; left:50%; bottom:14px; transform:translateX(-50%) rotate(-90deg); transform-origin:center; white-space:nowrap; font-family:var(--display); font-size:13px; width:0; display:flex; justify-content:center; }
-.mf-spine:hover{ transform:translateY(-10px); }
-.mf-spine.out{ transform:translateY(-26px) rotate(-3deg); }
-.mf-plank{ height:16px; border-radius:3px; background:linear-gradient(#8B5E3C,#6B4226); box-shadow:0 12px 20px -10px rgba(0,0,0,.4); }
-.mf-right{ display:flex; flex-direction:column; gap:18px; }
-.mf-note{ display:grid; grid-template-columns:150px 1fr; gap:20px; align-items:start; padding:20px; border-radius:20px; background:#FFFCF7; border:1px solid var(--line); }
-.mf-cover{ aspect-ratio:2/3; border-radius:4px 10px 10px 4px; padding:14px; color:#fff; display:flex; flex-direction:column; justify-content:space-between; box-shadow:inset 6px 0 0 rgba(0,0,0,.2), 0 16px 30px -14px rgba(0,0,0,.5); }
-.mf-cover b{ font-family:var(--display); font-size:19px; line-height:1.1; }
-.mf-cover span{ font-size:12px; opacity:.85; }
-.mf-l{ font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
-.mf-note blockquote{ font-family:var(--display); font-size:22px; line-height:1.3; margin:8px 0 18px; }
-.mf-li{ padding:8px 0; border-bottom:1px solid var(--line); font-family:var(--display); }
-.mf-empty{ color:var(--dim); font-size:14px; margin-top:6px; }
-@media(max-width:860px){ .mf-wrap{ grid-template-columns:1fr; } .mf-note{ grid-template-columns:110px 1fr; } }
-
-</style>
+<meta name="theme-color" content="#8d1230">
+<link rel="preload" as="font" type="font/woff2" href="finch/young.woff2" crossorigin>
+<link rel="stylesheet" href="finch.css">
 </head>
 <body>
-<div class="prog" id="prog"></div>
-<header class="nav" id="nav">
-  <a class="logo" href="#top">Marlow &amp; Finch</a><span class="sp"></span>
-  <a class="back" href="../index.html#work">← Bazozo</a>
-  <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-</header>
-<div class="menu" id="menu" data-variant="4" hidden><div class="tiles"><i></i><i></i><i></i><i></i></div>
-  <nav aria-label="Site"><a href="#story"><small>01</small>Story</a><a href="#details"><small>02</small>Details</a><a href="#demo-sec"><small>03</small>Try it</a><a href="#cta"><small>04</small>See the reading list</a><a href="../index.html#work"><small>05</small>Bazozo</a></nav>
-  <p class="mnote">Independent Bookshop · Marlow &amp; Finch's site is built around staff reading-list curation, not algorithmic recommendations.</p>
-</div>
+<a class="skip" href="#own" data-go="own">Skip to getting your slip</a>
 <main id="top">
-  <section class="hero">
-    <div class="img" id="heroImg" role="img" aria-label="Marlow &amp; Finch"></div>
-    <div class="wrap">
-      <span class="kick"><i></i>Independent Bookshop</span>
-      <h1 id="h1"><span class="w"><span>Shelved</span></span> <span class="w"><span>by</span></span> <span class="w"><span>someone</span></span> <span class="w"><span>who</span></span> <span class="w"><span>read</span></span> <span class="w"><span>it</span></span></h1>
-      <p class="lead">Marlow &amp; Finch's site is built around staff reading-list curation, not algorithmic recommendations.</p>
-      <div class="acts"><a class="btn pri" href="#demo-sec">Try it live ↓</a><a class="btn ghost" href="#cta">See the reading list</a></div>
-    </div>
-    <span class="cue">Scroll</span>
-  </section>
-  <section class="s" id="story"><div class="wrap story">
-    <div class="rv"><span class="lbl">The story</span><h2>Staff Reading Lists</h2></div>
-    <div class="rv"><p>Marlow &amp; Finch is a single-location independent bookshop, and every recommendation on the site comes from a named staff member, not an algorithm. Reading lists are curated by mood and season, not bestseller rank.</p><p>Every book page includes the staff member's actual handwritten note about why it made the list.</p></div>
-  </div></section>
-  <section class="s" id="details" style="padding-top:0"><div class="wrap details">
-    <span class="lbl rv">What sets it apart</span><h2 class="rv">Built around the details that matter</h2>
-    <div class="feats"><article class="feat rv"><span class="n">01</span><h3>Staff Reading Lists</h3><p>Every curated list is attributed to a named staff member, with their handwritten note.</p></article><article class="feat rv"><span class="n">02</span><h3>Local Event Calendar</h3><p>In-store readings and book clubs are listed with live seat availability.</p></article><article class="feat rv"><span class="n">03</span><h3>Special Orders</h3><p>Any in-print title can be special-ordered directly through the site, arriving within days.</p></article></div>
-  </div></section>
-  <section class="s demo-sec" id="demo-sec"><div class="wrap">
-    <div class="demo-h"><div class="rv"><span class="lbl">Try it live</span><h2>This month’s staff shelf</h2></div><p class="rv">Pick a bookseller to see their shelf. Tap a book to read their note and save it to your list.</p></div>
-    <div id="demo" class="rv"></div>
-  </div></section>
-  <section class="s cta" id="cta"><div class="wrap">
-    <span class="lbl rv">Marlow &amp; Finch</span><h2 class="rv">Browse this month's list</h2><p class="rv">Curated fresh by staff every month.</p>
-    <a class="btn pri rv" href="../index.html#contact">See the reading list →</a>
-  </div></section>
+<section class="track" id="track" aria-label="Fifty pages through a paper book"><div class="pin" id="pin" data-s="hero">
+ <canvas id="gl" role="img" aria-label="A book cut into paper frames, one behind the other. You walk through red leaves, a green wood, blue waves with a paper boat and a purple town at night, behind a folded turquoise finch with a red bookmark."></canvas>
+ <header class="top"><a class="mark" href="#top">Marlow &amp; Finch</a><a class="lk" href="#shelf">The shelf</a></header>
+ <div class="st on" data-s="hero"><h1>Stop reading that</h1><p>Give a book fifty pages. If it has not got you by then, bring it back and swap it.</p><a class="btn" href="#own" data-go="own">Excuse me from mine</a></div>
+ <div class="st" data-s="wood"><h2>Give it a fair go</h2><p>The first ten pages are mostly names. Who is Harold? Nobody knows yet. Keep walking.</p></div>
+ <div class="st" data-s="sea"><h2>Drifting a little?</h2><p>You have read this paragraph three times, and you are thinking about soup.</p></div>
+ <div class="st" data-s="night"><h2>Page fifty. Out.</h2><p>There are about three thousand books in a long life. Do not spend one on being polite.</p></div>
+ <div class="st" data-s="own"><form id="own" autocomplete="off"><h2>Which one is it?</h2><label class="sr" for="title">The book you want to stop reading</label><input id="title" type="text" maxlength="48" placeholder="That big Russian one"><fieldset><legend class="sr">Why are you stopping?</legend><label><input type="radio" name="why" value="slow" checked><span>Too slow</span></label><label><input type="radio" name="why" value="sad"><span>Too sad</span></label><label><input type="radio" name="why" value="names"><span>Too many names</span></label><label><input type="radio" name="why" value="hype"><span>Too praised</span></label></fieldset><button type="submit" class="btn">Sign my slip</button><p id="msg" aria-live="polite"></p></form>
+ <div id="slip" tabindex="-1" hidden><p class="ys">You may stop reading</p><p class="ys" id="sb"></p><p class="ys" id="sw"></p><div class="rx"><p>Read instead</p><b class="ys" id="sr"></b><p id="sn"></p><p id="ss"></p></div><div class="row"><a class="lk" id="save" href="#own" download="excused-from-reading.png">Save the slip</a><button type="button" class="lk" id="again">I have another</button></div><div class="stamp" aria-hidden="true">Excused<br>page 50</div></div></div>
+ <p id="folio" aria-hidden="true">1</p>
+</div></section>
+<section class="shelf" id="shelf" aria-labelledby="sT"><header><h2 id="sT">These got us before fifty</h2><p>Three of us work here. We write down the page where we forgot to make dinner. Pull one out.</p></header><ul class="sh"><li class="bk open" style="--c:#1c62a8;--h:94%"><button type="button" aria-expanded="true" aria-controls="n0"><span>The Ferry Is Early</span></button><div class="in" id="n0"><div><p>Somebody falls in the water on page two. By nine I had missed my stop.</p><p class="pg">Ines was hooked on page 9</p><p class="ys">$16</p></div></div></li><li class="bk" style="--c:#f2a33a;--h:82%;--k:#3d0716"><button type="button" aria-expanded="false" aria-controls="n1"><span>Two People in a Lift</span></button><div class="in" id="n1"><div><p>The lift stops. So did my evening.</p><p class="pg">Ines was hooked on page 3</p><p class="ys">$14</p></div></div></li><li class="bk" style="--c:#1f6b43;--h:88%"><button type="button" aria-expanded="false" aria-controls="n2"><span>A Dog With Opinions</span></button><div class="in" id="n2"><div><p>The dog lives. I checked before I sold you this.</p><p class="pg">Tom was hooked on page 21</p><p class="ys">$17</p></div></div></li><li class="bk" style="--c:#e2573f;--h:100%;--k:#3d0716"><button type="button" aria-expanded="false" aria-controls="n3"><span>The Unpopular Gardener</span></button><div class="in" id="n3"><div><p>Close, I admit. Then she digs up the mayor.</p><p class="pg">Mr Finch was hooked on page 40</p><p class="ys">$18</p></div></div></li><li class="bk" style="--c:#5d2675;--h:79%"><button type="button" aria-expanded="false" aria-controls="n4"><span>Small Weather</span></button><div class="in" id="n4"><div><p>A man measures rain. I cannot explain why I cried.</p><p class="pg">Mr Finch was hooked on page 12</p><p class="ys">$15</p></div></div></li><li class="bk" style="--c:#0b6f78;--h:91%"><button type="button" aria-expanded="false" aria-controls="n5"><span>Nobody Told Ruth</span></button><div class="in" id="n5"><div><p>Everybody tells Ruth. That is the trouble.</p><p class="pg">Tom was hooked on page 6</p><p class="ys">$17</p></div></div></li></ul></section>
+<section class="swap" aria-labelledby="wT"><h2 id="wT">Bring the bad one in</h2><div><p>Any book, from any shop, with the corner still turned down where you gave up. We take it, you pick another, and you pay half. We find yours a reader who likes soup.</p><a class="btn" href="#own" data-go="own">Get my slip first</a></div></section>
 </main>
-<style>.bz-about{max-width:880px;margin:56px auto 32px;padding:26px 28px;border-radius:18px;border:1px solid rgba(127,127,127,.28);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(127,127,127,.06)}.bz-about h2{font:700 20px/1.25 Unbounded,system-ui,sans-serif;margin:0 0 10px}.bz-about p{margin:0 0 10px;opacity:.88}.bz-about .bz-links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}.bz-about .bz-links a{padding:9px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-weight:600;font-size:14px;color:inherit}@media(max-width:600px){.bz-about{margin:40px 16px 24px;padding:20px}}</style>
-<section class="bz-about" aria-labelledby="bzAboutTitle">
-  <h2 id="bzAboutTitle">About Marlow &amp; Finch</h2>
-  <p>Independent bookshop site with reading-list curation features. Marlow &amp; Finch is a website concept designed and built by Bazozo Studio to show the kind of websites and online stores we ship — the screens above are a working, interactive build, and the brand is fictional.</p>
-  <p>Want something like this for your business? Bazozo Studio takes websites and online stores from first sketch to launch, with a written quote before any work starts and full code ownership on final payment.</p>
-  <nav class="bz-links" aria-label="Related"><a href="../index.html#services">What we build &rarr;</a><a href="../index.html#contact">Start a project</a></nav>
-</section>
-<footer class="foot"><div class="wrap"><span>© <span id="year"></span> · <b>Interactive Architecture &amp; Production Build by Bazozo Studio</b> · Concept project</span><a href="../index.html#work">← Back to Bazozo</a></div></footer>
-<div class="toast" id="toast" role="status" hidden></div>
+<footer class="foot"><p>Marlow &amp; Finch is a concept by <a href="../index.html">Bazozo Studio</a>. The shop, its people, books and prices are made up. You really may stop reading that one, though.</p><div class="row"><a class="btn" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%20opened%20Marlow%20%26%20Finch.%20I%20want%20a%20page%20like%20this%20for%20my%20business." target="_blank" rel="noopener noreferrer">Get this for your shop</a><a class="lk" href="../website-development.html">See how we build it</a></div></footer>
+<noscript><p class="nojs">The pages need JavaScript to turn. Write to <!--email_off-->hello@bazozo.in<!--/email_off--> and we will show you.</p></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
-<script src="marlowfinch.js" defer></script>
+<script src="finch.js" defer></script>
 </body>
 </html>
