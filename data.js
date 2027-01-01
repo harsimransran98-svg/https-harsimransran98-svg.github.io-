@@ -49,7 +49,7 @@ const projects = [
 {cat:'web',title:'Stonebridge Law',desc:'Law firm site where a glass lens turns small print into plain English, with a red pen for sample contracts.'},
 {cat:'web',title:'Nomad Supply Co',desc:'Travel gear shop where real objects drop into the metal frame at the airport gate: pack, watch the weight and height, then buy the whole bag.'},
 {cat:'web',title:'Halcyon Health',desc:'Private clinic site where you tap the sore spot on a sliced figure and see who to book, when and for how much.'},
-{cat:'web',title:'Ironclad Fitness',desc:'Gym membership site driven by kinetic typography.'},
+{cat:'web',title:'Ironclad Fitness',desc:'A gym for nervous beginners: pick the last heavy thing you carried and watch a real bar squash the number.'},
 {cat:'web',title:'Paperplane Agency',desc:'Creative agency site built around deep case-study pages.'},
 {cat:'web',title:'Cast Iron Coffee',desc:'A café wall of tiles that flips to tell the roast, and a pan you stop by ear to find your bag.'},
 {cat:'web',title:'Terra Nova Farms',desc:'Regenerative farm brand built on seasonal storytelling.'},
