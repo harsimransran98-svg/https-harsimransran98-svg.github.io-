@@ -38,7 +38,7 @@ const projects = [
 {cat:'web',title:'Hollow Point',desc:'Sound & motion lab with a live easing editor and spatial audio.'},
 {cat:'web',title:'Salt & Cedar',desc:'Restaurant where you name the price first, and the kitchen cooks dinner to that exact number.'},
 {cat:'web',title:'Glasshouse Ventures',desc:'Property page for homes not built yet: scroll through a day and see the sun in every room.'},
-{cat:'web',title:'Wax Type Foundry',desc:'Type foundry storefront selling custom display typefaces.'},
+{cat:'web',title:'Wax Type Foundry',desc:'Font shop where rented letters are candles that burn down month by month. Type your name and watch.'},
 {cat:'web',title:'Sable & Stone',desc:'Ring designer that shows the stone, cut, metal and price live, with a film of how the ring is made.'},
 {cat:'web',title:'Driftwood Films',desc:'Documentary site with a 35mm filmstrip, storyboard toggle and commentary.'},
 {cat:'web',title:'Verano Studio',desc:'Three-dress fashion shop where outfits change behind mirrors and shoppers see where the hem lands on them.'},

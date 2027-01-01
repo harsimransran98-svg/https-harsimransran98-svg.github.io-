@@ -1,206 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wax Type Foundry — Letterforms worth licensing | Bazozo</title>
-<meta name="description" content="A type foundry storefront that lets every typeface speak for itself — live specimen text, not marketing copy.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#F0EEE9">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'">
+<title>Wax Type Foundry · Rented letters burn down</title>
+<meta name="description" content="A type foundry that sells you the font once. Type your name in candle letters, set the rent and watch it burn down month by month next to the price of owning it.">
 <link rel="canonical" href="https://bazozo.in/work/waxtypefoundry.html">
 <!-- seo -->
-<meta property="og:title" content="Wax Type Foundry — Letterforms worth licensing | Bazozo">
-<meta property="og:description" content="A type foundry storefront that lets every typeface speak for itself — live specimen text, not marketing copy.">
+<meta property="og:title" content="Wax Type Foundry">
+<meta property="og:description" content="A type foundry that sells you the font once. Type your name in candle letters, set the rent and watch it burn down month by month next to the price of owning it.">
 <meta property="og:url" content="https://bazozo.in/work/waxtypefoundry.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bazozo">
 <meta property="og:image" content="https://bazozo.in/images/share/waxtypefoundry.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://bazozo.in/work/waxtypefoundry.html#work", "name": "Wax Type Foundry", "url": "https://bazozo.in/work/waxtypefoundry.html", "description": "A type foundry storefront that lets every typeface speak for itself — live specimen text, not marketing copy.", "genre": "Website", "inLanguage": "en", "image": "https://bazozo.in/images/share/waxtypefoundry.jpg", "creator": {"@type": "Organization", "@id": "https://bazozo.in/#business", "name": "Bazozo Studio", "url": "https://bazozo.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bazozo", "item": "https://bazozo.in/"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://bazozo.in/website-development.html"}, {"@type": "ListItem", "position": 3, "name": "Wax Type Foundry", "item": "https://bazozo.in/work/waxtypefoundry.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://bazozo.in/work/waxtypefoundry.html#work", "name": "Wax Type Foundry", "url": "https://bazozo.in/work/waxtypefoundry.html", "description": "A type foundry that sells you the font once. Type your name in candle letters, set the rent and watch it burn down month by month next to the price of owning it.", "genre": "Website", "inLanguage": "en", "image": "https://bazozo.in/images/share/waxtypefoundry.jpg", "creator": {"@type": "Organization", "@id": "https://bazozo.in/#business", "name": "Bazozo Studio", "url": "https://bazozo.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bazozo", "item": "https://bazozo.in/"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://bazozo.in/website-development.html"}, {"@type": "ListItem", "position": 3, "name": "Wax Type Foundry", "item": "https://bazozo.in/work/waxtypefoundry.html"}]}]}</script>
 <!-- /seo -->
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@900&family=Spline+Sans+Mono:wght@400;600&family=Fraunces:wght@300;900&family=Space+Grotesk:wght@300;700&family=DM+Serif+Display&family=Rubik+Mono+One&display=swap">
-<style>
-:root{
-  --bg:#F0EEE9;
-  --text:#111111;
-  --accent:#FF3D00;
-  --accent-2:#111111;
-  --line:rgba(0,0,0,.12);
-  --panel:rgba(255,255,255,.6);
-  --menu-bg:#111111;
-  --menu-text:#F0EEE9;
-  --dim:color-mix(in srgb, var(--text) 64%, transparent);
-  --display:'Darker Grotesque', Georgia, serif;
-  --dw:900;
-  --body:'Spline Sans Mono', system-ui, sans-serif;
-  --ease:cubic-bezier(.7,0,.2,1);
-}
-*{ margin:0; padding:0; box-sizing:border-box; }
-[hidden]{ display:none !important; }
-html{ background:var(--bg); }
-html.lenis, html.lenis body{ height:auto; }
-.lenis.lenis-smooth{ scroll-behavior:auto !important; }
-body{ background:var(--bg); color:var(--text); font-family:var(--body); line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
-a{ color:inherit; text-decoration:none; }
-button, input, select{ font:inherit; color:inherit; }
-button{ cursor:pointer; border:none; background:none; }
-:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-.wrap{ max-width:1180px; margin:0 auto; padding:0 clamp(18px,4vw,48px); }
-.prog{ position:fixed; z-index:70; top:0; left:0; right:0; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; }
-/* nav */
-.nav{ position:fixed; z-index:65; top:0; left:0; right:0; display:flex; align-items:center; gap:18px; padding:18px clamp(18px,4vw,48px); transition:background .4s ease, padding .4s ease, box-shadow .4s ease; }
-.nav.scrolled{ background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(14px); padding-top:12px; padding-bottom:12px; box-shadow:0 1px 0 var(--line); }
-.logo{ font-family:var(--display); font-weight:var(--dw); font-size:22px; letter-spacing:-.01em; color:#fff; transition:color .4s ease; }
-.nav.scrolled .logo{ color:var(--text); }
-.nav .sp{ flex:1; }
-.nav .back{ font-size:13px; font-weight:600; color:#fff; opacity:.85; transition:color .4s ease, opacity .2s ease; }
-.nav.scrolled .back{ color:var(--text); }
-.nav .back:hover{ opacity:1; }
-.burger{ position:relative; z-index:80; width:48px; height:48px; border-radius:50%; background:var(--accent); display:grid; place-items:center; box-shadow:0 10px 26px -12px var(--accent); transition:transform .5s cubic-bezier(.34,1.56,.64,1); }
-.burger:hover{ transform:scale(1.08) rotate(-6deg); }
-.burger span{ position:absolute; left:14px; right:14px; height:2px; border-radius:2px; background:var(--bg); transition:transform .6s cubic-bezier(.68,-.6,.32,1.6), opacity .3s ease, width .4s ease; }
-.burger span:nth-child(1){ transform:translateY(-6px); } .burger span:nth-child(3){ transform:translateY(6px); right:22px; }
-.burger:hover span:nth-child(3){ right:14px; }
-.burger[aria-expanded="true"] span:nth-child(1){ transform:rotate(45deg); }
-.burger[aria-expanded="true"] span:nth-child(2){ opacity:0; transform:translateX(12px); }
-.burger[aria-expanded="true"] span:nth-child(3){ transform:rotate(-45deg); right:14px; }
-.menu{ position:fixed; z-index:60; inset:0; background:var(--menu-bg); color:var(--menu-text); display:flex; flex-direction:column; justify-content:center; padding:90px clamp(24px,6vw,80px) 40px; }
-.menu nav{ position:relative; display:flex; flex-direction:column; gap:4px; }
-.menu nav a{ font-family:var(--display); font-weight:var(--dw); font-size:clamp(38px,7vw,78px); line-height:1.08; display:flex; align-items:baseline; gap:18px; transition:color .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
-.menu nav a small{ font-family:var(--body); font-size:13px; opacity:.5; }
-.menu nav a:hover{ color:var(--accent); transform:translateX(14px); }
-.menu .mnote{ position:relative; margin-top:36px; font-size:14px; opacity:.6; max-width:420px; }
-.menu{ transform-origin:50% 0; } .menu nav a{ letter-spacing:.02em; } .menu nav a small{ letter-spacing:.2em; }
-/* buttons */
-.btn{ display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px; border-radius:999px; font-weight:600; font-size:15px; background:var(--accent); color:var(--bg); }
-.btn.ghost{ background:transparent; color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
-.btn{ transition:transform .25s ease-out, box-shadow .3s ease, background .3s ease; will-change:transform; } .btn:hover{ box-shadow:0 18px 40px -16px var(--accent), 0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent); }
-/* hero */
-.hero{ position:relative; min-height:100vh; min-height:100svh; display:flex; align-items:flex-end; padding:120px 0 70px; overflow:hidden; color:#fff; }
-.hero .img{ position:absolute; inset:-8% 0 0; background:url('../images/waxtypefoundry.jpg') center/cover no-repeat; transform-origin:50% 60%; }
-.hero::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.15) 40%, rgba(0,0,0,.75)); }
-.hero .wrap{ position:relative; z-index:2; width:100%; }
-.kick{ display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
-.kick i{ width:28px; height:1.5px; background:var(--accent); }
-.hero h1{ margin-top:16px; font-family:var(--display); font-weight:var(--dw); font-size:clamp(46px,8.4vw,124px); line-height:.95; letter-spacing:-.02em; max-width:12ch; }
-.hero h1 .w{ display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.08em; }
-.hero h1 .w > span{ display:inline-block; }
-.hero p.lead{ margin-top:20px; max-width:520px; font-size:18px; opacity:.88; }
-.hero .acts{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-.cue{ position:absolute; z-index:2; right:clamp(18px,4vw,48px); bottom:34px; writing-mode:vertical-rl; font-size:11px; letter-spacing:.3em; text-transform:uppercase; opacity:.7; }
-/* sections */
-section.s{ padding:clamp(80px,12vw,150px) 0; }
-.lbl{ display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
-.lbl::before{ content:''; width:22px; height:1.5px; background:currentColor; }
-.story{ display:grid; grid-template-columns:1fr 1.25fr; gap:clamp(30px,6vw,90px); align-items:start; }
-.story h2, .details h2, .demo-h h2, .cta h2{ margin-top:14px; font-family:var(--display); font-weight:var(--dw); font-size:clamp(34px,5vw,64px); line-height:1.02; letter-spacing:-.015em; }
-.story p{ font-size:clamp(17px,1.7vw,21px); line-height:1.65; color:var(--dim); }
-.story p + p{ margin-top:18px; }
-.story p:first-child::first-letter{ font-family:var(--display); font-weight:var(--dw); float:left; font-size:3.4em; line-height:.9; padding:6px 10px 0 0; color:var(--accent); }
-.feats{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:44px; }
-.feat{ position:relative; padding:28px 26px 30px; border-radius:20px; background:var(--panel); border:1px solid var(--line); overflow:hidden; transition:transform .5s cubic-bezier(.34,1.56,.64,1), border-color .3s ease; }
-.feat::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; transition:transform .5s var(--ease); }
-.feat:hover{ transform:translateY(-6px); border-color:color-mix(in srgb, var(--accent) 50%, transparent); }
-.feat:hover::after{ transform:scaleX(1); }
-.feat .n{ font-family:var(--display); font-weight:var(--dw); font-size:44px; color:var(--accent); line-height:1; }
-.feat h3{ margin-top:18px; font-size:19px; font-weight:600; }
-.feat p{ margin-top:8px; color:var(--dim); font-size:15px; }
-.demo-sec{ background:color-mix(in srgb, var(--text) 4%, var(--bg)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-.demo-h{ display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:end; margin-bottom:34px; }
-.demo-h p{ color:var(--dim); font-size:17px; }
-#demo{ position:relative; }
-.cta{ text-align:center; }
-.cta h2{ max-width:14ch; margin-left:auto; margin-right:auto; }
-.cta p{ margin:14px auto 30px; color:var(--dim); max-width:460px; }
-.foot{ padding:30px 0 calc(34px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--line); font-size:13px; color:var(--dim); }
-.foot .wrap{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
-.foot b{ color:var(--text); font-weight:600; }
-.foot a{ color:var(--accent); }
-.rv{ opacity:0; transform:translateY(30px); }
-.toast{ position:fixed; z-index:90; left:50%; bottom:24px; transform:translateX(-50%); padding:12px 18px; border-radius:12px; background:var(--text); color:var(--bg); font-size:14px; font-weight:600; box-shadow:0 20px 40px rgba(0,0,0,.25); max-width:calc(100% - 32px); }
-@media(max-width:860px){ .story, .demo-h{ grid-template-columns:1fr; } .feats{ grid-template-columns:1fr; } .nav .back{ display:none; } .cue{ display:none; } }
-@media (prefers-reduced-motion: reduce){ *{ transition-duration:.01ms !important; animation:none !important; } .rv{ opacity:1; transform:none; } }
-/* ---------- demo widget ---------- */
-.wt-wrap{ display:flex; flex-direction:column; gap:18px; }
-.wt-bar{ display:grid; grid-template-columns:1fr; gap:14px; }
-.wt-fams{ display:flex; flex-wrap:wrap; gap:6px; }
-.wt-fam{ display:flex; align-items:center; gap:10px; height:48px; padding:0 14px; border:1.5px solid var(--text); font-size:13px; transition:background .25s ease, color .25s ease, transform .3s cubic-bezier(.34,1.56,.64,1); }
-.wt-fam b{ font-size:22px; font-weight:400; }
-.wt-fam:hover{ transform:translateY(-2px); }
-.wt-fam[aria-pressed="true"]{ background:var(--text); color:var(--bg); }
-.wt-sl{ display:grid; grid-template-columns:90px 1fr 110px; gap:12px; align-items:center; font-size:13px; }
-.wt-sl input{ width:100%; accent-color:var(--accent); }
-.wt-sl b{ font-weight:600; text-align:right; }
-.wt-samples{ display:flex; flex-wrap:wrap; gap:6px; }
-.wt-s{ padding:6px 10px; border:1px dashed var(--line); font-size:12.5px; transition:border-color .2s ease, color .2s ease; }
-.wt-s:hover{ border-color:var(--accent); color:var(--accent); }
-.wt-out{ min-height:1.3em; padding:24px 0; border-top:2px solid var(--text); border-bottom:2px solid var(--text); line-height:1.05; overflow-wrap:anywhere; outline:none; caret-color:var(--accent); transition:font-size .2s ease; }
-.wt-out:focus{ background:rgba(255,61,0,.04); }
-.wt-chars{ font-size:22px; line-height:1.4; color:var(--dim); }
-.wt-lic{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-.wt-meta{ flex-basis:100%; font-size:13px; color:var(--dim); }
-.wt-li{ display:flex; gap:14px; align-items:center; height:46px; padding:0 18px; border:1.5px solid var(--text); font-size:14px; transition:all .3s cubic-bezier(.34,1.56,.64,1); }
-.wt-li b{ color:var(--accent); }
-.wt-li:hover{ background:var(--accent); border-color:var(--accent); color:#fff; transform:translateY(-2px); } .wt-li:hover b{ color:#fff; }
-@media(max-width:600px){ .wt-sl{ grid-template-columns:70px 1fr 70px; } }
-
-</style>
+<meta name="theme-color" content="#0f4a35">
+<link rel="preload" as="font" type="font/woff2" href="wax/chango.woff2" crossorigin>
+<link rel="stylesheet" href="wax.css?v=edac3524">
 </head>
 <body>
-<div class="prog" id="prog"></div>
-<header class="nav" id="nav">
-  <a class="logo" href="#top">Wax Type Foundry</a><span class="sp"></span>
-  <a class="back" href="../index.html#work">← Bazozo</a>
-  <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-</header>
-<div class="menu" id="menu" data-variant="3" hidden>
-  <nav aria-label="Site"><a href="#story"><small>01</small>Story</a><a href="#details"><small>02</small>Details</a><a href="#demo-sec"><small>03</small>Try it</a><a href="#cta"><small>04</small>Browse the foundry</a><a href="../index.html#work"><small>05</small>Bazozo</a></nav>
-  <p class="mnote">Type Foundry · A type foundry storefront that lets every typeface speak for itself — live specimen text, not marketing copy.</p>
-</div>
+<a class="skip" href="#own" data-go="own">Skip to comparing rent and buying</a>
 <main id="top">
-  <section class="hero">
-    <div class="img" id="heroImg" role="img" aria-label="Wax Type Foundry"></div>
-    <div class="wrap">
-      <span class="kick"><i></i>Type Foundry</span>
-      <h1 id="h1"><span class="w"><span>Letterforms</span></span> <span class="w"><span>worth</span></span> <span class="w"><span>licensing</span></span></h1>
-      <p class="lead">A type foundry storefront that lets every typeface speak for itself — live specimen text, not marketing copy.</p>
-      <div class="acts"><a class="btn pri" href="#demo-sec">Try it live ↓</a><a class="btn ghost" href="#cta">Browse the foundry</a></div>
-    </div>
-    <span class="cue">Scroll</span>
-  </section>
-  <section class="s" id="story"><div class="wrap story">
-    <div class="rv"><span class="lbl">The story</span><h2>Live Specimen Testing</h2></div>
-    <div class="rv"><p>Wax Type Foundry designs and licenses display typefaces for independent brands. Every specimen on this site is live-editable — visitors type their own headline in the typeface before buying a license.</p><p>Licensing is handled entirely on-site: pick a tier, pay, download, no back-and-forth with a sales team.</p></div>
-  </div></section>
-  <section class="s" id="details" style="padding-top:0"><div class="wrap details">
-    <span class="lbl rv">What sets it apart</span><h2 class="rv">Built around the details that matter</h2>
-    <div class="feats"><article class="feat rv"><span class="n">01</span><h3>Live Specimen Testing</h3><p>Type your own headline into any typeface before committing to a license.</p></article><article class="feat rv"><span class="n">02</span><h3>Instant Licensing</h3><p>Desktop, web, and app licenses are purchased and delivered immediately on-site.</p></article><article class="feat rv"><span class="n">03</span><h3>Foundry Notes</h3><p>Each typeface ships with the designer's original sketches and rationale.</p></article></div>
-  </div></section>
-  <section class="s demo-sec" id="demo-sec"><div class="wrap">
-    <div class="demo-h"><div class="rv"><span class="lbl">Try it live</span><h2>Test a typeface</h2></div><p class="rv">Type anything, switch families and drag size and weight. This is the live specimen.</p></div>
-    <div id="demo" class="rv"></div>
-  </div></section>
-  <section class="s cta" id="cta"><div class="wrap">
-    <span class="lbl rv">Wax Type Foundry</span><h2 class="rv">Try a typeface free</h2><p class="rv">Every family includes a free trial weight.</p>
-    <a class="btn pri rv" href="../index.html#contact">Browse the foundry →</a>
-  </div></section>
+<section class="track" id="track" aria-label="What happens to a rented font"><div class="pin" id="pin" data-s="hero"><canvas id="gl" role="img" aria-label="Fat letter shaped candles standing in a row, lit from the top and burning down."></canvas>
+ <header class="top"><a class="mark" href="#top">Wax Type Foundry</a><a class="lk" href="#check" data-go="check">Check your site</a></header>
+ <div class="st on" data-s="hero"><h1 class="d">Your font is burning</h1><div class="nt"><p>You rent it by the month. Stop paying and it goes out, on your own website.</p><a class="btn" href="#own" data-go="own"><span>Buy it once</span><i aria-hidden="true"></i></a></div></div>
+ <div class="st" data-s="burn"><h2 class="d">Month <span id="mon">0</span></h2><div class="nt"><p class="paid d" id="mpaid">$0</p><p>That is $12 a month for one typeface. It feels like nothing, and that is how it gets to month twenty.</p></div></div>
+ <div class="st" data-s="gone"><h2 class="ar">Now it is Arial</h2><div class="nt"><p>The font file stops loading and the browser grabs whatever it has. Your site still works. It just looks like everybody else’s.</p></div></div>
+ <div class="st" data-s="pour"><h2 class="d">Ours have no wick</h2><div class="nt"><p>You pay $240 once and get the files. Put them on your site, your van and your menu. We have no way to switch them off.</p></div></div>
+ <div class="st" data-s="own"><form id="own" autocomplete="off"><div class="f1"><label for="word">Your name</label><input class="d" type="text" id="word" maxlength="9" value="HELLO" spellcheck="false" autocapitalize="characters"></div>
+  <div class="f2"><div class="sl"><label for="rent">Rent</label><output id="rentO" for="rent"></output><input type="range" id="rent" min="4" max="40" step="1" value="12"></div><div class="sl"><label for="months">After</label><output id="monO" for="months"></output><input type="range" id="months" min="1" max="60" step="1" value="8"></div></div>
+  <div class="f3"><fieldset><legend>How do you get the font?</legend><label><input type="radio" name="how" id="hire" checked><span>Rent it</span></label><label><input type="radio" name="how" id="buy"><span>Buy it, $240</span></label></fieldset><div aria-live="polite"><p class="paid d" id="paid"></p><p id="say"></p></div></div></form></div>
+</div></section>
+<section class="cmp" aria-labelledby="cT"><h2 class="d" id="cT">The day you stop paying</h2><ul><li><i></i><h3>Your logo</h3><p><b>Bought</b>Safe</p><p><b>Rent stopped</b>Safe</p></li><li><i></i><h3>New designs</h3><p><b>Bought</b>Allowed</p><p><b>Rent stopped</b>Not allowed</p></li><li><i></i><h3>Your website</h3><p><b>Bought</b>Looks the same</p><p><b>Rent stopped</b>Falls back to Arial</p></li><li><i></i><h3>What you pay in year five</h3><p><b>Bought</b>$0</p><p><b>Rent stopped</b>Another $144</p></li></ul><p class="sm">Rent here means a typical $12 a month plan. Every rental contract is different, so read yours before you cancel it.</p></section>
+<section class="check" id="check" aria-labelledby="kT"><h2 class="d" id="kT">Are you renting right now?</h2><ol><li>Open your website in Chrome. Press F12, click Network, then Font, and reload the page.</li><li>Look at the domain next to each file. Your own domain usually means you hold the file.</li><li><b>use.typekit.net</b> means Adobe, and that is rent. <b>fonts.gstatic.com</b> means Google, and that is free. Keep it.</li></ol><a class="btn" href="#own" data-go="own"><span>Burn your own name</span><i aria-hidden="true"></i></a></section>
 </main>
-<style>.bz-about{max-width:880px;margin:56px auto 32px;padding:26px 28px;border-radius:18px;border:1px solid rgba(127,127,127,.28);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(127,127,127,.06)}.bz-about h2{font:700 20px/1.25 Unbounded,system-ui,sans-serif;margin:0 0 10px}.bz-about p{margin:0 0 10px;opacity:.88}.bz-about .bz-links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}.bz-about .bz-links a{padding:9px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-weight:600;font-size:14px;color:inherit}@media(max-width:600px){.bz-about{margin:40px 16px 24px;padding:20px}}</style>
-<section class="bz-about" aria-labelledby="bzAboutTitle">
-  <h2 id="bzAboutTitle">About Wax Type Foundry</h2>
-  <p>Type foundry storefront selling custom display typefaces. Wax Type Foundry is a website concept designed and built by Bazozo Studio to show the kind of websites and online stores we ship — the screens above are a working, interactive build, and the brand is fictional.</p>
-  <p>Want something like this for your business? Bazozo Studio takes websites and online stores from first sketch to launch, with a written quote before any work starts and full code ownership on final payment.</p>
-  <nav class="bz-links" aria-label="Related"><a href="../index.html#services">What we build &rarr;</a><a href="../index.html#contact">Start a project</a></nav>
-</section>
-<footer class="foot"><div class="wrap"><span>© <span id="year"></span> · <b>Interactive Architecture &amp; Production Build by Bazozo Studio</b> · Concept project</span><a href="../index.html#work">← Back to Bazozo</a></div></footer>
-<div class="toast" id="toast" role="status" hidden></div>
+<footer class="foot"><p>Wax Type Foundry is a concept by <a href="../index.html">Bazozo Studio</a>. The foundry and prices are made up. The letters are Chango, a free font, so please do not pay anybody for it.</p><div class="row"><a class="btn" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%20opened%20Wax%20Type%20Foundry.%20I%20want%20a%20page%20like%20this%20for%20my%20business." target="_blank" rel="noopener noreferrer"><span>Get a page like this</span><i aria-hidden="true"></i></a><a class="lk" href="../website-development.html">See how we build it</a></div></footer>
+<noscript><p class="nojs">Burning your own name needs JavaScript. Write to <!--email_off-->hello@bazozo.in<!--/email_off--> and we will show you.</p></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
-<script src="waxtypefoundry.js" defer></script>
+<script src="wax.js?v=f010edb4" defer></script>
 </body>
 </html>
