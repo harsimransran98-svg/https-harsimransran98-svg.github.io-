@@ -1,315 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Driftwood Films — Documentary on 35mm · Built by Bazozo Studio</title>
-<meta name="description" content="Driftwood Films: a documentary studio site with a pinned 35mm filmstrip gallery, a storyboard-to-final-cut toggle and a director&#x27;s commentary. Concept build.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#12100E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'">
+<title>Driftwood Films · The page that became a film</title>
+<meta name="description" content="A documentary studio for reports nobody finishes. Take the page away to find the film under it, then cut your own first ten seconds from six real shots.">
 <link rel="canonical" href="https://bazozo.in/work/driftwoodfilms.html">
 <!-- seo -->
-<meta property="og:title" content="Driftwood Films — Documentary on 35mm">
-<meta property="og:description" content="Driftwood Films: a documentary studio site with a pinned 35mm filmstrip gallery, a storyboard-to-final-cut toggle and a director&#x27;s commentary. Concept build.">
+<meta property="og:title" content="Driftwood Films">
+<meta property="og:description" content="A documentary studio for reports nobody finishes. Take the page away to find the film under it, then cut your own first ten seconds from six real shots.">
 <meta property="og:url" content="https://bazozo.in/work/driftwoodfilms.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bazozo">
 <meta property="og:image" content="https://bazozo.in/images/share/driftwoodfilms.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://bazozo.in/work/driftwoodfilms.html#work", "name": "Driftwood Films", "url": "https://bazozo.in/work/driftwoodfilms.html", "description": "Driftwood Films: a documentary studio site with a pinned 35mm filmstrip gallery, a storyboard-to-final-cut toggle and a director's commentary. Concept build.", "genre": "Website", "inLanguage": "en", "image": "https://bazozo.in/images/share/driftwoodfilms.jpg", "creator": {"@type": "Organization", "@id": "https://bazozo.in/#business", "name": "Bazozo Studio", "url": "https://bazozo.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bazozo", "item": "https://bazozo.in/"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://bazozo.in/website-development.html"}, {"@type": "ListItem", "position": 3, "name": "Driftwood Films", "item": "https://bazozo.in/work/driftwoodfilms.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://bazozo.in/work/driftwoodfilms.html#work", "name": "Driftwood Films", "url": "https://bazozo.in/work/driftwoodfilms.html", "description": "A documentary studio for reports nobody finishes. Take the page away to find the film under it, then cut your own first ten seconds from six real shots.", "genre": "Website", "inLanguage": "en", "image": "https://bazozo.in/images/share/driftwoodfilms.jpg", "creator": {"@type": "Organization", "@id": "https://bazozo.in/#business", "name": "Bazozo Studio", "url": "https://bazozo.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bazozo", "item": "https://bazozo.in/"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://bazozo.in/website-development.html"}, {"@type": "ListItem", "position": 3, "name": "Driftwood Films", "item": "https://bazozo.in/work/driftwoodfilms.html"}]}]}</script>
 <!-- /seo -->
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="preload" as="image" href="../images/driftwoodfilms.jpg" fetchpriority="high">
-<style>
-:root{
-  --bg:#12100E;
-  --bg-2:#1A1714;
-  --base:#0B0A09;
-  --text:#E8DFD1;
-  --dim:rgba(232,223,209,.62);
-  --faint:rgba(232,223,209,.34);
-  --accent:#E09F3E;
-  --red:#B5452E;
-  --line:rgba(232,223,209,.14);
-  --serif:'Fraunces', Georgia, serif;
-  --sans:'Work Sans', system-ui, sans-serif;
-  --ease:cubic-bezier(.2,.8,.2,1);
-  --nav-h:76px;
-}
-*{ margin:0; padding:0; box-sizing:border-box; }
-[hidden]{ display:none !important; }
-html{ background:var(--bg); }
-body{ background:var(--bg); color:var(--text); font-family:var(--sans); font-size:16px; line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
-a{ color:inherit; text-decoration:none; }
-button{ font:inherit; color:inherit; cursor:pointer; }
-img, canvas{ display:block; max-width:100%; }
-.wrap{ width:100%; max-width:1280px; margin:0 auto; padding:0 clamp(18px,4vw,48px); }
-::selection{ background:var(--accent); color:var(--bg); }
-:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-.mono{ font-size:11px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--dim); }
-.mono b{ color:var(--accent); font-weight:600; }
-/* projector flicker + grain on everything */
-.grain{ position:fixed; inset:-50%; z-index:150; pointer-events:none; opacity:.08;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain .8s steps(5) infinite; }
-@keyframes grain{ 0%{ transform:translate(0,0); } 25%{ transform:translate(-3%,2%); } 50%{ transform:translate(2%,-3%); } 75%{ transform:translate(-2%,-1%); } }
-.flicker{ position:fixed; inset:0; z-index:149; pointer-events:none; background:radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.45)); animation:flick 3.2s steps(1) infinite; }
-@keyframes flick{ 0%,100%{ opacity:1; } 7%{ opacity:.82; } 8%{ opacity:1; } 41%{ opacity:.9; } 42%{ opacity:1; } 77%{ opacity:.86; } 78%{ opacity:1; } }
-
-/* ---------- nav ---------- */
-.nav{ position:fixed; inset:0 0 auto; z-index:80; height:var(--nav-h); padding-top:env(safe-area-inset-top,0px); transition:background .4s ease; }
-.nav.scrolled{ background:rgba(18,16,14,.88); backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--line); }
-.nav .wrap{ height:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-.logo{ font-family:var(--serif); font-size:26px; font-weight:400; letter-spacing:-.01em; line-height:1; }
-.logo i{ color:var(--accent); }
-.nav-r{ display:flex; align-items:center; gap:14px; }
-/* film-sprocket hamburger */
-.sprocket{ position:relative; width:58px; height:46px; border-radius:4px; border:none; background:#2A241E; overflow:hidden; }
-.sprocket::before, .sprocket::after{ content:''; position:absolute; left:0; right:0; height:8px; background:repeating-linear-gradient(90deg, transparent 0 3px, #12100E 3px 9px, transparent 9px 12px); background-size:12px 6px; background-repeat:repeat-x; background-position:0 50%; transition:background-position .6s steps(6); }
-.sprocket::before{ top:2px; } .sprocket::after{ bottom:2px; }
-.sprocket:hover::before, .sprocket:hover::after{ background-position:-36px 50%; }
-.sprocket i{ position:absolute; left:15px; right:15px; height:2px; background:var(--text); transition:transform .45s var(--ease), opacity .2s ease, background .2s ease; }
-.sprocket i:nth-of-type(1){ top:17px; } .sprocket i:nth-of-type(2){ top:22px; } .sprocket i:nth-of-type(3){ top:27px; }
-.sprocket[aria-expanded="true"]{ background:var(--accent); }
-.sprocket[aria-expanded="true"] i{ background:var(--bg); }
-.sprocket[aria-expanded="true"] i:nth-of-type(1){ transform:translateY(5px) rotate(45deg); }
-.sprocket[aria-expanded="true"] i:nth-of-type(2){ opacity:0; }
-.sprocket[aria-expanded="true"] i:nth-of-type(3){ transform:translateY(-5px) rotate(-45deg); }
-.menu{ position:fixed; inset:0; z-index:75; background:var(--base); display:flex; flex-direction:column; justify-content:center; gap:4px; padding:calc(var(--nav-h) + 20px) clamp(18px,4vw,48px) 30px; }
-.menu::before, .menu::after{ content:''; position:absolute; left:0; right:0; height:26px; background:repeating-linear-gradient(90deg, transparent 0 12px, #2A241E 12px 30px, transparent 30px 42px); }
-.menu::before{ top:calc(var(--nav-h) - 10px); } .menu::after{ bottom:14px; }
-.menu a{ font-family:var(--serif); font-size:clamp(44px,9vw,104px); font-weight:300; line-height:1.02; display:flex; align-items:baseline; gap:18px; transition:color .3s ease, padding .4s var(--ease); }
-.menu a small{ font-family:var(--sans); font-size:12px; letter-spacing:.2em; color:var(--accent); }
-.menu a:hover{ color:var(--accent); padding-left:16px; font-style:italic; }
-
-/* vintage cinema ticket buttons */
-.ticket{ --tc:var(--accent); position:relative; display:inline-flex; align-items:stretch; height:58px; border:none; background:none; color:var(--bg); filter:drop-shadow(0 10px 18px rgba(0,0,0,.4)); transition:transform .45s cubic-bezier(.34,1.56,.64,1); }
-.ticket .t-main, .ticket .t-stub{ display:flex; align-items:center; background:var(--tc);
-  -webkit-mask:radial-gradient(circle 7px at 0 50%, #0000 97%, #000) left/51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 97%, #000) right/51% 100% no-repeat;
-          mask:radial-gradient(circle 7px at 0 50%, #0000 97%, #000) left/51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 97%, #000) right/51% 100% no-repeat; }
-.ticket .t-main{ padding:0 22px 0 24px; font-family:var(--serif); font-size:17px; font-weight:600; letter-spacing:.01em; border-radius:4px 0 0 4px; }
-.ticket .t-stub{ padding:0 14px; font-size:9.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; writing-mode:vertical-rl; border-left:2px dashed rgba(18,16,14,.45); border-radius:0 4px 4px 0; transition:transform .45s cubic-bezier(.34,1.56,.64,1); }
-.ticket:hover{ transform:rotate(-2deg) translateY(-3px); }
-.ticket:hover .t-stub{ transform:translate(6px, 2px) rotate(5deg); }
-.ticket.cream{ --tc:var(--text); }
-
-/* ---------- hero ---------- */
-.hero{ position:relative; isolation:isolate; min-height:100svh; display:flex; align-items:flex-end; padding:calc(var(--nav-h) + 30px) 0 60px; overflow:hidden; }
-.hero-img{ position:absolute; inset:0; z-index:-1; }
-.hero-img img{ width:100%; height:100%; object-fit:cover; object-position:55% 45%; filter:sepia(.35) saturate(.85) contrast(1.05) brightness(.62); }
-.hero-img::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,16,14,.2) 30%, var(--bg) 96%); }
-.hero h1{ font-family:var(--serif); font-weight:300; font-size:clamp(52px,9vw,140px); line-height:.94; letter-spacing:-.025em; max-width:12ch; }
-.hero h1 em{ font-style:italic; color:var(--accent); }
-.hero h1 .ln{ display:block; overflow:hidden; padding-bottom:.06em; }
-.hero h1 .ln > span{ display:block; }
-.hero-row{ margin-top:28px; display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; }
-.hero-row p{ max-width:420px; color:var(--dim); font-size:17px; }
-.slate{ display:grid; grid-template-columns:repeat(3,auto); gap:6px 26px; font-size:12px; color:var(--dim); }
-.slate b{ display:block; font-family:var(--serif); font-size:24px; font-weight:400; color:var(--text); }
-
-/* ---------- filmstrip (pinned horizontal) ---------- */
-.strip-sec{ position:relative; height:100svh; overflow:hidden; background:var(--base); border-block:1px solid var(--line); }
-.strip-head{ position:absolute; z-index:3; top:calc(var(--nav-h) + 10px); left:0; right:0; }
-.strip-head .wrap{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; }
-.strip-head h2{ font-family:var(--serif); font-weight:300; font-size:clamp(34px,4.6vw,64px); line-height:1; letter-spacing:-.02em; }
-.strip-head h2 em{ color:var(--accent); }
-.toggle{ display:inline-flex; padding:4px; border-radius:999px; background:#211D19; border:1px solid var(--line); }
-.toggle button{ border:none; background:none; padding:10px 18px; border-radius:999px; font-size:13px; font-weight:600; color:var(--dim); transition:background .35s var(--ease), color .3s ease; }
-.toggle button[aria-pressed="true"]{ background:var(--accent); color:var(--bg); }
-.track{ position:absolute; left:0; top:50%; display:flex; align-items:center; height:min(48vh, 420px); transform:translateY(-38%); will-change:transform; padding:0 8vw; }
-.film{ position:relative; display:flex; height:100%; padding:34px 0 64px; background:#1C1915; box-shadow:0 30px 60px -30px #000; }
-.film::before, .film::after{ content:''; position:absolute; left:0; right:0; height:16px; background:repeating-linear-gradient(90deg, transparent 0 10px, var(--base) 10px 26px, transparent 26px 36px); }
-.film::before{ top:9px; } .film::after{ bottom:9px; }
-.edge{ position:absolute; left:0; right:0; font-size:9.5px; letter-spacing:.3em; color:var(--accent); opacity:.75; white-space:nowrap; overflow:hidden; pointer-events:none; }
-.edge.t{ top:-1px; } .edge.b{ bottom:-1px; }
-.frame{ position:relative; flex:0 0 auto; height:100%; aspect-ratio:1.85/1; margin:0 14px; perspective:900px; }
-.frame-in{ position:relative; width:100%; height:100%; transform-style:preserve-3d; }
-.frame .face{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; overflow:hidden; border-radius:3px; background:#000; }
-.frame .face img, .frame .face canvas{ width:100%; height:100%; object-fit:cover; }
-.frame .final img{ filter:sepia(.3) saturate(.9) contrast(1.06); }
-.frame .board{ transform:rotateY(180deg); background:#EDE6D8; }
-.frame .board canvas{ mix-blend-mode:multiply; }
-.frame .cap{ position:absolute; left:0; right:0; bottom:-26px; display:flex; justify-content:space-between; font-size:11.5px; color:var(--dim); }
-.frame .cap b{ color:var(--text); font-weight:500; font-family:var(--serif); font-size:14px; }
-.frame .num{ position:absolute; top:8px; left:10px; z-index:2; font-size:10px; letter-spacing:.14em; color:#fff; text-shadow:0 1px 2px #000; }
-.frame .board .num{ color:#4a3f33; text-shadow:none; }
-.frame .board .note{ position:absolute; left:10px; right:10px; bottom:8px; font-family:var(--serif); font-style:italic; font-size:13px; color:#4a3f33; }
-.strip-foot{ position:absolute; left:0; right:0; bottom:22px; z-index:3; }
-.strip-foot .wrap{ display:flex; align-items:center; gap:18px; }
-.prog{ flex:1; height:2px; background:var(--line); position:relative; }
-.prog i{ position:absolute; inset:0; background:var(--accent); transform-origin:left; transform:scaleX(0); }
-
-/* ---------- commentary player ---------- */
-.sec{ padding:clamp(100px,13vw,160px) 0; }
-.sec-h{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:40px; }
-.sec-h h2{ font-family:var(--serif); font-weight:300; font-size:clamp(40px,5.6vw,80px); line-height:1; letter-spacing:-.02em; max-width:14ch; }
-.sec-h h2 em{ color:var(--accent); }
-.sec-h p{ max-width:400px; color:var(--dim); }
-.player{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:24px; background:var(--bg-2); border:1px solid var(--line); border-radius:6px; padding:clamp(18px,3vw,32px); }
-.reel{ position:relative; aspect-ratio:1/1; max-width:360px; width:100%; margin:0 auto; }
-.reel svg{ width:100%; height:100%; }
-.p-main{ display:flex; flex-direction:column; gap:16px; min-width:0; }
-.p-top{ display:flex; align-items:center; gap:14px; }
-.play{ width:62px; height:62px; flex:none; border-radius:50%; border:none; background:var(--accent); color:var(--bg); display:grid; place-items:center; box-shadow:0 10px 24px -10px var(--accent); transition:transform .3s cubic-bezier(.34,1.56,.64,1); }
-.play:hover{ transform:scale(1.07); }
-.play svg{ width:24px; height:24px; }
-.p-title b{ display:block; font-family:var(--serif); font-size:22px; font-weight:400; }
-.p-title span{ font-size:13px; color:var(--dim); }
-.wave{ width:100%; height:90px; cursor:pointer; border-radius:4px; background:rgba(0,0,0,.25); touch-action:none; }
-.p-time{ display:flex; justify-content:space-between; font-size:12px; color:var(--dim); font-variant-numeric:tabular-nums; }
-.caption{ min-height:96px; font-family:var(--serif); font-size:clamp(19px,2vw,24px); font-weight:300; line-height:1.35; font-style:italic; }
-.caption .who{ display:block; font-family:var(--sans); font-style:normal; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
-.lines{ list-style:none; display:grid; gap:2px; max-height:220px; overflow:auto; border-top:1px solid var(--line); padding-top:10px; }
-.lines li button{ display:grid; grid-template-columns:52px 1fr; gap:10px; width:100%; text-align:left; border:none; background:none; padding:7px 8px; border-radius:4px; font-size:13.5px; color:var(--dim); transition:background .2s ease, color .2s ease; }
-.lines li button:hover{ background:rgba(232,223,209,.05); color:var(--text); }
-.lines li button span{ font-variant-numeric:tabular-nums; color:var(--faint); }
-.lines li.on button{ color:var(--text); background:rgba(224,159,62,.1); }
-.lines li.on button span{ color:var(--accent); }
-.p-note{ font-size:12px; color:var(--faint); }
-
-/* films list */
-.films{ border-top:1px solid var(--line); }
-.film-row{ display:grid; grid-template-columns:90px 1fr 140px 180px; gap:20px; align-items:baseline; padding:24px 0; border-bottom:1px solid var(--line); transition:padding .4s var(--ease); }
-.film-row:hover{ padding-left:12px; }
-.film-row .y{ font-size:13px; color:var(--faint); }
-.film-row h3{ font-family:var(--serif); font-weight:400; font-size:clamp(24px,2.6vw,34px); line-height:1.1; }
-.film-row h3 small{ display:block; font-family:var(--sans); font-size:13.5px; color:var(--dim); margin-top:4px; }
-.film-row .rt{ font-size:13px; color:var(--dim); }
-.film-row .fest{ font-size:12.5px; color:var(--accent); }
-.cta{ text-align:center; padding:clamp(110px,14vw,180px) 0; border-top:1px solid var(--line); }
-.cta h2{ font-family:var(--serif); font-weight:300; font-size:clamp(52px,9vw,140px); line-height:.95; letter-spacing:-.025em; }
-.cta h2 em{ color:var(--accent); }
-.cta p{ margin:22px auto 34px; max-width:440px; color:var(--dim); }
-.cta .row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-.foot{ border-top:1px solid var(--line); padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px)); font-size:12.5px; color:var(--dim); }
-.foot .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-.foot b{ color:var(--text); font-weight:500; }
-.foot a:hover{ color:var(--accent); }
-.rv{ opacity:0; transform:translateY(30px); }
-
-@media(max-width:900px){
-  .player{ grid-template-columns:1fr; }
-  .reel{ max-width:220px; }
-  .film-row{ grid-template-columns:1fr; gap:4px; }
-  .track{ height:min(34vh, 300px); }
-}
-@media(max-width:520px){ .nav-r .ticket{ display:none; } .slate{ grid-template-columns:repeat(3,auto); gap:4px 16px; } .slate b{ font-size:19px; } }
-@media (prefers-reduced-motion: reduce){
-  *{ animation:none !important; transition-duration:.01ms !important; }
-  .rv{ opacity:1; transform:none; }
-  .strip-sec{ height:auto; overflow-x:auto; padding:140px 0 80px; }
-  .track{ position:relative; top:auto; transform:none; }
-}
-</style>
+<meta name="theme-color" content="#0d3b45">
+<link rel="preload" as="image" href="drift/boat.webp">
+<link rel="preload" as="font" type="font/woff2" href="drift/goudy.woff2" crossorigin>
+<link rel="stylesheet" href="drift.css?v=ecab4972">
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
-<div class="flicker" aria-hidden="true"></div>
-
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="logo" href="#top">Driftwood <i>Films</i></a>
-    <div class="nav-r">
-      <a class="ticket" href="#commentary"><span class="t-main">Commentary</span><span class="t-stub">Admit one</span></a>
-      <button class="sprocket" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
-    </div>
-  </div>
-</header>
-<nav class="menu" id="menu" aria-label="Main" hidden>
-  <a href="#reel"><small>R1</small>The filmstrip</a>
-  <a href="#commentary"><small>R2</small>Commentary</a>
-  <a href="#films"><small>R3</small>Films</a>
-  <a href="../index.html#work"><small>←</small>Bazozo</a>
-</nav>
-
+<a class="skip" href="#cut">Skip to cutting your own film</a>
+<header class="top"><a class="logo" href="#top">Driftwood Films</a><nav aria-label="Page"><a href="#cut">Cut your own</a><a href="#rules">How we film</a></nav></header>
 <main id="top">
-  <section class="hero">
-    <div class="hero-img" id="heroImg"><img src="../images/driftwoodfilms.jpg" alt="A film crew on set: director in the foreground, two actors on a sofa under red light, boom microphone overhead" width="1920" height="1280"></div>
-    <div class="wrap">
-      <span class="mono rv-h"><b>●</b> Documentary · Shot on 35mm · Est. 2011</span>
-      <h1 style="margin-top:18px"><span class="ln"><span>Stories worth</span></span><span class="ln"><span>the <em>long take.</em></span></span></h1>
-      <div class="hero-row rv-h">
-        <p>Driftwood Films makes long-form documentaries for conservation groups, small museums and family archives. Here's our latest, frame by frame.</p>
-        <div class="slate"><div><b>84 min</b>runtime</div><div><b>1.85:1</b>aspect</div><div><b>3 yrs</b>in the field</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="strip-sec" id="reel" aria-label="The Long Harvest, frame by frame">
-    <div class="strip-head">
-      <div class="wrap">
-        <div><span class="mono">Reel 1 · <b>The Long Harvest</b></span><h2 style="margin-top:8px">From <em>storyboard</em> to final cut.</h2></div>
-        <div class="toggle" role="group" aria-label="View"><button type="button" data-v="final" aria-pressed="true">Final cut</button><button type="button" data-v="board" aria-pressed="false">Storyboard</button></div>
-      </div>
-    </div>
-    <div class="track" id="track"><div class="film" id="film"><span class="edge t" id="edgeT"></span><span class="edge b" id="edgeB"></span></div></div>
-    <div class="strip-foot"><div class="wrap"><span class="mono" id="frameOut">Frame 01 / 08</span><div class="prog"><i id="progBar"></i></div><span class="mono">Scroll →</span></div></div>
-  </section>
-
-  <section class="sec" id="commentary">
-    <div class="wrap">
-      <div class="sec-h"><h2 class="rv">Director's <em>commentary.</em></h2><p class="rv">Mara Lind talks through the shoot. Press play to hear it read aloud, or click any line to jump to it.</p></div>
-      <div class="player rv">
-        <div class="reel" aria-hidden="true">
-          <svg viewBox="0 0 200 200"><g class="spin" id="reelSpin"><circle cx="100" cy="100" r="92" fill="#2A241E" stroke="#3A322A" stroke-width="2"/><circle cx="100" cy="100" r="78" fill="none" stroke="#1C1915" stroke-width="22"/><g fill="#12100E"><circle cx="100" cy="46" r="18"/><circle cx="146.8" cy="73" r="18"/><circle cx="146.8" cy="127" r="18"/><circle cx="100" cy="154" r="18"/><circle cx="53.2" cy="127" r="18"/><circle cx="53.2" cy="73" r="18"/></g><circle cx="100" cy="100" r="12" fill="#E09F3E"/><circle cx="100" cy="100" r="4" fill="#12100E"/></g></svg>
-        </div>
-        <div class="p-main">
-          <div class="p-top">
-            <button class="play" id="playBtn" type="button" aria-label="Play commentary"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>
-            <div class="p-title"><b>The Long Harvest · Commentary</b><span>Mara Lind, director · 6 notes</span></div>
-          </div>
-          <canvas class="wave" id="wave" width="900" height="180" aria-label="Commentary waveform: click to jump"></canvas>
-          <div class="p-time"><span id="tNow">0:00</span><span id="tDur">0:00</span></div>
-          <p class="caption" aria-live="polite"><span class="who" id="capWho">Mara Lind · Frame 01</span><span id="capText">Press play to start the commentary.</span></p>
-          <ol class="lines" id="lines"></ol>
-          <p class="p-note" id="pNote">Read aloud by your browser's built-in voice.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="films" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-h"><h2 class="rv">Selected <em>films.</em></h2><p class="rv">Every project lists its full runtime and festival history.</p></div>
-      <div class="films">
-        <div class="film-row rv"><span class="y">2025</span><h3>The Long Harvest<small>A year with the food makers of one valley</small></h3><span class="rt">84 min · 35mm</span><span class="fest">Festival run · 6 screenings</span></div>
-        <div class="film-row rv"><span class="y">2023</span><h3>Wharf Light<small>Restoring seven river warehouses</small></h3><span class="rt">52 min · 16mm</span><span class="fest">Commissioned · City Museum</span></div>
-        <div class="film-row rv"><span class="y">2021</span><h3>What the River Kept<small>A family archive, 1954–1989</small></h3><span class="rt">38 min · archival</span><span class="fest">Private commission</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta">
-    <div class="wrap">
-      <span class="mono rv">Taking on two films a year</span>
-      <h2 class="rv" style="margin-top:18px">Tell us the <em>story.</em></h2>
-      <p class="rv">Write to the director directly. We reply to every message, usually within a week.</p>
-      <div class="row rv"><a class="ticket" href="../index.html#contact"><span class="t-main">Write to the director</span><span class="t-stub">Admit one</span></a><a class="ticket cream" href="#reel"><span class="t-main">Watch the reel</span><span class="t-stub">Reel 1</span></a></div>
-    </div>
-  </section>
+<section class="open" id="open" aria-labelledby="h"><div class="pin"><div class="reel" id="reel"><video muted playsinline preload="auto" poster="drift/boat.webp" data-v="boat"></video><video muted playsinline preload="metadata" poster="drift/net.webp" data-v="net"></video><video muted playsinline preload="metadata" poster="drift/face.webp" data-v="face"></video></div>
+<p class="sub" id="sub" aria-live="polite"></p>
+<div class="sheet" id="sheet"><p class="head"><span>Coastal report, 2024</span><span>41</span></p><h1 id="h">Nobody cried at page 41.</h1><table><caption>Table 9. Small boats and yearly catch for each boat</caption><thead><tr><th scope="col">Year</th><th scope="col">Boats</th><th scope="col">Catch</th></tr></thead><tbody><tr><td>2016</td><td>61</td><td>4.1 t</td></tr><tr><td>2018</td><td>52</td><td>3.3 t</td></tr><tr><td>2020</td><td>44</td><td>2.6 t</td></tr><tr><td>2022</td><td>31</td><td>1.9 t</td></tr><tr class="mark"><td>2024</td><td>23</td><td>1.2 t</td></tr></tbody></table><p class="fine">All of it is true, and all of it gets forgotten by lunch. The film is under this page.</p><button type="button" class="buoy" id="lift">Take the page away</button></div>
+<button type="button" class="again" id="again" hidden>Put the page back</button></div></section>
+<section class="why"><p class="lead">You spent a year on the report. The people who decide will give it four minutes.</p><div><p>A number tells them how big the problem is. A face tells them whose problem it is, and that is the part they take home and repeat.</p><p>We make short films for foundations, ocean and energy companies, and anyone whose work is hard to show. One film, usually six to nine minutes, built around one person from your own report.</p></div></section>
+<section class="cut" id="cut" aria-labelledby="cT"><div class="hd"><h2 id="cT">Your first ten seconds</h2><p>Most viewers leave in the first ten. Pick three shots, in the order you want them, and write what goes under each one.</p></div>
+<div class="room"><div class="screen" id="screen"><video muted playsinline preload="none"></video><p class="sub" id="csub"></p><button type="button" class="buoy" id="play">Play my film</button></div><div class="note" aria-live="polite"><h3 id="nT">A good start</h3><p id="nP"></p></div></div>
+<ol class="slots" id="slots"><li data-i="0"><div class="frame"><img alt="" width="640" height="360" hidden><b>First shot</b></div><label for="t0">Words under shot 1</label><input id="t0" maxlength="62" value="He has fished here for forty years."></li><li data-i="1"><div class="frame"><img alt="" width="640" height="360" hidden><b>Second shot</b></div><label for="t1">Words under shot 2</label><input id="t1" maxlength="62" value="This morning took him six hours."></li><li data-i="2"><div class="frame"><img alt="" width="640" height="360" hidden><b>Third shot</b></div><label for="t2">Words under shot 3</label><input id="t2" maxlength="62" value="It fits in one hand."></li></ol><p class="pick">Choose a place above, then a shot below.</p><div class="shots" id="shots"><button type="button" class="shot" data-s="face"><img src="drift/face.webp" alt="" width="640" height="360" loading="lazy"><span>The man in the storm</span></button><button type="button" class="shot" data-s="net"><img src="drift/net.webp" alt="" width="640" height="360" loading="lazy"><span>Hands and a net</span></button><button type="button" class="shot" data-s="boat"><img src="drift/boat.webp" alt="" width="640" height="360" loading="lazy"><span>One small boat</span></button><button type="button" class="shot" data-s="wait"><img src="drift/wait.webp" alt="" width="640" height="360" loading="lazy"><span>The older man</span></button><button type="button" class="shot" data-s="home"><img src="drift/home.webp" alt="" width="640" height="360" loading="lazy"><span>The boat at sunset</span></button><button type="button" class="shot" data-s="still"><img src="drift/still.webp" alt="" width="640" height="360" loading="lazy"><span>The boat on still water</span></button></div></section>
+<section class="rules" id="rules" aria-labelledby="rT"><h2 id="rT">Three promises to the person in the film</h2><ol><li><h3>You see it first</h3><p>Before the client and before any festival, we watch it with you, in your own kitchen if you like.</p></li><li><h3>You can say no</h3><p>If one scene feels wrong to you, it goes. We tell the client this on the first day, so nobody is surprised.</p></li><li><h3>Nobody acts</h3><p>We do not ask you to walk past the window again. If we missed it, we missed it.</p></li></ol></section>
 </main>
-
-<style>.bz-about{max-width:880px;margin:56px auto 32px;padding:26px 28px;border-radius:18px;border:1px solid rgba(127,127,127,.28);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(127,127,127,.06)}.bz-about h2{font:700 20px/1.25 Unbounded,system-ui,sans-serif;margin:0 0 10px}.bz-about p{margin:0 0 10px;opacity:.88}.bz-about .bz-links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}.bz-about .bz-links a{padding:9px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-weight:600;font-size:14px;color:inherit}@media(max-width:600px){.bz-about{margin:40px 16px 24px;padding:20px}}</style>
-<section class="bz-about" aria-labelledby="bzAboutTitle">
-  <h2 id="bzAboutTitle">About Driftwood Films</h2>
-  <p>Documentary site with a 35mm filmstrip, storyboard toggle and commentary. Driftwood Films is a website concept designed and built by Bazozo Studio to show the kind of websites and online stores we ship — the screens above are a working, interactive build, and the brand is fictional.</p>
-  <p>Want something like this for your business? Bazozo Studio takes websites and online stores from first sketch to launch, with a written quote before any work starts and full code ownership on final payment.</p>
-  <nav class="bz-links" aria-label="Related"><a href="../index.html#services">What we build &rarr;</a><a href="../index.html#contact">Start a project</a></nav>
-</section>
-<footer class="foot">
-  <div class="wrap">
-    <span>© <span id="year"></span> · <b>Interactive Architecture &amp; Production Build by Bazozo Studio</b> · Concept project</span>
-    <a href="../index.html#work">← Back to Bazozo</a>
-  </div>
-</footer>
-
+<footer class="foot"><h2>Send us the report nobody finished.</h2><p>We will tell you which page is the film.</p><div><a class="buoy" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%20saw%20Driftwood%20Films.%20I%20have%20a%20story%20that%20needs%20a%20site." target="_blank" rel="noopener noreferrer">Tell us the story</a><a class="lk" href="../launch-video-production.html">See the films we make</a></div><small>Driftwood Films is a concept by <a href="../index.html">Bazozo Studio</a>. The company, the report and its numbers are made up, and the people in the free Pexels footage have nothing to do with the story.</small></footer>
+<noscript><p class="nojs">The film needs JavaScript. Write to <!--email_off-->hello@bazozo.in<!--/email_off--> and we will send it.</p></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
-<script src="driftwoodfilms.js" defer></script>
+<script src="drift.js?v=b56745c3" defer></script>
 </body>
 </html>

@@ -20,9 +20,22 @@ Websites, Graphics/ Video Editing, Chrome extensions, Firefox Add-ons, Safari Ap
 - [SweepSheet live demo: stop copy-paste with a Chrome extension](https://bazozo.in/demo/chrome/sweepsheet.html): one click sweeps leads from three open tabs into one sheet, duplicates merged, CSV export
 - [iOS & Android app development](https://bazozo.in/mobile-app-development.html): mobile apps and casual games; 64 live demos
 - [Custom WordPress plugin development](https://bazozo.in/wordpress-plugin-development.html): WordPress and WooCommerce plugins, updating outdated plugins; 16 live demos
+- [Website accessibility repair (WCAG 2.2, EAA, ADA)](https://bazozo.in/website-accessibility.html): checkout, keyboard, screen reader and contrast fixes in the real code, with a test record
+- [ChatGPT apps and MCP servers](https://bazozo.in/chatgpt-app-development.html): connects orders, stock, bookings or CRM to ChatGPT and Claude, with access rules and a log
 - [Product launch videos & motion design](https://bazozo.in/launch-video-production.html): launch films, motion graphics, social cuts; 20 films to watch
 
 ## Insights (answer-first guides)
+- [Google Play’s April 2027 Foldable Rules: What App Owners Must Do](https://bazozo.in/insights/google-play-foldable-requirements-april-2027.html)
+- [PHP 8.2 Support Has Ended: What WordPress Owners Should Do Now](https://bazozo.in/insights/php-8-2-end-of-life-wordpress.html)
+- [The 26 April 2027 ADA Deadline: If You Sell Software to US Public Bodies](https://bazozo.in/insights/ada-title-ii-april-2027-deadline.html)
+- [Chrome Extension Rejected or Removed? How to Fix It](https://bazozo.in/insights/chrome-extension-rejected-or-removed.html)
+- [How to Give Your Team a Private Chrome Extension](https://bazozo.in/insights/private-chrome-extension-for-your-company.html)
+- [Apple Rejected Your App Under Guideline 4.2. What Now?](https://bazozo.in/insights/apple-rejected-app-4-2-minimum-functionality.html)
+- [Your WordPress Plugin Was Abandoned. Replace It or Keep It?](https://bazozo.in/insights/abandoned-wordpress-plugin.html)
+- [How to Redesign Your Website Without Losing Google Rankings](https://bazozo.in/insights/redesign-website-without-losing-google-rankings.html)
+- [How Much Does a Product Launch Video Cost?](https://bazozo.in/insights/product-launch-video-cost.html)
+- [European Accessibility Act: What an Online Store Has to Do](https://bazozo.in/insights/european-accessibility-act-online-store.html)
+- [What Does It Cost to Connect Your Software to ChatGPT or Claude?](https://bazozo.in/insights/mcp-server-development-cost.html)
 - [How to migrate a Chrome extension from Manifest V2 to V3](https://bazozo.in/insights/chrome-extension-manifest-v3-migration.html)
 - [How to port a Chrome extension to Firefox and Safari](https://bazozo.in/insights/port-chrome-extension-to-firefox-safari.html)
 - [Why WooCommerce stores are slow on mobile (and how to fix it)](https://bazozo.in/insights/woocommerce-slow-on-mobile.html)
@@ -34,6 +47,7 @@ Websites, Graphics/ Video Editing, Chrome extensions, Firefox Add-ons, Safari Ap
 ## Portfolio
 - [Full portfolio: 228 projects, each with a live site or interactive demo](https://bazozo.in/projects.html)
 - [PlotBook: plot map and sales app for land developers (working concept build)](https://bazozo.in/work/plotbook.html)
+- [Bazozo intro film](https://bazozo.in/bazozo-intro-film.html): 33-second film of our work, with the full text
 - [Baaz Records — live client site for an independent Punjabi music label](https://baazrecords.in/)
 - [Services](https://bazozo.in/#services)
 - [How a project runs](https://bazozo.in/#faq)

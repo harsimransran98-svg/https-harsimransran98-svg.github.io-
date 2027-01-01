@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>PHP 8.2 End of Life: WordPress Checklist — Bazozo</title>
+<meta name="description" content="PHP 8.2 stopped getting security fixes on 31 December 2026. How to see which version your WordPress site uses and move to 8.4 without breaking checkout.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#CFE0DA">
+<link rel="canonical" href="https://bazozo.in/insights/php-8-2-end-of-life-wordpress.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bazozo">
+<meta property="og:title" content="PHP 8.2 End of Life: WordPress Checklist — Bazozo">
+<meta property="og:description" content="PHP 8.2 stopped getting security fixes on 31 December 2026. How to see which version your WordPress site uses and move to 8.4 without breaking checkout.">
+<meta property="og:url" content="https://bazozo.in/insights/php-8-2-end-of-life-wordpress.html">
+<meta property="og:image" content="https://bazozo.in/images/share/guide-php-8-2-end-of-life-wordpress.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../film.css?v=dc67a1a9">
+<link rel="stylesheet" href="../doc.css?v=121118f3">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://bazozo.in/insights/php-8-2-end-of-life-wordpress.html#article",
+   "headline": "PHP 8.2 Support Has Ended: What WordPress Owners Should Do Now",
+   "description": "PHP 8.2 stopped getting security fixes on 31 December 2026. How to see which version your WordPress site uses and move to 8.4 without breaking checkout.",
+   "url": "https://bazozo.in/insights/php-8-2-end-of-life-wordpress.html",
+   "mainEntityOfPage": "https://bazozo.in/insights/php-8-2-end-of-life-wordpress.html",
+   "inLanguage": "en",
+   "datePublished": "2027-01-01",
+   "dateModified": "2027-01-01",
+   "author": {
+    "@type": "Organization",
+    "name": "Bazozo Studio",
+    "url": "https://bazozo.in/"
+   },
+   "publisher": {
+    "@id": "https://bazozo.in/#business"
+   },
+   "image": "https://bazozo.in/images/share/guide-php-8-2-end-of-life-wordpress.jpg",
+   "isPartOf": {
+    "@id": "https://bazozo.in/#website"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://bazozo.in/insights/php-8-2-end-of-life-wordpress.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Will my website stop working because PHP 8.2 ended?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It keeps running exactly as before. The risk is that security holes found from now on are not repaired by the PHP team."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does my host do this for me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Some hosts move sites automatically, and some keep old versions running or sell extended support. Ask yours which one applies, and on what date."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will a newer PHP make my site faster?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sometimes a little, but do not expect a miracle. Do it for safety. If the site is slow, large images and heavy plugins are the more likely cause."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I jump straight to PHP 8.6?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "WordPress 7.2 supports it, but it came out in November 2026 and many plugins have not caught up. PHP 8.4 or 8.5 is the calmer choice."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Bazozo",
+     "item": "https://bazozo.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Insights",
+     "item": "https://bazozo.in/insights/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Your site may run on software nobody repairs",
+     "item": "https://bazozo.in/insights/php-8-2-end-of-life-wordpress.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc guide-p" data-root="../" data-over="1" style="--stage:#2A1206;--stage-ink:#fff">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a href="../index.html" class="logo" aria-label="Bazozo home">bazozo<i aria-hidden="true"></i></a>
+  <nav class="nav-links" aria-label="Main"><a href="../index.html#services">Services</a><a href="../index.html#work">Work</a><a href="index.html">Insights</a><a href="../index.html#faq">Questions</a></nav>
+  <a href="../index.html#contact" class="btn btn-ink btn-s">Start a project</a>
+  <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu" hidden><nav aria-label="Mobile"><a href="../index.html#services">Services</a><a href="../index.html#work">Work</a><a href="index.html">Insights</a><a href="../index.html#faq">Questions</a><a href="../index.html#contact">Start a project</a></nav></div>
+
+<div class="read" id="read" aria-hidden="true"></div>
+<main id="main">
+<section class="band stage pic " id="band"><img src="../images/insights/php-82.webp" alt="" width="1600" height="900" fetchpriority="high"><div><a class="up" href="index.html">All guides</a><h1><span>PHP 8.2 Support Has Ended: What WordPress Owners Should Do Now</span></h1><p class="when">January 2027</p></div></section>
+<section class="sum" aria-labelledby="sumT"><h2 id="sumT">The short answer</h2><p>PHP is the software your WordPress site runs on. Version 8.2 received its last security support on 31 December 2026, so new holes in it will not be repaired by the PHP team. Your site still works, which is why many owners will not notice. Check your version today, test a copy of the site on PHP 8.4, and then switch.</p></section>
+<div class="cols"><nav class="toc" aria-label="On this page"><ol><li><a href="#s1">Which versions are still safe</a></li><li><a href="#s2">See your version in one minute</a></li><li><a href="#s3">Move without breaking the shop</a></li><li><a href="#s4">What usually breaks</a></li><li><a href="#faq">Questions</a></li></ol></nav>
+<article class="text">
+<section id="s1"><h2>Which versions are still safe</h2><div class="tablew"><table><thead><tr><th>PHP version</th><th>Security fixes until</th><th>What to do</th></tr></thead><tbody><tr><td>8.1 or older</td><td>Already ended</td><td>Move as soon as you can</td></tr><tr><td><b>8.2</b></td><td><b>31 December 2026</b></td><td>Move this month</td></tr><tr><td>8.3</td><td>31 December 2027</td><td>Fine for now, plan the next step</td></tr><tr><td><b>8.4</b></td><td>31 December 2028</td><td>The safe choice for most sites</td></tr><tr><td>8.5</td><td>31 December 2029</td><td>Good, if all your plugins support it</td></tr><tr><td>8.6</td><td>31 December 2030</td><td>Very new, so wait for your plugins</td></tr></tbody></table></div><p>Dates are from <a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener noreferrer">the PHP project</a>. For a new WordPress 7.2 site, <a href="https://make.wordpress.org/hosting/handbook/compatibility/version/7-2/" target="_blank" rel="noopener noreferrer">the WordPress hosting team</a> recommends PHP 8.4 or 8.5.</p></section><section id="s2"><h2>See your version in one minute</h2><ol><li>Log in to WordPress.</li><li>Open Tools, then Site Health, then the Info tab.</li><li>Open the Server section and read the line “PHP version”.</li></ol><p>Do not wait for WordPress to warn you that it cannot update. WordPress 7.2 still runs on PHP 7.4, so it will keep working on versions that stopped being safe years ago.</p></section><section id="s3"><h2>Move without breaking the shop</h2><ol><li>Make a full backup, files and database, and check that you can restore it.</li><li>Ask your host for a copy of the site to test on. Most call it staging.</li><li>Update WordPress, your theme and every plugin on the copy first.</li><li>Switch the copy to PHP 8.4 in the hosting panel.</li><li>Place a test order, send the contact form, log in as a customer and open the admin pages you use every day.</li><li>Look in the error log. “Deprecated” lines are warnings for later. “Fatal error” lines must be fixed first.</li><li>Switch the live site at a quiet hour, and repeat the same test order.</li></ol><p>If something breaks on the live site, you can switch back to the old version in the same panel while you fix it.</p></section><section id="s4"><h2>What usually breaks</h2><p>WordPress itself is rarely the problem. It is more often one of these:</p><ul><li>A plugin nobody has updated for two years or more</li><li>A custom plugin written by a developer who has since left</li><li>A theme with code pasted into its functions file</li><li>Payment or shipping plugins that are several versions behind</li></ul><p>An old custom plugin does not have to be thrown away. Often a handful of lines need changing, and the error log names the file and the line. <a href="abandoned-wordpress-plugin.html">What to do when a plugin has been abandoned</a></p></section>
+
+<section id="faq" class="qa"><h2>Questions</h2><details><summary>Will my website stop working because PHP 8.2 ended?</summary><p>No. It keeps running exactly as before. The risk is that security holes found from now on are not repaired by the PHP team.</p></details><details><summary>Does my host do this for me?</summary><p>Some hosts move sites automatically, and some keep old versions running or sell extended support. Ask yours which one applies, and on what date.</p></details><details><summary>Will a newer PHP make my site faster?</summary><p>Sometimes a little, but do not expect a miracle. Do it for safety. If the site is slow, large images and heavy plugins are the more likely cause.</p></details><details><summary>Can I jump straight to PHP 8.6?</summary><p>WordPress 7.2 supports it, but it came out in November 2026 and many plugins have not caught up. PHP 8.4 or 8.5 is the calmer choice.</p></details></section></article></div>
+<a class="guide next " href="ada-title-ii-april-2027-deadline.html" style="--stage:#14283A;--stage-ink:#fff"><img src="../images/insights/ada-2027.webp" alt="" width="1600" height="900" loading="lazy"><div><h2>Do US cities or schools use your software?</h2><span>Next guide</span></div></a>
+<section class="contact ask" aria-labelledby="askT"><h2 id="askT">Rather not do it yourself?</h2><p>We can do this for you. You get a written quote before any work starts.</p>
+  <div class="cta"><a class="btn btn-accent" href="../wordpress-plugin-development.html">See the service</a><a class="btn btn-line" href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div></section>
+</main>
+
+<footer class="foot">
+  <p class="foot-word" aria-hidden="true">bazozo<i></i></p>
+  <div class="foot-grid">
+    <nav aria-label="Studio"><a href="../index.html#work">Work</a><a href="../projects.html">All projects</a><a href="../website-development.html">Websites and stores</a><a href="../chrome-extension-development.html">Chrome extensions</a><a href="../mobile-app-development.html">Mobile apps</a><a href="../wordpress-plugin-development.html">WordPress plugins</a><a href="../launch-video-production.html">Launch videos</a><a href="../website-accessibility.html">Accessibility repair</a><a href="../chatgpt-app-development.html">ChatGPT connections</a><a href="index.html">Insights and guides</a></nav>
+    <nav aria-label="Legal"><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><a href="../disclaimer.html">Disclaimer</a><a href="../refund-policy.html">Refund and Return Policy</a></nav>
+    <nav aria-label="Contact"><!--email_off--><a href="mailto:hello@bazozo.in">hello@bazozo.in</a><!--/email_off--><a href="https://wa.me/917347500770" target="_blank" rel="noopener noreferrer">+91 73475 00770</a><a href="https://www.instagram.com/bazozo.in/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+  </div>
+  <p class="legal">© <span id="year">2026</span> Bazozo Studio, India. Working worldwide.</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
+<script src="../core.js?v=454508f9" defer></script>
+<script src="../doc.js?v=4" defer></script>
+</body>
+</html>
