@@ -60,7 +60,7 @@ const projects = [
 {cat:'web',title:'Foundry Bike Co',desc:'Custom bike workshop where the bicycle is built around a wooden rider: drag three tape measures and get your own frame drawing.'},
 {cat:'web',title:'Marlow & Finch',desc:'Independent bookshop site with reading-list curation features.'},
 {cat:'web',title:'Solstice Energy',desc:'Solar site where one ball of sunlight runs the house, with a roof planner that shows what it can power.'},
-{cat:'web',title:'Blackletter Press',desc:'Independent publisher site with typographic book reveals.'},
+{cat:'web',title:'Blackletter Press',desc:'A publisher that hides its covers and sells by the first line, with a working wood type press to print your own.'},
 {cat:'chrome',title:'PriceEcho',desc:'Coupon finder that tests codes at checkout, plus price-drop alerts.'},
 {cat:'chrome',title:'MetaPeek',desc:'Inspects a page\'s SEO tags and metadata at a glance.'},
 {cat:'firefox',title:'PrivacyLatch',desc:'Tracker and ad shield with live counters, an allowlist and memory saved.'},

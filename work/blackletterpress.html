@@ -1,205 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blackletter Press — Type set with intent · Website | Bazozo</title>
-<meta name="description" content="Blackletter Press reveals each book through typographic reveals — the typesetting is the pitch.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#F3EEE3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'">
+<title>Blackletter Press · Forget the cover</title>
+<meta name="description" content="A publisher that hides its covers and sells each book by its first line, set by hand in wooden type. Ink it, pull the print, then set a first line of your own.">
 <link rel="canonical" href="https://bazozo.in/work/blackletterpress.html">
 <!-- seo -->
-<meta property="og:title" content="Blackletter Press — Type set with intent">
-<meta property="og:description" content="Blackletter Press reveals each book through typographic reveals — the typesetting is the pitch.">
+<meta property="og:title" content="Blackletter Press">
+<meta property="og:description" content="A publisher that hides its covers and sells each book by its first line, set by hand in wooden type. Ink it, pull the print, then set a first line of your own.">
 <meta property="og:url" content="https://bazozo.in/work/blackletterpress.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bazozo">
 <meta property="og:image" content="https://bazozo.in/images/share/blackletterpress.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://bazozo.in/work/blackletterpress.html#work", "name": "Blackletter Press", "url": "https://bazozo.in/work/blackletterpress.html", "description": "Blackletter Press reveals each book through typographic reveals — the typesetting is the pitch.", "genre": "Website", "inLanguage": "en", "image": "https://bazozo.in/images/share/blackletterpress.jpg", "creator": {"@type": "Organization", "@id": "https://bazozo.in/#business", "name": "Bazozo Studio", "url": "https://bazozo.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bazozo", "item": "https://bazozo.in/"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://bazozo.in/website-development.html"}, {"@type": "ListItem", "position": 3, "name": "Blackletter Press", "item": "https://bazozo.in/work/blackletterpress.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://bazozo.in/work/blackletterpress.html#work", "name": "Blackletter Press", "url": "https://bazozo.in/work/blackletterpress.html", "description": "A publisher that hides its covers and sells each book by its first line, set by hand in wooden type. Ink it, pull the print, then set a first line of your own.", "genre": "Website", "inLanguage": "en", "image": "https://bazozo.in/images/share/blackletterpress.jpg", "creator": {"@type": "Organization", "@id": "https://bazozo.in/#business", "name": "Bazozo Studio", "url": "https://bazozo.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bazozo", "item": "https://bazozo.in/"}, {"@type": "ListItem", "position": 2, "name": "Websites", "item": "https://bazozo.in/website-development.html"}, {"@type": "ListItem", "position": 3, "name": "Blackletter Press", "item": "https://bazozo.in/work/blackletterpress.html"}]}]}</script>
 <!-- /seo -->
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=EB+Garamond:wght@400;600&display=swap">
-<style>
-:root{
-  --bg:#F3EEE3;
-  --text:#1A1612;
-  --accent:#A4161A;
-  --accent-2:#1A1612;
-  --line:rgba(0,0,0,.12);
-  --panel:rgba(255,255,255,.6);
-  --menu-bg:#1A1612;
-  --menu-text:#F3EEE3;
-  --dim:color-mix(in srgb, var(--text) 64%, transparent);
-  --display:'UnifrakturMaguntia', Georgia, serif;
-  --dw:400;
-  --body:'EB Garamond', system-ui, sans-serif;
-  --ease:cubic-bezier(.7,0,.2,1);
-}
-*{ margin:0; padding:0; box-sizing:border-box; }
-[hidden]{ display:none !important; }
-html{ background:var(--bg); }
-html.lenis, html.lenis body{ height:auto; }
-.lenis.lenis-smooth{ scroll-behavior:auto !important; }
-body{ background:var(--bg); color:var(--text); font-family:var(--body); line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
-a{ color:inherit; text-decoration:none; }
-button, input, select{ font:inherit; color:inherit; }
-button{ cursor:pointer; border:none; background:none; }
-:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-.wrap{ max-width:1180px; margin:0 auto; padding:0 clamp(18px,4vw,48px); }
-.prog{ position:fixed; z-index:70; top:0; left:0; right:0; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; }
-/* nav */
-.nav{ position:fixed; z-index:65; top:0; left:0; right:0; display:flex; align-items:center; gap:18px; padding:18px clamp(18px,4vw,48px); transition:background .4s ease, padding .4s ease, box-shadow .4s ease; }
-.nav.scrolled{ background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(14px); padding-top:12px; padding-bottom:12px; box-shadow:0 1px 0 var(--line); }
-.logo{ font-family:var(--display); font-weight:var(--dw); font-size:22px; letter-spacing:-.01em; color:#fff; transition:color .4s ease; }
-.nav.scrolled .logo{ color:var(--text); }
-.nav .sp{ flex:1; }
-.nav .back{ font-size:13px; font-weight:600; color:#fff; opacity:.85; transition:color .4s ease, opacity .2s ease; }
-.nav.scrolled .back{ color:var(--text); }
-.nav .back:hover{ opacity:1; }
-.burger{ position:relative; z-index:80; width:48px; height:48px; border-radius:50%; background:var(--accent); display:grid; place-items:center; box-shadow:0 10px 26px -12px var(--accent); transition:transform .5s cubic-bezier(.34,1.56,.64,1); }
-.burger:hover{ transform:scale(1.08) rotate(-6deg); }
-.burger span{ position:absolute; left:14px; right:14px; height:2px; border-radius:2px; background:var(--bg); transition:transform .6s cubic-bezier(.68,-.6,.32,1.6), opacity .3s ease, width .4s ease; }
-.burger span:nth-child(1){ transform:translateY(-6px); } .burger span:nth-child(3){ transform:translateY(6px); right:22px; }
-.burger:hover span:nth-child(3){ right:14px; }
-.burger[aria-expanded="true"] span:nth-child(1){ transform:rotate(45deg); }
-.burger[aria-expanded="true"] span:nth-child(2){ opacity:0; transform:translateX(12px); }
-.burger[aria-expanded="true"] span:nth-child(3){ transform:rotate(-45deg); right:14px; }
-.menu{ position:fixed; z-index:60; inset:0; background:var(--menu-bg); color:var(--menu-text); display:flex; flex-direction:column; justify-content:center; padding:90px clamp(24px,6vw,80px) 40px; }
-.menu nav{ position:relative; display:flex; flex-direction:column; gap:4px; }
-.menu nav a{ font-family:var(--display); font-weight:var(--dw); font-size:clamp(38px,7vw,78px); line-height:1.08; display:flex; align-items:baseline; gap:18px; transition:color .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
-.menu nav a small{ font-family:var(--body); font-size:13px; opacity:.5; }
-.menu nav a:hover{ color:var(--accent); transform:translateX(14px); }
-.menu .mnote{ position:relative; margin-top:36px; font-size:14px; opacity:.6; max-width:420px; }
-.menu{ transform-origin:50% 0; } .menu nav a{ letter-spacing:.02em; } .menu nav a small{ letter-spacing:.2em; }
-/* buttons */
-.btn{ display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px; border-radius:999px; font-weight:600; font-size:15px; background:var(--accent); color:var(--bg); }
-.btn.ghost{ background:transparent; color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
-.btn{ position:relative; background:transparent !important; color:var(--text) !important; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent); } .btn::before, .btn::after{ content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; border:2px solid transparent; } .btn::before{ border-top-color:var(--accent); border-right-color:var(--accent); transform:scale(0); transform-origin:0 0; transition:transform .45s ease; } .btn::after{ border-bottom-color:var(--accent); border-left-color:var(--accent); transform:scale(0); transform-origin:100% 100%; transition:transform .45s ease .15s; } .btn:hover::before, .btn:hover::after{ transform:scale(1); } .btn:hover{ color:var(--accent) !important; } .btn.pri{ background:var(--accent) !important; color:var(--bg) !important; box-shadow:none; } .btn.pri:hover{ background:transparent !important; color:var(--accent) !important; }
-.hero .btn.ghost{ color:#fff !important; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
-/* hero */
-.hero{ position:relative; min-height:100vh; min-height:100svh; display:flex; align-items:flex-end; padding:120px 0 70px; overflow:hidden; color:#fff; }
-.hero .img{ position:absolute; inset:-8% 0 0; background:url('../images/blackletter-type.jpg') center/cover no-repeat; transform-origin:50% 60%; }
-.hero::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.15) 40%, rgba(0,0,0,.75)); }
-.hero .wrap{ position:relative; z-index:2; width:100%; }
-.kick{ display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
-.kick i{ width:28px; height:1.5px; background:var(--accent); }
-.hero h1{ margin-top:16px; font-family:var(--display); font-weight:var(--dw); font-size:clamp(46px,8.4vw,124px); line-height:.95; letter-spacing:-.02em; max-width:12ch; }
-.hero h1 .w{ display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.08em; }
-.hero h1 .w > span{ display:inline-block; }
-.hero p.lead{ margin-top:20px; max-width:520px; font-size:18px; opacity:.88; }
-.hero .acts{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-.cue{ position:absolute; z-index:2; right:clamp(18px,4vw,48px); bottom:34px; writing-mode:vertical-rl; font-size:11px; letter-spacing:.3em; text-transform:uppercase; opacity:.7; }
-/* sections */
-section.s{ padding:clamp(80px,12vw,150px) 0; }
-.lbl{ display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
-.lbl::before{ content:''; width:22px; height:1.5px; background:currentColor; }
-.story{ display:grid; grid-template-columns:1fr 1.25fr; gap:clamp(30px,6vw,90px); align-items:start; }
-.story h2, .details h2, .demo-h h2, .cta h2{ margin-top:14px; font-family:var(--display); font-weight:var(--dw); font-size:clamp(34px,5vw,64px); line-height:1.02; letter-spacing:-.015em; }
-.story p{ font-size:clamp(17px,1.7vw,21px); line-height:1.65; color:var(--dim); }
-.story p + p{ margin-top:18px; }
-.story p:first-child::first-letter{ font-family:var(--display); font-weight:var(--dw); float:left; font-size:3.4em; line-height:.9; padding:6px 10px 0 0; color:var(--accent); }
-.feats{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:44px; }
-.feat{ position:relative; padding:28px 26px 30px; border-radius:20px; background:var(--panel); border:1px solid var(--line); overflow:hidden; transition:transform .5s cubic-bezier(.34,1.56,.64,1), border-color .3s ease; }
-.feat::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; transition:transform .5s var(--ease); }
-.feat:hover{ transform:translateY(-6px); border-color:color-mix(in srgb, var(--accent) 50%, transparent); }
-.feat:hover::after{ transform:scaleX(1); }
-.feat .n{ font-family:var(--display); font-weight:var(--dw); font-size:44px; color:var(--accent); line-height:1; }
-.feat h3{ margin-top:18px; font-size:19px; font-weight:600; }
-.feat p{ margin-top:8px; color:var(--dim); font-size:15px; }
-.demo-sec{ background:color-mix(in srgb, var(--text) 4%, var(--bg)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-.demo-h{ display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:end; margin-bottom:34px; }
-.demo-h p{ color:var(--dim); font-size:17px; }
-#demo{ position:relative; }
-.cta{ text-align:center; }
-.cta h2{ max-width:14ch; margin-left:auto; margin-right:auto; }
-.cta p{ margin:14px auto 30px; color:var(--dim); max-width:460px; }
-.foot{ padding:30px 0 calc(34px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--line); font-size:13px; color:var(--dim); }
-.foot .wrap{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
-.foot b{ color:var(--text); font-weight:600; }
-.foot a{ color:var(--accent); }
-.rv{ opacity:0; transform:translateY(30px); }
-.toast{ position:fixed; z-index:90; left:50%; bottom:24px; transform:translateX(-50%); padding:12px 18px; border-radius:12px; background:var(--text); color:var(--bg); font-size:14px; font-weight:600; box-shadow:0 20px 40px rgba(0,0,0,.25); max-width:calc(100% - 32px); }
-@media(max-width:860px){ .story, .demo-h{ grid-template-columns:1fr; } .feats{ grid-template-columns:1fr; } .nav .back{ display:none; } .cue{ display:none; } }
-@media (prefers-reduced-motion: reduce){ *{ transition-duration:.01ms !important; animation:none !important; } .rv{ opacity:1; transform:none; } }
-/* ---------- demo widget ---------- */
-#demo{ display:grid; grid-template-columns:320px 1fr; gap:32px; align-items:start; }
-.bp-ctrl{ display:flex; flex-direction:column; gap:8px; }
-.bp-l{ font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin-top:10px; }
-.bp-in{ height:48px; padding:0 14px; border:1px solid var(--line); border-radius:4px; background:#FFFDF8; font-family:'EB Garamond', serif; font-size:20px; }
-.bp-in:focus{ outline:none; border-color:var(--accent); }
-.bp-chips{ display:flex; flex-wrap:wrap; gap:6px; }
-.bp-chip{ height:36px; padding:0 14px; border:1px solid var(--line); border-radius:4px; font-family:'EB Garamond', serif; font-size:16px; transition:all .25s ease; }
-.bp-chip[aria-pressed="true"]{ background:var(--text); color:var(--bg); }
-.bp-ink{ width:34px; height:34px; border-radius:50%; box-shadow:0 0 0 2px var(--bg), 0 0 0 3px var(--line); transition:transform .3s cubic-bezier(.34,1.56,.64,1); }
-.bp-ink[aria-pressed="true"]{ box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--accent); transform:scale(1.1); }
-.bp-pull{ margin-top:18px; align-self:flex-start; }
-.bp-press{ position:relative; padding:80px 24px 24px; border-radius:6px; background:#2A231D; overflow:hidden; }
-.bp-platen{ position:absolute; z-index:3; top:-60px; left:8%; right:8%; height:110px; border-radius:0 0 8px 8px; background:linear-gradient(#5A4B3E,#3A3029); box-shadow:0 10px 20px rgba(0,0,0,.5); }
-.bp-bed{ display:flex; flex-wrap:wrap; gap:2px; padding:10px; border-radius:4px; background:#4A3F35; box-shadow:inset 0 2px 8px rgba(0,0,0,.5); transform:scaleX(-1); min-height:58px; }
-.bp-sort{ display:inline-grid; place-items:center; min-width:26px; height:40px; padding:0 3px; background:linear-gradient(#B9AFA3,#8E857A); color:#2A231D; border-radius:2px; box-shadow:inset 0 -3px 0 rgba(0,0,0,.25); }
-.bp-sheet{ position:relative; margin-top:22px; min-height:200px; padding:34px 30px; background:#FBF7EE; box-shadow:0 18px 40px -18px rgba(0,0,0,.6); transform-origin:50% 0; }
-.bp-sheet::before{ content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(0,0,0,.015) 0 2px, transparent 2px 4px); pointer-events:none; }
-.bp-print{ line-height:1.15; mix-blend-mode:multiply; text-shadow:0 0 1px currentColor; }
-.bp-colo{ margin-top:26px; font-family:'EB Garamond', serif; font-style:italic; color:#8A7F72; }
-@media(max-width:860px){ #demo{ grid-template-columns:1fr; } }
-
-</style>
+<meta name="theme-color" content="#17b3a3">
+<link rel="preload" as="font" type="font/woff2" href="press/pirata.woff2" crossorigin>
+<link rel="stylesheet" href="press.css">
 </head>
 <body>
-<div class="prog" id="prog"></div>
-<header class="nav" id="nav">
-  <a class="logo" href="#top">Blackletter Press</a><span class="sp"></span>
-  <a class="back" href="../index.html#work">← Bazozo</a>
-  <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-</header>
-<div class="menu" id="menu" data-variant="3" hidden>
-  <nav aria-label="Site"><a href="#story"><small>01</small>Story</a><a href="#details"><small>02</small>Details</a><a href="#demo-sec"><small>03</small>Try it</a><a href="#cta"><small>04</small>Reserve a copy</a><a href="../index.html#work"><small>05</small>Bazozo</a></nav>
-  <p class="mnote">Independent Publisher · Blackletter Press reveals each book through typographic reveals — the typesetting is the pitch.</p>
-</div>
+<a class="skip" href="#own" data-go="own">Skip to printing your own line</a>
 <main id="top">
-  <section class="hero">
-    <div class="img" id="heroImg" role="img" aria-label="Blackletter Press"></div>
-    <div class="wrap">
-      <span class="kick"><i></i>Independent Publisher</span>
-      <h1 id="h1"><span class="w"><span>Type</span></span> <span class="w"><span>set</span></span> <span class="w"><span>with</span></span> <span class="w"><span>intent</span></span></h1>
-      <p class="lead">Blackletter Press reveals each book through typographic reveals — the typesetting is the pitch.</p>
-      <div class="acts"><a class="btn pri" href="#demo-sec">Try it live ↓</a><a class="btn ghost" href="#cta">Reserve a copy</a></div>
-    </div>
-    <span class="cue">Scroll</span>
-  </section>
-  <section class="s" id="story"><div class="wrap story">
-    <div class="rv"><span class="lbl">The story</span><h2>Typographic Reveals</h2></div>
-    <div class="rv"><p>Blackletter publishes literary fiction and poetry in small print runs, and every book's page is typeset in the actual typeface and layout used inside the printed edition.</p><p>Cover reveals unfold as typographic animation rather than a static image, because the press's reputation is built on typesetting craft as much as editorial taste.</p></div>
-  </div></section>
-  <section class="s" id="details" style="padding-top:0"><div class="wrap details">
-    <span class="lbl rv">What sets it apart</span><h2 class="rv">Built around the details that matter</h2>
-    <div class="feats"><article class="feat rv"><span class="n">01</span><h3>Typographic Reveals</h3><p>Each cover and title reveal animates using the book's own interior typesetting.</p></article><article class="feat rv"><span class="n">02</span><h3>Small-Run Numbering</h3><p>Every physical copy is numbered, and the site shows real-time remaining stock per title.</p></article><article class="feat rv"><span class="n">03</span><h3>Author Notes</h3><p>Handwritten author notes accompany each title instead of standard jacket copy.</p></article></div>
-  </div></section>
-  <section class="s demo-sec" id="demo-sec"><div class="wrap">
-    <div class="demo-h"><div class="rv"><span class="lbl">Try it live</span><h2>Set a line in metal type</h2></div><p class="rv">Type a line, pick a face and pull the lever. The press stamps every letter.</p></div>
-    <div id="demo" class="rv"></div>
-  </div></section>
-  <section class="s cta" id="cta"><div class="wrap">
-    <span class="lbl rv">Blackletter Press</span><h2 class="rv">Reserve this run</h2><p class="rv">Print runs are limited and do not get reprinted.</p>
-    <a class="btn pri rv" href="../index.html#contact">Reserve a copy →</a>
-  </div></section>
+<section class="track" id="track" aria-label="How a first line is printed"><div class="pin" id="pin" data-s="hero">
+ <canvas id="gl" role="img" aria-label="Wooden letters locked in an iron frame. A roller inks them, a sheet is pressed on top, then lifted to show the printed line: It began with a lie about a dog."></canvas>
+ <header class="top"><a class="mark" href="#top">Blackletter Press</a><a class="lk" href="#books">The books</a></header>
+ <div class="st on" data-s="hero"><h1>Forget the cover</h1><p>Every back cover promises a masterpiece. So we hide ours, and sell each book by its first line, set by hand in wood. Printers learn to read upside down. Have a go.</p><a class="btn" href="#own" data-go="own">Print my own line</a></div>
+ <div class="st" data-s="ink"><h2>One thin coat</h2><p>Too much ink and the e fills in. Too little and it looks like a ransom note from someone tired.</p></div>
+ <div class="st" data-s="pull"><h2>Lift it slowly</h2><p>Paper down, one heavy pass, then up from the front edge. It is the only moment in the day when the whole shop stops talking.</p></div>
+ <div class="st" data-s="own" id="ownS"><h2>Now yours</h2><p>How does your book begin?</p><form id="own" autocomplete="off"><label class="sr" for="line">Your first line</label><input id="line" type="text" maxlength="44" value="She kept the receipt for the boat."><fieldset><legend class="sr">Ink</legend><label><input type="radio" name="ink" value="#e2331a" checked><i style="--i:#e2331a"></i>Red</label><label><input type="radio" name="ink" value="#14181c"><i style="--i:#14181c"></i>Black</label><label><input type="radio" name="ink" value="#2436b8"><i style="--i:#2436b8"></i>Blue</label></fieldset><div class="row"><button type="submit" class="btn" id="pullit">Pull a print</button><a class="lk" id="save" href="#own" download="my-first-line.png" hidden>Save it</a></div></form><p class="sm" id="msg" aria-live="polite">Up to 44 letters. It stays in this page.</p></div>
+</div></section>
+<section class="books" id="books" aria-labelledby="bT"><h2 id="bT">Four first lines</h2><p class="in">No titles, no faces, no gold stickers. Read them and see which one you want to argue with.</p><ul><li class="book"><q>My mother sold the house on a Tuesday and forgot to tell the people living in it.</q><div class="bt"><button type="button" class="lk" aria-expanded="false" aria-controls="b0">Who wrote that?</button></div><div class="back" id="b0"><div><p><b>The Tenants</b><span>Ida Marsh</span></p><p>Novel, 312 pages</p><p class="pr">$26</p></div></div></li><li class="book"><q>Nobody had asked the lighthouse.</q><div class="bt"><button type="button" class="lk" aria-expanded="false" aria-controls="b1">Who wrote that?</button></div><div class="back" id="b1"><div><p><b>Small Hours, Large Sea</b><span>Tomas Reyne</span></p><p>Stories, 188 pages</p><p class="pr">$22</p></div></div></li><li class="book"><q>There were eleven of us at the funeral, and nine of us were working.</q><div class="bt"><button type="button" class="lk" aria-expanded="false" aria-controls="b2">Who wrote that?</button></div><div class="back" id="b2"><div><p><b>The Good Mourners</b><span>Odette Karr</span></p><p>Novel, 264 pages</p><p class="pr">$26</p></div></div></li><li class="book"><q>The bear came back in April with somebody's hat.</q><div class="bt"><button type="button" class="lk" aria-expanded="false" aria-controls="b3">Who wrote that?</button></div><div class="back" id="b3"><div><p><b>Spring Inventory</b><span>Wim Aldous</span></p><p>Poems, 96 pages</p><p class="pr">$18</p></div></div></li></ul></section>
+<section class="post" aria-labelledby="eT"><h2 id="eT">One envelope a season</h2><div><p>Four new first lines, printed on the same press, posted in a plain envelope. Keep the one you like and we send the book that goes with it.</p><p class="pr">$38 <span>each season, book included</span></p><a class="btn" href="#own" data-go="own">Try the press first</a></div></section>
 </main>
-<style>.bz-about{max-width:880px;margin:56px auto 32px;padding:26px 28px;border-radius:18px;border:1px solid rgba(127,127,127,.28);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(127,127,127,.06)}.bz-about h2{font:700 20px/1.25 Unbounded,system-ui,sans-serif;margin:0 0 10px}.bz-about p{margin:0 0 10px;opacity:.88}.bz-about .bz-links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}.bz-about .bz-links a{padding:9px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-weight:600;font-size:14px;color:inherit}@media(max-width:600px){.bz-about{margin:40px 16px 24px;padding:20px}}</style>
-<section class="bz-about" aria-labelledby="bzAboutTitle">
-  <h2 id="bzAboutTitle">About Blackletter Press</h2>
-  <p>Independent publisher site with typographic book reveals. Blackletter Press is a website concept designed and built by Bazozo Studio to show the kind of websites and online stores we ship — the screens above are a working, interactive build, and the brand is fictional.</p>
-  <p>Want something like this for your business? Bazozo Studio takes websites and online stores from first sketch to launch, with a written quote before any work starts and full code ownership on final payment.</p>
-  <nav class="bz-links" aria-label="Related"><a href="../index.html#services">What we build &rarr;</a><a href="../index.html#contact">Start a project</a></nav>
-</section>
-<footer class="foot"><div class="wrap"><span>© <span id="year"></span> · <b>Interactive Architecture &amp; Production Build by Bazozo Studio</b> · Concept project</span><a href="../index.html#work">← Back to Bazozo</a></div></footer>
-<div class="toast" id="toast" role="status" hidden></div>
+<footer class="foot"><p>Blackletter Press is a concept by <a href="../index.html">Bazozo Studio</a>. The publisher, its books, authors and prices are made up, and so are the first lines. If one of them starts a real novel, send us a copy.</p><div class="row"><a class="btn" href="https://wa.me/917347500770?text=Hi%20Bazozo%2C%20I%20opened%20Blackletter%20Press.%20I%20want%20a%20page%20like%20this%20for%20my%20business." target="_blank" rel="noopener noreferrer">Get this for your shop</a><a class="lk" href="../website-development.html">See how we build it</a></div></footer>
+<noscript><p class="nojs">The press needs JavaScript to roll. Write to <!--email_off-->hello@bazozo.in<!--/email_off--> and we will show you.</p></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" integrity="sha512-lhK7xTsFM6DPXOtQQyPe+NmpoFEheKDHjM/5QzpFRiE1KySgtBfEzYz4XowvB+CAWcBLBGWinhh41uNaOtrSZA==" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha512-qG59UiGmT9yxSnga9Fo0TnkA4t+BDP6/mHFejuCbP7+sLfNC1fDUINcztr0lzoY4w8YDGWnUFdeXgiKqW07xxw==" crossorigin="anonymous" defer></script>
-<script src="blackletterpress.js" defer></script>
+<script src="press.js" defer></script>
 </body>
 </html>
