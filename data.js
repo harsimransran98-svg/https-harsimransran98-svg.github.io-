@@ -33,7 +33,7 @@ const projects = [
 {cat:'web',title:'Afterglow',desc:'Colour-grading suite with live LUTs, scopes and a LOG vs graded wipe.'},
 {cat:'web',title:'Kettle & Ash',desc:'Craft coffee roastery store with a brew-guide storytelling flow.'},
 {cat:'web',title:'Northline Robotics',desc:'Robot arm maker that shows how much the arm can hold at every spot. Drag the tray and spill the fishbowl.'},
-{cat:'web',title:'Cinder & Co',desc:'Interior design studio with room-by-room scroll journeys.'},
+{cat:'web',title:'Cinder & Co',desc:'Interior studio that shows one wall turn from yellow to green to orange in a day. Try your own paint, window and bulb.'},
 {cat:'web',title:'Lumen Optics',desc:'Glasses shop that tells you how thick your lenses will be before you pay. An owl tries them on first.'},
 {cat:'web',title:'Hollow Point',desc:'Sound & motion lab with a live easing editor and spatial audio.'},
 {cat:'web',title:'Salt & Cedar',desc:'Restaurant where you name the price first, and the kitchen cooks dinner to that exact number.'},
