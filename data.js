@@ -55,7 +55,7 @@ const projects = [
 {cat:'web',title:'Terra Nova Farms',desc:'Regenerative farm brand built on seasonal storytelling.'},
 {cat:'web',title:'Vantage Point Realty',desc:'Property listing site with cinematic drone-footage heroes.'},
 {cat:'web',title:'Static Motion',desc:'Commercial edit studio with beat-sync cuts, multicam and speed ramps.'},
-{cat:'web',title:'Basalt Skincare',desc:'Skincare brand site with an ingredient-origin scroll story.'},
+{cat:'web',title:'Basalt Skincare',desc:'Skincare shop where a jar is counted out as a hundred basalt stones, with a reader that shows how little of the promise is in your own.'},
 {cat:'web',title:'The Quiet Room',desc:'Meditation app landing page with ambient soundscape cues.'},
 {cat:'web',title:'Foundry Bike Co',desc:'Custom bicycle builder with a live configurator microsite.'},
 {cat:'web',title:'Marlow & Finch',desc:'Independent bookshop site with reading-list curation features.'},
