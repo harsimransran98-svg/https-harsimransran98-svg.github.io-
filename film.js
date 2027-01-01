@@ -59,7 +59,7 @@ if (!still) {
 (() => { const d = $('#introDlg'), v = $('#introVid'); $('#introOpen').addEventListener('click', () => { if (!d.showModal) { location.href = v.getAttribute('src'); return; } d.showModal(); lenis?.stop(); v.play().catch(() => {}); }); $('#introClose').addEventListener('click', () => d.close()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.addEventListener('close', () => { v.pause(); lenis?.start(); }); })();
 
 /* ---------- work grid ---------- */
-const grid = $('#grid'), fl = $('#filters'), more = $('#more'), PV = 'c054a0dd', filmsW = new Set(['theskyline', 'thecollection']); let active = 'all', query = '', shown = 12;
+const grid = $('#grid'), fl = $('#filters'), more = $('#more'), PV = '0daf94ef', filmsW = new Set(['theskyline', 'thecollection']); let active = 'all', query = '', shown = 12;
 const name = c => c.key === 'video' ? 'Film and motion' : c.key === 'all' ? 'Everything' : c.label, key = p => p.cat === 'web' ? slugFor(p) : `${p.cat}/${slugFor(p)}`, href = p => p.url || (p.cat === 'web' ? `work/${slugFor(p)}.html` : `demo/${p.cat}/${slugFor(p)}.html`);
 function card(p) {
   const a = mk('a', 'card'), s = mk('div', 'shot'); a.href = href(p); a.target = '_blank'; a.rel = 'noopener noreferrer'; const k = key(p);

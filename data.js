@@ -52,7 +52,7 @@ const projects = [
 {cat:'web',title:'Ironclad Fitness',desc:'A gym for nervous beginners: pick the last heavy thing you carried and watch a real bar squash the number.'},
 {cat:'web',title:'Paperplane Agency',desc:'Creative agency site built around deep case-study pages.'},
 {cat:'web',title:'Cast Iron Coffee',desc:'A café wall of tiles that flips to tell the roast, and a pan you stop by ear to find your bag.'},
-{cat:'web',title:'Terra Nova Farms',desc:'Regenerative farm brand built on seasonal storytelling.'},
+{cat:'web',title:'Terra Nova Farms',desc:'A farm that buries T-shirts to prove its soil is alive, with sixty days you can scroll and a test for your own garden.'},
 {cat:'web',title:'Vantage Point Realty',desc:'Property listing site with cinematic drone-footage heroes.'},
 {cat:'web',title:'Static Motion',desc:'Commercial edit studio with beat-sync cuts, multicam and speed ramps.'},
 {cat:'web',title:'Basalt Skincare',desc:'Skincare shop where a jar is counted out as a hundred basalt stones, with a reader that shows how little of the promise is in your own.'},
