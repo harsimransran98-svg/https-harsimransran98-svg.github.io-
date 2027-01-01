@@ -53,7 +53,7 @@ const projects = [
 {cat:'web',title:'Paperplane Agency',desc:'An agency that works from one sentence: write your idea, fold it into a plane and see how far it flies.'},
 {cat:'web',title:'Cast Iron Coffee',desc:'A café wall of tiles that flips to tell the roast, and a pan you stop by ear to find your bag.'},
 {cat:'web',title:'Terra Nova Farms',desc:'A farm that buries T-shirts to prove its soil is alive, with sixty days you can scroll and a test for your own garden.'},
-{cat:'web',title:'Vantage Point Realty',desc:'Property listing site with cinematic drone-footage heroes.'},
+{cat:'web',title:'Vantage Point Realty',desc:'Estate agency page where a perfect house comes apart into painted boards when you step to the side, and a tool shows if your bed fits the room.'},
 {cat:'web',title:'Static Motion',desc:'Commercial edit studio with beat-sync cuts, multicam and speed ramps.'},
 {cat:'web',title:'Basalt Skincare',desc:'Skincare shop where a jar is counted out as a hundred basalt stones, with a reader that shows how little of the promise is in your own.'},
 {cat:'web',title:'The Quiet Room',desc:'A calm app with one sleeping cow: drop your worries into her coat, breathe with her, then do nothing for a minute.'},
